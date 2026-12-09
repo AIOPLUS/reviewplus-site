@@ -8,9 +8,7 @@ export type EventName =
   | 'contact_verzonden'
   | 'nieuwsbrief_aangemeld'
   | 'sollicitatie_verzonden'
-  | 'plan_afgesloten'
-  | 'label_klik'
-  | 'labels_geopend';
+  | 'plan_afgesloten';
 
 type Props = Record<string, string | number | boolean>;
 
