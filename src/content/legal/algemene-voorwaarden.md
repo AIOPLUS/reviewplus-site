@@ -1,7 +1,7 @@
 ---
 title: "Algemene voorwaarden"
 description: "De algemene voorwaarden van Review Plus voor softwarelicenties en het gebruik van Review Plus Online."
-ingangsdatum: "8 april 2025"
+ingangsdatum: "10 december 2026"
 ---
 
 ## Artikel 1 – Definities
@@ -37,7 +37,7 @@ ingangsdatum: "8 april 2025"
 3.2 De Overeenkomst komt tot stand door:
 
 - ondertekening van een offerte;
-- digitale bevestiging;
+- digitale bevestiging, waaronder het afsluiten van een abonnement via de website van Review Plus;
 - of schriftelijke bevestiging per e-mail.
 
 3.3 Review Plus is gerechtigd een aanvraag zonder opgave van redenen te weigeren.
@@ -120,13 +120,13 @@ ingangsdatum: "8 april 2025"
 
 7.1 Facturatie geschiedt voorafgaand aan de licentieperiode.
 
-7.2 Betaling dient te geschieden binnen 14 dagen na factuurdatum.
+7.2 Betaling dient te geschieden binnen 14 dagen na factuurdatum. Is betaling via automatische incasso overeengekomen, dan wordt het bedrag afgeschreven zoals beschreven in de Abonnementsvoorwaarden; de factuur geldt dan als vooraankondiging van de incasso.
 
 7.3 Bij niet-tijdige betaling verkeert Licentienemer automatisch en zonder ingebrekestelling in verzuim.
 
 7.4 Vanaf de vervaldatum is wettelijke handelsrente verschuldigd conform artikel 6:119a BW.
 
-7.5 Daarnaast is Licentienemer buitengerechtelijke incassokosten verschuldigd van 15% van het openstaande bedrag met een minimum van € 250.
+7.5 Daarnaast is Licentienemer buitengerechtelijke incassokosten verschuldigd van 15% van het openstaande bedrag.
 
 7.6 Review Plus is gerechtigd:
 
