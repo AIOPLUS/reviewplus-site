@@ -121,7 +121,7 @@ import { url } from '@/lib/url';
     if (plan) {
       (form.elements.namedItem('plan') as HTMLInputElement).value = plan;
       const facturering = params.get('facturering');
-      const fact = facturering === 'jaar' ? ', jaarlijkse facturering' : facturering === 'maand' ? ', maandelijkse facturering' : '';
+      const fact = facturering === 'jaar' ? ', jaarlijkse facturering' : facturering === 'kwartaal' ? ', facturering per kwartaal' : '';
       if (!bericht.value) bericht.value = `Ik heb interesse in Review Plus Online (${plan.replace('-', ' ')}${fact}).`;
     } else if (params.get('onderwerp') === 'demo' && !bericht.value) {
       bericht.value = 'Ik wil graag een vrijblijvende demo van Review Plus.';

@@ -19,7 +19,7 @@ export const GET: APIRoute = async () => {
     ...extraFuncties.map((f) => `- ${f.titel}: ${f.tekst}`),
     '',
     '## Prijzen (per maand, excl. btw)',
-    ...plannen.map((p) => `- ${p.naam}: € ${p.maand} (€ ${inclBtwTekst(p.maand)} incl. 21% btw) bij maandelijkse facturering, € ${p.jaar} (€ ${inclBtwTekst(p.jaar)} incl. btw) bij jaarlijkse facturering. Gratis welkomstpakket: ${p.pakket}.`),
+    ...plannen.map((p) => `- ${p.naam}: € ${p.kwartaal} per maand (€ ${inclBtwTekst(p.kwartaal)} incl. 21% btw) bij facturering per kwartaal, € ${p.jaar} per maand (€ ${inclBtwTekst(p.jaar)} incl. btw) bij jaarlijkse facturering (50% korting). Gratis welkomstpakket: ${p.pakket}.`),
     '',
     '## Pagina\'s',
     `- [Het product](${absoluteUrl('/features')})`,
