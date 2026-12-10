@@ -12,7 +12,6 @@ De hoofdsite van Review Plus, nagebouwd van de Framer-site (Fizens-template) in 
 | `/about` (Over ons) | `src/pages/about.astro` |
 | `/contact` | `src/pages/contact.astro` |
 | `/articles` (Kennisbank) | `src/pages/articles/` + `src/content/articles/*.md` |
-| `/aanmelden` (Plan afsluiten) + `/welkom` | `src/pages/aanmelden.astro`, `src/pages/welkom.astro` |
 | `/jobs` (Vacatures) | `src/pages/jobs/` + `src/content/jobs/*.md` |
 | `/voor/<branche>` | `src/pages/voor/[sector].astro` + `src/content/sectors/*.md` |
 | `/privacy-policy`, `/term-and-conditions` | `src/content/legal/*.md` |
@@ -40,14 +39,14 @@ De URL's zijn gelijk aan de Framer-site, zodat posities in Google behouden blijv
 - Sollicitaties gaan via het formulier naar het Make-scenario (`request_type: sollicitatie`). Je krijgt een mail op support@ waarop je direct de kandidaat antwoordt. De kandidaat krijgt een bevestiging en kan daarop zijn cv als bijlage terugsturen.
 - Bewaartermijn: verwijder sollicitaties uiterlijk 4 weken na afloop van de procedure, of maximaal 1 jaar als de kandidaat daar toestemming voor geeft (staat ook in de privacyverklaring).
 
-## Plan online afsluiten (`/aanmelden`)
+## Demo en plan
 
-- De knoppen op `/plans` gaan naar `/aanmelden?plan=<1-jaar|2-jaar|3-jaar>&facturering=<maand|jaar>`.
-- De klant kiest plan en facturering, vult bedrijfs- en contactgegevens in en geeft akkoord op de algemene voorwaarden (de versie = `ingangsdatum` in `src/content/legal/algemene-voorwaarden.md`) en op zijn bevoegdheid.
-- Het formulier gaat naar het Make-scenario (`request_type: abonnement`, route 5d). Make rekent de prijs zelf opnieuw uit: **wijzig je prijzen in `src/config/content.ts`, pas ze dan ook aan in Make (module 121)**. Prijzen zijn exclusief btw; de site en Make rekenen er 21% btw bij (`src/lib/prijs.ts`, Make-module 144). Belgische bedrijven met een geldig btw-nummer: btw verlegd.
-- Make maakt bedrijf, contact en een deal in fase "Offerte Getekend" aan in Teamleader, met taken voor de eerste factuur en het welkomstpakket, maakt het account op app.reviewplus.io aan (EmbedMyReviews Agency API) en stuurt een mail aan jou en een bevestiging aan de klant.
-- Account aanmaken werkt pas als in de Make-datastore `shop_data` de records `config:emr_token` (Agency API-token, veld `waarde`) en `config:emr_plan` (ID van het plan in EmbedMyReviews) bestaan. Zonder die records meldt de mail aan jou dat het account handmatig moet.
-- Onboarding-afspraak: zet de Teamleader-bookinglink in `brand.onboardingBookingUrl` (`src/config/brand.ts`). Leeg = "we nemen contact op".
+Sinds 09-12-2026 (besluit Jordan) kun je geen plan meer online afsluiten; Teamleader sluit op 16-12-2026.
+
+- **Demo** (sinds 10-12-2026): alle knoppen "Plan een demo" gaan naar `/demo` (`DEMO_URL` in `src/config/site.ts`). Die pagina toont de boekingspagina "Demo Review Plus" uit Google Agenda van support@reviewplus.io (`DEMO_BOOKING_URL`, als iframe met `?gv=true`, plus een link om hem los te openen). Instellingen staan in Google Agenda zelf: 30 minuten, ma–za 9:00–17:00 (Amsterdam), Google Meet, velden voornaam, achternaam, e-mail, telefoon (optioneel) en bedrijfsnaam (verplicht), e-mailverificatie aan. Beide kanten krijgen een bevestigingsmail met agenda-uitnodiging; de klant een herinnering een dag van tevoren. Bezette tijden in de agenda zijn niet te boeken.
+- De knoppen "Neem contact op" op `/plans` gaan naar `/contact?plan=<1-jaar|2-jaar|3-jaar>&facturering=<kwartaal|jaar>`; het formulier zet het plan in het veld `plan` van de payload en in het bericht.
+- **Prijzen** (sinds 10-12-2026, `src/config/content.ts`): per maand excl. btw, betaald per kwartaal (`kwartaal`) of per jaar met 50% korting (`jaar`). Maandelijks betalen kan niet meer.
+- `/aanmelden` en `/welkom` bestaan niet meer en sturen door naar `/contact` (`redirects` in `astro.config.mjs`). De route `request_type: abonnement` (5d) in Make krijgt geen aanvragen meer; module 121 rekent nog met de oude prijzen (maand/jaar), maar wordt niet meer gebruikt.
 
 ## Lokaal
 

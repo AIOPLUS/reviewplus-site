@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import { DEMO_BOOKING_URL } from '@/config/site';
+import { breadcrumbSchema } from '@/lib/schema';
+import { url } from '@/lib/url';
+---
+<BaseLayout
+  title="Plan een demo | Review Plus"
+  description="Kies zelf een dag en tijd voor een vrijblijvende demo van 30 minuten via Google Meet. Je krijgt direct een bevestiging en zet de afspraak met één klik in je agenda."
+  path="/demo"
+  page="demo"
+  schemas={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Plan een demo', path: '/demo' }])]}
+>
+  <PageHero line1="Plan een" line2="demo" text="Kies een dag en tijd die jou past. In 30 minuten laten we via Google Meet zien hoe Review Plus werkt voor jouw bedrijf." compact />
+
+  <section class="pb-20 lg:pb-28" aria-label="Demo inplannen">
+    <div class="container-rp grid gap-8 lg:grid-cols-[1fr_320px]">
+      <div class="card overflow-hidden p-0">
+        <iframe
+          src={`${DEMO_BOOKING_URL}?gv=true`}
+          title="Kies een tijd voor je demo"
+          class="block h-[760px] w-full border-0"
+          loading="lazy"
+        ></iframe>
+      </div>
+
+      <aside class="grid content-start gap-4">
+        <div class="soft-card grid gap-2 p-6">
+          <p class="font-medium text-ink">Zo werkt het</p>
+          <ol class="body-muted grid list-decimal gap-1 pl-5">
+            <li>Kies een dag en tijd.</li>
+            <li>Vul je naam, e-mailadres en bedrijfsnaam in.</li>
+            <li>Je krijgt een bevestiging met de Google Meet-link en zet de afspraak met één klik in je agenda.</li>
+          </ol>
+        </div>
+        <div class="soft-card grid gap-2 p-6">
+          <p class="font-medium text-ink">Zie je de agenda niet?</p>
+          <a href={DEMO_BOOKING_URL} target="_blank" rel="noopener" class="text-brand-600 underline" data-track="demo_klik" data-track-plek="demo-los">Open de agenda in een nieuw venster</a>
+        </div>
+        <div class="soft-card grid gap-2 p-6">
+          <p class="font-medium text-ink">Liever eerst een vraag stellen?</p>
+          <a href={url('/contact')} class="text-brand-600 underline">Neem contact op</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

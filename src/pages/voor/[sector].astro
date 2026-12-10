@@ -7,8 +7,7 @@ import Stats from '@/components/sections/Stats.astro';
 import Faq from '@/components/sections/Faq.astro';
 import CtaFinal from '@/components/sections/CtaFinal.astro';
 import ArticleTeasers from '@/components/sections/ArticleTeasers.astro';
-import { brand } from '@/config/brand';
-import { DEMO_BOOKING_URL } from '@/config/site';
+import { DEMO_URL } from '@/config/site';
 import { breadcrumbSchema, faqSchema } from '@/lib/schema';
 import { img } from '@/lib/images';
 import patroon from '@/assets/img/patroon-1.svg';
@@ -46,10 +45,7 @@ const iconen = [
         <h1 class="display">{s.heroTitel}</h1>
         <p class="lead max-w-[560px] text-ink-soft">{s.heroTekst}</p>
         <div class="flex flex-wrap items-center gap-4">
-          <ArrowButton href={DEMO_BOOKING_URL} label="Boek een demo" track="demo_klik" />
-          {s.shopSector && (
-            <a href={`${brand.shopUrl}/voor/${s.shopSector}`} class="text-brand-600 underline underline-offset-4 hover:no-underline">Gratis NFC-kaarten aanvragen</a>
-          )}
+          <ArrowButton href={DEMO_URL} label="Plan een demo" track="demo_klik" />
         </div>
       </div>
       <div class="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-panel)] bg-brand-50">

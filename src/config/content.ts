@@ -85,13 +85,14 @@ export const faq = [
 ] as const;
 
 /**
- * Plannen. Prijzen per maand excl. btw: `maand` bij maandelijkse, `jaar` bij jaarlijkse facturering.
- * LET OP: de prijzen staan ook in het Make-scenario (route "Abonnement afgesloten"). Wijzig ze daar ook.
+ * Plannen. Prijzen per maand excl. btw: `kwartaal` bij facturering per kwartaal (de normale prijs),
+ * `jaar` bij jaarlijkse facturering (50% korting). Maandelijks betalen kan niet meer (besluit Jordan 10-12-2026).
+ * De oude Make-route "Abonnement afgesloten" (reviewplus.io/aanmelden) rekent nog met maand/jaar; die pagina is dicht.
  */
 export const plannen = [
-  { id: '1-jaar', maanden: 12, looptijd: '1 jaar', naam: 'Review Plus Online (1 jaar)', label: '1 jaar', maand: '149,95', jaar: '79,95', pakket: '5 NFC-kaarten & 3 NFC-totems', pakketKort: '5 kaarten + 3 totems', support: 'Standaard', uitgelicht: false },
-  { id: '2-jaar', maanden: 24, looptijd: '2 jaar', naam: 'Review Plus Online (2 jaar)', label: 'Populair', maand: '124,95', jaar: '69,95', pakket: '10 NFC-kaarten & 5 NFC-totems', pakketKort: '10 kaarten + 5 totems', support: 'Prioriteit', uitgelicht: true },
-  { id: '3-jaar', maanden: 36, looptijd: '3 jaar', naam: 'Review Plus Online (3 jaar)', label: 'Beste keuze', maand: '99,95', jaar: '59,95', pakket: '15 NFC-kaarten & 7 NFC-totems', pakketKort: '15 kaarten + 7 totems', support: 'Prioriteit', uitgelicht: false },
+  { id: '1-jaar', maanden: 12, looptijd: '1 jaar', naam: 'Review Plus Online (1 jaar)', label: '1 jaar', kwartaal: '79,95', jaar: '39,95', pakket: '5 NFC-kaarten & 3 NFC-totems', pakketKort: '5 kaarten + 3 totems', support: 'Standaard', uitgelicht: false },
+  { id: '2-jaar', maanden: 24, looptijd: '2 jaar', naam: 'Review Plus Online (2 jaar)', label: 'Populair', kwartaal: '69,95', jaar: '34,95', pakket: '10 NFC-kaarten & 5 NFC-totems', pakketKort: '10 kaarten + 5 totems', support: 'Prioriteit', uitgelicht: true },
+  { id: '3-jaar', maanden: 36, looptijd: '3 jaar', naam: 'Review Plus Online (3 jaar)', label: 'Beste keuze', kwartaal: '59,95', jaar: '29,95', pakket: '15 NFC-kaarten & 7 NFC-totems', pakketKort: '15 kaarten + 7 totems', support: 'Prioriteit', uitgelicht: false },
 ] as const;
 
 export const planKenmerken = ['Automatisch reviews verzamelen', 'AI-reacties op reviews', 'Dashboard met alle platformen'] as const;
@@ -108,7 +109,7 @@ export const vergelijking = [
 
 /**
  * Logo's in de blauwe band op de homepage. Iconen uit Iconify: "si:" = Simple Icons, "logos:" = SVG Logos (wit gemaakt).
- * Zonder `icoon` wordt alleen de naam getoond (Mollie, Teamleader en Moneybird staan niet in deze sets).
+ * Zonder `icoon` wordt alleen de naam getoond (Mollie en Moneybird staan niet in deze sets).
  */
 export const platformen: readonly { naam: string; icoon?: string; woordmerk?: boolean }[] = [
   { naam: 'Google', icoon: 'si:google' },
@@ -122,7 +123,6 @@ export const platformen: readonly { naam: string; icoon?: string; woordmerk?: bo
   { naam: 'Make', icoon: 'si:make' },
   { naam: 'Mollie' },
   { naam: 'GitHub', icoon: 'si:github' },
-  { naam: 'Teamleader Focus' },
   { naam: 'Umami Cloud', icoon: 'si:umami' },
   { naam: 'Cloudflare', icoon: 'si:cloudflare' },
   { naam: 'Slack', icoon: 'si:slack' },

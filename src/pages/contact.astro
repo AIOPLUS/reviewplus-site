@@ -2,13 +2,13 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import { brand } from '@/config/brand';
-import { DEMO_BOOKING_URL, LEAD } from '@/config/site';
+import { LEAD } from '@/config/site';
 import { breadcrumbSchema } from '@/lib/schema';
 import { url } from '@/lib/url';
 ---
 <BaseLayout
   title="Contact | Review Plus"
-  description="Neem contact op met Review Plus. Stel je vraag via het formulier of mail naar support@reviewplus.io; we reageren binnen één werkdag. Liever direct zien hoe het werkt? Boek een demo."
+  description="Neem contact op met Review Plus. Stel je vraag via het formulier of mail naar support@reviewplus.io; we reageren binnen één werkdag. Liever eerst zien hoe het werkt? Plan een demo."
   path="/contact"
   page="contact"
   schemas={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }])]}
@@ -67,9 +67,9 @@ import { url } from '@/lib/url';
 
       <aside class="grid content-start gap-4">
         <div class="soft-card grid gap-2 p-6">
-          <p class="font-medium text-ink">Liever direct zien hoe het werkt?</p>
-          <p class="body-muted">Plan een vrijblijvende demo van 30 minuten. We nemen je Google-bedrijfsprofiel samen onder de loep.</p>
-          <a href={DEMO_BOOKING_URL} target="_blank" rel="noopener" data-track="demo_klik" data-track-plek="contact" class="btn btn-primary mt-2 w-fit">Boek een demo<span class="sr-only"> (opent in een nieuw tabblad)</span></a>
+          <p class="font-medium text-ink">Liever eerst zien hoe het werkt?</p>
+          <p class="body-muted">Kies zelf een dag en tijd voor een vrijblijvende demo van 30 minuten via Google Meet.</p>
+          <a href={url('/demo')} class="text-brand-600 underline" data-track="demo_klik" data-track-plek="contact">Plan een demo</a>
         </div>
         <div class="soft-card grid gap-2 p-6">
           <p class="font-medium text-ink">Mail ons</p>
@@ -115,11 +115,17 @@ import { url } from '@/lib/url';
     const submit = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     let widgetId: string | undefined;
 
-    const plan = new URLSearchParams(location.search).get('plan');
+    // Knoppen elders op de site vullen het bericht alvast in: ?plan=<id> (prijzenpagina) of ?onderwerp=demo (demoknoppen).
+    const params = new URLSearchParams(location.search);
+    const plan = params.get('plan');
+    const bericht = form.elements.namedItem('bericht') as HTMLTextAreaElement;
     if (plan) {
       (form.elements.namedItem('plan') as HTMLInputElement).value = plan;
-      const bericht = form.elements.namedItem('bericht') as HTMLTextAreaElement;
-      if (!bericht.value) bericht.value = `Ik heb interesse in Review Plus Online (${plan}).`;
+      const facturering = params.get('facturering');
+      const fact = facturering === 'jaar' ? ', jaarlijkse facturering' : facturering === 'kwartaal' ? ', facturering per kwartaal' : '';
+      if (!bericht.value) bericht.value = `Ik heb interesse in Review Plus Online (${plan.replace('-', ' ')}${fact}).`;
+    } else if (params.get('onderwerp') === 'demo' && !bericht.value) {
+      bericht.value = 'Ik wil graag een vrijblijvende demo van Review Plus.';
     }
 
     // Turnstile pas laden zodra iemand het formulier gebruikt.

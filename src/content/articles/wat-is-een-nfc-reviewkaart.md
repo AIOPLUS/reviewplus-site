@@ -39,4 +39,4 @@ Geef je elke medewerker een eigen kaart, dan zie je ook wie de meeste reviews bi
 
 ## Aan de slag
 
-In de [shop van Review Plus](https://shop.reviewplus.io) vind je NFC-reviewkaarten en -totems die je koppelt aan je eigen profiel. In combinatie met het [Review Plus-platform](../features) zie je precies hoeveel reviews elke kaart oplevert en beantwoordt de AI elke review in jouw stijl.
+Bij elk abonnement van Review Plus krijg je NFC-reviewkaarten en -totems in je [welkomstpakket](../plans), gekoppeld aan je eigen profiel. In combinatie met het [Review Plus-platform](../features) zie je precies hoeveel reviews elke kaart oplevert en beantwoordt de AI elke review in jouw stijl.

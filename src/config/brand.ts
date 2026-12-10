@@ -7,15 +7,6 @@ export const brand = {
   siteUrl: 'https://www.reviewplus.io',
   shopUrl: 'https://shop.reviewplus.io',
   appLoginUrl: 'https://app.reviewplus.io/login',
-  demoBookingUrl:
-    'https://cloud.teamleader.eu/review-plus/bookings/u/review1/t/demonstratie-met-review-plus-2/',
-  /**
-   * Teamleader-bookinglink voor de onboarding na het afsluiten van een plan.
-   * TODO Jordan: maak in Teamleader Bookings een afspraaksoort "Onboarding Review Plus" en zet de link hier.
-   * Gebruik niet de demolink: het dagelijkse Make-scenario koppelt demo-afspraken aan shop-aanvragen.
-   * Leeg = geen boekknop; we laten dan weten dat we zelf contact opnemen.
-   */
-  onboardingBookingUrl: '',
   appForgotPasswordUrl: 'https://app.reviewplus.io/forgot-password',
   email: 'support@reviewplus.io',
   /** Rasterlogo voor schema.org/Google (min. 112px). Icoon zelf: components/layout/Logo.astro */
@@ -54,7 +45,6 @@ export const footerNav = [
     links: [
       { label: 'Functies', href: '/features' },
       { label: 'Prijzen', href: '/plans' },
-      { label: 'Plan afsluiten', href: '/aanmelden' },
       { label: 'Shop', href: brand.shopUrl },
       { label: 'Inloggen', href: brand.appLoginUrl },
     ],

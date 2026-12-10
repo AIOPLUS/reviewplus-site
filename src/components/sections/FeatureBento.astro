@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
-import { DEMO_BOOKING_URL } from '@/config/site';
+import { DEMO_URL } from '@/config/site';
 import { hoofdfuncties } from '@/config/content';
 import bg1 from '@/assets/img/bento-bg-1.png';
 import bg2 from '@/assets/img/bento-bg-2.png';
@@ -94,7 +94,7 @@ const kanalen = [
         <Image src={logoWit} alt="" width={96} height={96} class="h-20 w-auto brightness-0 invert lg:h-24" />
         <div class="grid gap-6">
           <h3 class="text-[32px] font-medium leading-tight lg:text-[40px]">Digitale koffie?</h3>
-          <a href={DEMO_BOOKING_URL} target="_blank" rel="noopener" data-track="demo_klik" data-track-plek="bento" class="btn btn-white w-fit">Boek een demo<span class="sr-only"> (opent in een nieuw tabblad)</span></a>
+          <a href={DEMO_URL} data-track="demo_klik" data-track-plek="bento" class="btn btn-white w-fit">Plan een demo</a>
         </div>
       </article>
     </div>

@@ -71,12 +71,12 @@ export function softwareSchema(): Json {
     offers: plannen.map((p) => ({
       '@type': 'Offer',
       name: p.naam,
-      price: p.maand.replace(',', '.'),
+      price: p.kwartaal.replace(',', '.'),
       priceCurrency: 'EUR',
       url: absoluteUrl('/plans'),
       priceSpecification: {
         '@type': 'UnitPriceSpecification',
-        price: p.maand.replace(',', '.'),
+        price: p.kwartaal.replace(',', '.'),
         priceCurrency: 'EUR',
         unitCode: 'MON',
         valueAddedTaxIncluded: false,
