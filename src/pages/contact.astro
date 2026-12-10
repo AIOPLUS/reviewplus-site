@@ -8,7 +8,7 @@ import { url } from '@/lib/url';
 ---
 <BaseLayout
   title="Contact | Review Plus"
-  description="Neem contact op met Review Plus. Stel je vraag via het formulier of mail naar support@reviewplus.io; we reageren binnen één werkdag. Liever eerst zien hoe het werkt? Vraag een demo aan."
+  description="Neem contact op met Review Plus. Stel je vraag via het formulier of mail naar support@reviewplus.io; we reageren binnen één werkdag. Liever eerst zien hoe het werkt? Plan een demo."
   path="/contact"
   page="contact"
   schemas={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }])]}
@@ -68,7 +68,8 @@ import { url } from '@/lib/url';
       <aside class="grid content-start gap-4">
         <div class="soft-card grid gap-2 p-6">
           <p class="font-medium text-ink">Liever eerst zien hoe het werkt?</p>
-          <p class="body-muted">Vraag via het formulier een vrijblijvende demo van 30 minuten aan: zet in je bericht dat je een demo wilt. We spreken samen een moment af en nemen je Google-bedrijfsprofiel samen onder de loep.</p>
+          <p class="body-muted">Kies zelf een dag en tijd voor een vrijblijvende demo van 30 minuten via Google Meet.</p>
+          <a href={url('/demo')} class="text-brand-600 underline" data-track="demo_klik" data-track-plek="contact">Plan een demo</a>
         </div>
         <div class="soft-card grid gap-2 p-6">
           <p class="font-medium text-ink">Mail ons</p>

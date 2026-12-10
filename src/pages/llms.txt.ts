@@ -28,7 +28,7 @@ export const GET: APIRoute = async () => {
     `- [Contact](${absoluteUrl('/contact')})`,
     ...sectors.map((s) => `- [Review Plus voor ${s.data.naam.toLowerCase()}](${absoluteUrl(`/voor/${s.data.slug}`)}): ${s.data.samenvatting}`),
     `- [Shop: live reviewteller (pre-order)](${brand.shopUrl})`,
-    `- [Demo aanvragen via het contactformulier](${absoluteUrl('/contact?onderwerp=demo')})`,
+    `- [Demo inplannen (30 minuten, Google Meet)](${absoluteUrl('/demo')})`,
     '',
     ...(artikelen.length ? ['## Kennisbank', ...artikelen.map((a) => `- [${a.data.titel}](${absoluteUrl(`/articles/${a.id}`)}): ${a.data.beschrijving}`), ''] : []),
     '## Veelgestelde vragen',

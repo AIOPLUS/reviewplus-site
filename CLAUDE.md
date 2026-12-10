@@ -6,12 +6,12 @@ Hoofdsite van Review Plus, live op https://www.reviewplus.io. De instructies van
 
 ## Waar staat wat
 
-- **Teksten, plannen en prijzen**: `src/config/content.ts`. Wijzig je een prijs, pas hem dan ook aan in Make-module 121 (skill `make-wijziging`, `../docs/make/MAKE-SCENARIO.md`).
+- **Teksten, plannen en prijzen**: `src/config/content.ts` (per kwartaal of per jaar; sinds 10-12-2026 geen maandelijks betalen). Make-module 121 hoort bij de gesloten `/aanmelden` en wordt niet meer gebruikt.
 - **Btw**: `src/lib/prijs.ts`.
 - **Menu, footer en links**: `src/config/brand.ts`.
 - **Omgeving**: `src/config/site.ts` (env, `LEAD`, `DEMO_URL`, `TOON_CONCEPTEN` = alleen buiten productie).
 - **Content**: `src/content/{articles,sectors,jobs,legal}/*.md`, met het schema in `src/content.config.ts`. Vacatures met `concept: true` staan niet live.
-- **Demo en plan**: geen online afsluiten en geen boekingslink meer (09-12-2026). Demoknoppen en de knoppen op `/plans` gaan naar het contactformulier (`src/pages/contact.astro`, met `?onderwerp=demo` of `?plan=`); `/aanmelden` en `/welkom` sturen door naar `/contact`.
+- **Demo en plan**: geen online afsluiten (09-12-2026). Demoknoppen gaan naar `/demo` (`src/pages/demo.astro`): de boekingspagina uit Google Agenda van support@reviewplus.io (`DEMO_BOOKING_URL` in `src/config/site.ts`, sinds 10-12-2026). De knoppen op `/plans` gaan naar het contactformulier (`?plan=`); `/aanmelden` en `/welkom` sturen door naar `/contact`.
 - **Vacatures**: `src/pages/jobs/` en `src/lib/jobs.ts` (JobPosting-schema). Het formulier is `src/components/jobs/SollicitatieForm.astro`.
 - **Doorverwijzingen van oude Framer-URL's**: `redirects` in `astro.config.mjs`. De sitemap slaat bedankt en 404 over.
 - **KvK-Worker (geparkeerd)**: `workers/kvk-zoeken/`, met eigen README en tests. Voer de tests uit met `node --test workers/kvk-zoeken/test.mjs`.
