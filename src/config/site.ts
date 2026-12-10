@@ -14,7 +14,11 @@ export const BASE_PATH = normBase(env.BASE_PATH);
 /** Concepten (vacatures met `concept: true`) zijn alleen zichtbaar op de testversie, nooit op reviewplus.io. */
 export const TOON_CONCEPTEN = BASE_PATH !== '/';
 
-export const DEMO_BOOKING_URL = brand.demoBookingUrl;
+/**
+ * Demo aanvragen gaat via het contactformulier (sinds 09-12-2026; de Teamleader-boekingslink is vervallen).
+ * Het formulier vult dan alvast een bericht in. Pad met BASE_PATH; geen url() hier (die importeert dit bestand).
+ */
+export const DEMO_URL = `${BASE_PATH === '/' ? '' : BASE_PATH}/contact?onderwerp=demo`;
 export const LOGIN_URL = brand.appLoginUrl;
 
 /** Formulieren (contact, nieuwsbrief) gaan naar hetzelfde Make-scenario als de shop. */

@@ -108,7 +108,7 @@ export const vergelijking = [
 
 /**
  * Logo's in de blauwe band op de homepage. Iconen uit Iconify: "si:" = Simple Icons, "logos:" = SVG Logos (wit gemaakt).
- * Zonder `icoon` wordt alleen de naam getoond (Mollie, Teamleader en Moneybird staan niet in deze sets).
+ * Zonder `icoon` wordt alleen de naam getoond (Mollie en Moneybird staan niet in deze sets).
  */
 export const platformen: readonly { naam: string; icoon?: string; woordmerk?: boolean }[] = [
   { naam: 'Google', icoon: 'si:google' },
@@ -122,7 +122,6 @@ export const platformen: readonly { naam: string; icoon?: string; woordmerk?: bo
   { naam: 'Make', icoon: 'si:make' },
   { naam: 'Mollie' },
   { naam: 'GitHub', icoon: 'si:github' },
-  { naam: 'Teamleader Focus' },
   { naam: 'Umami Cloud', icoon: 'si:umami' },
   { naam: 'Cloudflare', icoon: 'si:cloudflare' },
   { naam: 'Slack', icoon: 'si:slack' },

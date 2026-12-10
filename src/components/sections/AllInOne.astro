@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import ArrowButton from '@/components/ui/ArrowButton.astro';
-import { DEMO_BOOKING_URL } from '@/config/site';
+import { DEMO_URL } from '@/config/site';
 import restaurant from '@/assets/img/foto-restaurant.jpg';
 import zonnepanelen from '@/assets/img/foto-zonnepanelen.jpg';
 import salon from '@/assets/img/foto-salon.jpg';
@@ -31,7 +31,7 @@ const fotos = [
         <p class="lead max-w-[460px] text-ink">Krijg de controle terug met een reputatiesysteem dat 24/7 voor je klaarstaat. Voor elke branche.</p>
         <span class="hidden h-px w-12 bg-brand-600 sm:block" aria-hidden="true"></span>
       </div>
-      <ArrowButton href={DEMO_BOOKING_URL} label="Boek een demo" track="demo_klik" />
+      <ArrowButton href={DEMO_URL} label="Vraag een demo aan" track="demo_klik" />
     </div>
   </div>
 </section>

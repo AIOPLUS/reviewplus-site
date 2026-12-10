@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import { brand, footerNav } from '@/config/brand';
-import { PIXELS } from '@/config/site';
+import { DEMO_URL, PIXELS } from '@/config/site';
 import { url } from '@/lib/url';
 
 const hasPixels = Boolean(PIXELS.metaPixelId || PIXELS.gadsId);
@@ -56,8 +56,8 @@ const year = new Date().getFullYear();
           ))}
         </ul>
       )}
-      <a href={brand.demoBookingUrl} target="_blank" rel="noopener" data-track="demo_klik" data-track-plek="footer" class="btn !min-h-[42px] border-brand-600 text-brand-600 hover:bg-brand-100">
-        Boek een demo<span class="sr-only"> (opent in een nieuw tabblad)</span>
+      <a href={DEMO_URL} data-track="demo_klik" data-track-plek="footer" class="btn !min-h-[42px] border-brand-600 text-brand-600 hover:bg-brand-100">
+        Vraag een demo aan
       </a>
     </div>
   </div>

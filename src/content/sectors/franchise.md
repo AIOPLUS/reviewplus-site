@@ -23,5 +23,5 @@ faq:
   - vraag: Kunnen we vestigingen met elkaar vergelijken?
     antwoord: Ja. Het dashboard toont scores en aantallen per locatie, en maandelijkse rapporten geven inzicht in de ontwikkeling.
   - vraag: Hoe starten we met veel vestigingen tegelijk?
-    antwoord: Boek een demo, dan bespreken we samen de uitrol, het aantal kaarten en totems per vestiging en de wensen van het hoofdkantoor.
+    antwoord: Vraag via het contactformulier een demo aan, dan bespreken we samen de uitrol, het aantal kaarten en totems per vestiging en de wensen van het hoofdkantoor.
 ---
