@@ -27,6 +27,11 @@ const prijsFaq = [
 
   <section class="pb-20 lg:pb-28" aria-label="Abonnementen">
     <div class="container-rp">
+      <!-- Actie (besluit Jordan 10-12-2026): t/m 31-12-2026 "Decemberactie", daarna "Starterskorting"; de korting blijft. Gelijk houden met src/config/actie.ts in de shop. -->
+      <p class="mb-6 text-center text-[15px] text-ink" data-actie-tot="2026-12-31">
+        <span class="mr-2 rounded-full bg-pink-100 px-3 py-1 text-sm font-medium text-pink-800"><span data-actie-december>Decemberactie</span><span data-actie-daarna hidden>Starterskorting</span></span>
+        50% korting bij jaarlijks betalen<span data-actie-december> (t/m 31 december)</span>.
+      </p>
       <div class="mx-auto flex w-fit items-center gap-1 rounded-full bg-brand-100 p-1" role="radiogroup" aria-label="Facturering" data-billing>
         <button type="button" role="radio" aria-checked="true" data-billing-option="kwartaal" class="rounded-full px-5 py-2.5 text-[15px] transition-colors aria-checked:bg-white aria-checked:text-brand-600 aria-checked:shadow-sm">Per kwartaal</button>
         <button type="button" role="radio" aria-checked="false" data-billing-option="jaar" class="flex items-center gap-2 rounded-full px-5 py-2.5 text-[15px] transition-colors aria-checked:bg-white aria-checked:text-brand-600 aria-checked:shadow-sm">
@@ -126,6 +131,13 @@ const prijsFaq = [
 </BaseLayout>
 
 <script>
+  // Na de decemberdatum heet de actie "Starterskorting" (de korting blijft); geen nieuwe deploy nodig.
+  const actieTot = document.querySelector<HTMLElement>('[data-actie-tot]')?.dataset.actieTot;
+  if (actieTot && new Date() > new Date(`${actieTot}T23:59:59+01:00`)) {
+    document.querySelectorAll<HTMLElement>('[data-actie-december]').forEach((el) => (el.hidden = true));
+    document.querySelectorAll<HTMLElement>('[data-actie-daarna]').forEach((el) => (el.hidden = false));
+  }
+
   const options = document.querySelectorAll<HTMLButtonElement>('[data-billing-option]');
   const setBilling = (mode: 'kwartaal' | 'jaar') => {
     options.forEach((o) => o.setAttribute('aria-checked', String(o.dataset.billingOption === mode)));
