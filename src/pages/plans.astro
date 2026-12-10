@@ -28,29 +28,37 @@ const prijsFaq = [
   <section class="pb-20 lg:pb-28" aria-label="Abonnementen">
     <div class="container-rp">
       <!-- Actie (besluit Jordan 10-12-2026): t/m 31-12-2026 "Decemberactie", daarna "Starterskorting"; de korting blijft. Gelijk houden met src/config/actie.ts in de shop. -->
-      <p class="mb-6 text-center text-[15px] text-ink" data-actie-tot="2026-12-31">
-        <span class="mr-2 rounded-full bg-pink-100 px-3 py-1 text-sm font-medium text-pink-800"><span data-actie-december>Decemberactie</span><span data-actie-daarna hidden>Starterskorting</span></span>
-        50% korting bij jaarlijks betalen<span data-actie-december> (t/m 31 december)</span>.
-      </p>
+      <!-- Actie-opmaak gelijk aan de shop (wens Jordan 10-12-2026): -50%-label, chip met blauwe stip en DEAL-stickers. -->
+      <div class="mb-8 flex flex-wrap items-center justify-center gap-4 text-center" data-actie-tot="2026-12-31">
+        <span class="grid size-16 -rotate-6 place-items-center rounded-full bg-logo text-xl font-bold text-white shadow-[0_0_30px_rgba(24,24,255,.45)]" aria-hidden="true">-50%</span>
+        <div class="grid justify-items-center gap-2 sm:justify-items-start sm:text-left">
+          <p class="inline-flex w-fit items-center gap-2 rounded-full border border-brand-200 bg-white px-4 py-1.5 text-sm font-medium text-brand-600">
+            <span class="size-2 rounded-full bg-logo shadow-[0_0_12px_#1818ff]" aria-hidden="true"></span>
+            <span data-actie-december>Decemberactie · t/m 31 december</span><span data-actie-daarna hidden>Starterskorting</span>
+          </p>
+          <p class="text-[15px] text-ink">50% korting op Review Plus Online bij jaarlijks betalen.</p>
+        </div>
+      </div>
       <div class="mx-auto flex w-fit items-center gap-1 rounded-full bg-brand-100 p-1" role="radiogroup" aria-label="Facturering" data-billing>
         <button type="button" role="radio" aria-checked="true" data-billing-option="kwartaal" class="rounded-full px-5 py-2.5 text-[15px] transition-colors aria-checked:bg-white aria-checked:text-brand-600 aria-checked:shadow-sm">Per kwartaal</button>
         <button type="button" role="radio" aria-checked="false" data-billing-option="jaar" class="flex items-center gap-2 rounded-full px-5 py-2.5 text-[15px] transition-colors aria-checked:bg-white aria-checked:text-brand-600 aria-checked:shadow-sm">
-          Jaarlijks <span class="rounded-full bg-pink-100 px-2 py-0.5 text-xs text-pink-800">50% korting</span>
+          Jaarlijks <span class="rounded-full bg-logo px-2 py-0.5 text-xs font-bold text-white">-50%</span>
         </button>
       </div>
 
       <ul class="mt-12 grid gap-6 lg:grid-cols-3">
         {plannen.map((p) => (
-          <li class:list={['reveal flex flex-col overflow-hidden rounded-[var(--radius-panel)] border', p.uitgelicht ? 'border-brand-600 shadow-[var(--shadow-glow)]' : 'border-brand-200']}>
-            <div class:list={['grid gap-4 px-8 pb-12 pt-8 text-white', p.uitgelicht ? 'bg-gradient-to-br from-brand-600 to-brand-500' : 'bg-gradient-to-br from-brand-400 to-brand-300']}>
-              <p class="flex items-center gap-2 text-sm"><span class="size-1.5 rounded-full bg-white" aria-hidden="true"></span>{p.label}</p>
+          <li class:list={['reveal relative flex flex-col rounded-[var(--radius-panel)] border', p.uitgelicht ? 'border-transparent ring-4 ring-logo shadow-[0_0_40px_rgba(24,24,255,.3)]' : 'border-brand-200']}>
+            <span class="absolute -top-3 right-6 z-10 rotate-3 rounded-full bg-logo px-3 py-1 text-xs font-bold tracking-[0.15em] text-white shadow-md">DEAL</span>
+            <div class:list={['grid gap-4 rounded-t-[var(--radius-panel)] px-8 pb-12 pt-8 text-white', p.uitgelicht ? 'bg-gradient-to-br from-brand-600 to-brand-500' : 'bg-gradient-to-br from-brand-400 to-brand-300']}>
+              <p class="flex items-center gap-2 text-sm"><span class="size-1.5 rounded-full bg-white" aria-hidden="true"></span>{p.label}<span class="rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-logo">-50% bij jaarlijks</span></p>
               <p class="flex items-end gap-1">
                 <span class="text-[52px] font-medium leading-none tracking-[-0.03em]">€<span data-prijs-kwartaal={p.kwartaal} data-prijs-jaar={p.jaar}>{p.kwartaal}</span></span>
                 <span class="pb-1 text-sm text-white/85">/mnd</span>
               </p>
               <p class="-mt-2 text-sm text-white/90">€ <span data-prijs-kwartaal={inclBtwTekst(p.kwartaal)} data-prijs-jaar={inclBtwTekst(p.jaar)}>{inclBtwTekst(p.kwartaal)}</span> incl. 21% btw</p>
             </div>
-            <div class="-mt-6 flex flex-1 flex-col gap-6 rounded-t-[var(--radius-panel)] bg-white px-8 pb-8 pt-8">
+            <div class="-mt-6 flex flex-1 flex-col gap-6 rounded-[var(--radius-panel)] bg-white px-8 pb-8 pt-8">
               <div>
                 <h2 class="title">{p.naam}</h2>
                 <p class="mt-1 text-sm text-muted">Excl. btw · <span data-facturering>facturering per kwartaal</span></p>
