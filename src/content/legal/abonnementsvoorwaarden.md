@@ -1,7 +1,7 @@
 ---
 title: "Abonnementsvoorwaarden"
 description: "De voorwaarden voor een abonnement op Review Plus Online dat online wordt afgesloten, met betaling via automatische incasso."
-ingangsdatum: "10 december 2026"
+ingangsdatum: "11 december 2026"
 ---
 
 Deze Abonnementsvoorwaarden gelden voor een abonnement op Review Plus Online dat Licentienemer via de website van Review Plus afsluit. Ze vullen de Algemene Voorwaarden van Review Plus aan. Begrippen met een hoofdletter hebben de betekenis uit de Algemene Voorwaarden. Bij strijdigheid gaan deze Abonnementsvoorwaarden voor.

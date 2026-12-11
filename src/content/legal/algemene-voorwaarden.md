@@ -1,7 +1,7 @@
 ---
 title: "Algemene voorwaarden"
 description: "De algemene voorwaarden van Review Plus voor softwarelicenties en het gebruik van Review Plus Online."
-ingangsdatum: "10 december 2026"
+ingangsdatum: "11 december 2026"
 ---
 
 ## Artikel 1 – Definities
