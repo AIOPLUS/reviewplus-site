@@ -51,10 +51,7 @@ export default defineConfig({
     "/jobs/product-succes-manager": "/jobs",
     "/jobs/marketing-manager": "/jobs",
     "/jobs/ios-developer": "/jobs",
-    "/jobs/product-designer": "/jobs",
-    // Plan online afsluiten is gesloten (besluit Jordan 05-12-2026): oude links gaan naar het contactformulier.
-    "/aanmelden": "/contact",
-    "/welkom": "/contact"
+    "/jobs/product-designer": "/jobs"
   },
   build: { format: 'file' },
   output: 'static',

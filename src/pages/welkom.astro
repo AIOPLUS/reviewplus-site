@@ -1,0 +1,69 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/sections/PageHero.astro';
+import { brand } from '@/config/brand';
+
+/**
+ * Pagina na het aanmeldformulier (/aanmelden) als er geen machtigingslink van Moneybird terugkwam
+ * (`?machtiging=mail`): de link volgt dan per e-mail. Ook bruikbaar als link in de welkomstmail.
+ * Niet in de sitemap, niet geïndexeerd.
+ */
+---
+<BaseLayout
+  title="Welkom bij Review Plus"
+  description="Je aanmelding is ontvangen. Dit zijn de volgende stappen."
+  path="/welkom"
+  page="welkom"
+  noindex
+>
+  <PageHero line1="Welkom bij" line2="Review Plus" text="Je aanmelding is ontvangen. Je ontvangt binnen een paar minuten een bevestiging per e-mail." compact />
+
+  <section class="pb-16 lg:pb-24">
+    <div class="container-rp mx-auto grid max-w-[860px] gap-6">
+      <div class="soft-card grid gap-3 p-6" data-welkom-samenvatting hidden>
+        <p class="font-medium text-ink">Je plan</p>
+        <p class="text-ink-soft" data-welkom-tekst></p>
+      </div>
+
+      <ol class="grid gap-4">
+        <li class="card grid gap-2 p-6 md:p-8">
+          <p class="eyebrow w-fit">Stap 1</p>
+          <h2 class="title">Geef je machtiging</h2>
+          <p class="body-muted">Je abonnement start zodra je de machtiging voor automatische incasso hebt gegeven. Dat doe je op de beveiligde pagina van Moneybird, waarmee wij factureren, met een betaling van € 0,15 via iDEAL. De link staat in de mail die we je sturen. Niets ontvangen? Kijk ook in je spamfolder of mail naar <a class="text-brand-600 underline" href={`mailto:${brand.email}`}>{brand.email}</a>.</p>
+        </li>
+        <li class="card grid gap-2 p-6 md:p-8">
+          <p class="eyebrow w-fit">Stap 2</p>
+          <h2 class="title">Je eerste factuur</h2>
+          <p class="body-muted">Na de machtiging sturen we je eerste factuur per e-mail. Het bedrag wordt na ongeveer drie dagen automatisch afgeschreven. Omdat de incasso via Moneybird loopt, kan op je bankafschrift Moneybird staan in plaats van Review Plus.</p>
+        </li>
+        <li class="card grid gap-2 p-6 md:p-8">
+          <p class="eyebrow w-fit">Stap 3</p>
+          <h2 class="title">Log in en ga van start</h2>
+          <p class="body-muted">Je logt in op app.reviewplus.io met het e-mailadres dat je hebt opgegeven. In een korte onboarding zetten we samen alles goed op: je reviewcampagnes, je NFC-kaarten en de AI-reacties. We nemen contact met je op om een moment te plannen.</p>
+        </li>
+        <li class="card grid gap-2 p-6 md:p-8">
+          <p class="eyebrow w-fit">Stap 4</p>
+          <h2 class="title">Je welkomstpakket komt eraan</h2>
+          <p class="body-muted">Na je machtiging versturen we je gratis NFC-kaarten en totems naar het adres dat je hebt opgegeven.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  try {
+    const raw = sessionStorage.getItem('rp_abonnement');
+    const ref = new URLSearchParams(location.search).get('ref');
+    const d = raw ? (JSON.parse(raw) as { ref: string; naam: string; facturering: string; perMaand: number; perFactuur: number; totaal: number; pakket: string; email: string }) : null;
+    if (d && d.ref === ref) {
+      const euro = (n: number) => `€ ${n.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      const box = document.querySelector<HTMLElement>('[data-welkom-samenvatting]')!;
+      box.querySelector('[data-welkom-tekst]')!.textContent =
+        `${d.naam}, ${euro(d.perMaand)} per maand excl. btw (${d.facturering === 'jaar' ? 'per jaar' : 'per kwartaal'} vooraf: ${euro(d.perFactuur)} excl. btw, ${euro(d.totaal)} incl. 21% btw per factuur, via automatische incasso), inclusief gratis welkomstpakket: ${d.pakket}. Bevestiging verstuurd naar ${d.email}. Referentie: ${d.ref}.`;
+      box.hidden = false;
+    }
+  } catch {
+    /* geen samenvatting, geen probleem */
+  }
+</script>

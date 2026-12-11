@@ -41,12 +41,12 @@ De URL's zijn gelijk aan de Framer-site, zodat posities in Google behouden blijv
 
 ## Demo en plan
 
-Sinds 09-12-2026 (besluit Jordan) kun je geen plan meer online afsluiten; Teamleader sluit op 16-12-2026.
+Van 09-12 tot de nieuwe `/aanmelden` live staat kon je geen plan online afsluiten (besluit Jordan); sinds 10-12-2026 is besloten dat dit terugkomt, met een machtiging via Moneybird (zie hieronder).
 
 - **Demo** (sinds 10-12-2026): alle knoppen "Plan een demo" gaan naar `/demo` (`DEMO_URL` in `src/config/site.ts`). Die pagina toont de boekingspagina "Demo Review Plus" uit Google Agenda van support@reviewplus.io (`DEMO_BOOKING_URL`, als iframe met `?gv=true`, plus een link om hem los te openen). Instellingen staan in Google Agenda zelf: 30 minuten, ma–za 9:00–17:00 (Amsterdam), Google Meet, velden voornaam, achternaam, e-mail, telefoon (optioneel) en bedrijfsnaam (verplicht), e-mailverificatie aan. Beide kanten krijgen een bevestigingsmail met agenda-uitnodiging; de klant een herinnering een dag van tevoren. Bezette tijden in de agenda zijn niet te boeken.
 - De knoppen "Neem contact op" op `/plans` gaan naar `/contact?plan=<1-jaar|2-jaar|3-jaar>&facturering=<kwartaal|jaar>`; het formulier zet het plan in het veld `plan` van de payload en in het bericht.
 - **Prijzen** (sinds 10-12-2026, `src/config/content.ts`): per maand excl. btw, betaald per kwartaal (`kwartaal`) of per jaar met 50% korting (`jaar`). Maandelijks betalen kan niet meer.
-- `/aanmelden` en `/welkom` bestaan niet meer en sturen door naar `/contact` (`redirects` in `astro.config.mjs`). De route `request_type: abonnement` (5d) in Make krijgt geen aanvragen meer; module 121 rekent nog met de oude prijzen (maand/jaar), maar wordt niet meer gebruikt.
+- **Abonnement afsluiten** (besluit 10-12-2026, plan `docs/ABONNEMENT-AFSLUITEN.md` in `AIOPLUS/reviewplus`): `/aanmelden` is terug, alleen voor Nederlandse bedrijven. De klant kiest 1/2/3 jaar en per kwartaal of per jaar (`?plan=…&facturering=…` werkt vooraf), vult bedrijf en contactpersoon in en vinkt drie keer akkoord aan: voorwaarden (algemeen, abonnement, privacy, met versie), automatische incasso, bevoegd. De payload (`request_type: abonnement`) gaat naar Make-route 5d; Make antwoordt `{"ok": true, "machtigingUrl": "https://moneybird.com/…"}` en de site stuurt de klant naar die pagina van Moneybird (machtiging met een betaling van € 0,15). Zonder link (of als het geen moneybird.com-adres is) gaat de klant naar `/welkom?machtiging=mail`. `{"ok": false}` toont een foutmelding. Make rekent de prijs zelf opnieuw uit (module 121, gelijk houden met `content.ts`).
 
 ## Lokaal
 
