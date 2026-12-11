@@ -87,7 +87,7 @@ export const faq = [
 /**
  * Plannen. Prijzen per maand excl. btw: `kwartaal` bij facturering per kwartaal (de normale prijs),
  * `jaar` bij jaarlijkse facturering (50% korting). Maandelijks betalen kan niet meer (besluit Jordan 10-12-2026).
- * De oude Make-route "Abonnement afgesloten" (reviewplus.io/aanmelden) rekent nog met maand/jaar; die pagina is dicht.
+ * `/aanmelden` gebruikt deze prijzen ook; Make (route 5d "Abonnement afgesloten") rekent ze zelf opnieuw uit: houd die gelijk.
  */
 export const plannen = [
   { id: '1-jaar', maanden: 12, looptijd: '1 jaar', naam: 'Review Plus Online (1 jaar)', label: '1 jaar', kwartaal: '79,95', jaar: '39,95', pakket: '5 NFC-kaarten & 3 NFC-totems', pakketKort: '5 kaarten + 3 totems', support: 'Standaard', uitgelicht: false },

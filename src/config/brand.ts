@@ -68,6 +68,7 @@ export const footerNav = [
     title: 'Wettelijk',
     links: [
       { label: 'Algemene voorwaarden', href: '/term-and-conditions' },
+      { label: 'Abonnementsvoorwaarden', href: '/abonnementsvoorwaarden' },
       { label: 'Privacyverklaring', href: '/privacy-policy' },
     ],
   },
