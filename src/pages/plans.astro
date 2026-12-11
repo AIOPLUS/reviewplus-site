@@ -79,7 +79,7 @@ const prijsFaq = [
                   </li>
                 ))}
               </ul>
-              <a href={url(`/contact?plan=${p.id}&facturering=jaar`)} data-plan-link={p.id} class:list={['btn mt-auto w-full', p.uitgelicht ? 'btn-primary' : 'btn-soft']} data-track="plan_klik" data-track-plek={p.looptijd}>Neem contact op<span class="sr-only"> over {p.looptijd}</span></a>
+              <a href={url(`/aanmelden?plan=${p.id}&facturering=jaar`)} data-plan-link={p.id} class:list={['btn mt-auto w-full', p.uitgelicht ? 'btn-primary' : 'btn-soft']} data-track="plan_klik" data-track-plek={p.looptijd}>Kies dit plan<span class="sr-only">: {p.looptijd}</span></a>
             </div>
           </li>
         ))}
