@@ -35,7 +35,7 @@ export const extraFuncties = [
   { titel: 'Custom QR Codes', tekst: 'Maak unieke QR-codes om reviews te tracken.', kleur: 'lichtblauw', icoon: 'qr' },
   { titel: 'Social Media Tool', tekst: 'Deel je mooiste reviews direct op social media met kant-en-klare visuals.', kleur: 'roze', icoon: 'social' },
   { titel: 'Alle vestigingen in één account', tekst: 'Beheer meerdere locaties centraal en vergelijk hun reviews. Elke extra vestiging op maat geprijsd.', kleur: 'groen', icoon: 'locatie' },
-  { titel: 'Privé of openbaar: de klant kiest', tekst: 'Elke klant kiest zelf tussen een privébericht aan jou en een openbare review op Google. Zo hoor je ook wat iemand niet online zet, en kun je op elke review reageren.', kleur: 'geel', icoon: 'filter' },
+  { titel: 'Privéfeedback van klanten', tekst: 'Klanten kunnen hun feedback ook rechtstreeks aan jou geven. Zo hoor je wat er speelt, en kun je op elke review reageren.', kleur: 'geel', icoon: 'filter' },
 ] as const;
 
 export const uitkomsten = [
@@ -104,7 +104,7 @@ export const planKenmerken = ['Automatisch reviews verzamelen', 'AI-reacties op 
  */
 export const vergelijking = [
   { groep: 'Kernfuncties', rijen: ['Reviewcampagnes', 'Review-widgets', 'AI-reacties op reviews', 'Alles in één dashboard'] },
-  { groep: 'Groei & zichtbaarheid', rijen: ['Local Search Grid', 'NFC-kaarten & QR-codes', 'Privé of openbaar: de klant kiest'] },
+  { groep: 'Groei & zichtbaarheid', rijen: ['Local Search Grid', 'NFC-kaarten & QR-codes', 'Privéfeedback van klanten'] },
   { groep: 'Extra voordelen', rijen: ['Integraties', 'Rapportages'] },
 ] as const;
 

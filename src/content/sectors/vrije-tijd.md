@@ -21,7 +21,7 @@ faq:
   - vraag: Kan ik per spelleider of kamer zien hoe bezoekers het ervaren?
     antwoord: Ja. Met een eigen kaart, link of code per spelleider of kamer zie je waar de reviews vandaan komen en hoe bezoekers het ervaren.
   - vraag: Hoor ik ook wat bezoekers niet online zetten?
-    antwoord: Ja. Elke bezoeker kiest zelf tussen een privébericht aan jou en een openbare review op Google. Zo hoor je ook wat iemand niet online zet, en kun je op elke review reageren.
+    antwoord: Ja. Bezoekers kunnen hun feedback ook rechtstreeks en privé aan jou geven. Zo hoor je ook wat iemand niet online zet, en kun je op elke review reageren.
   - vraag: Welke platformen ondersteunt Review Plus?
     antwoord: Google Reviews, Trustpilot, Facebook en een eigen reviewpagina, allemaal zichtbaar in één dashboard.
 ---
