@@ -5,7 +5,7 @@ doelgroep: kappers, schoonheidssalons, nagelstudio's, sauna's, spa's en tattoosh
 metaTitle: Meer reviews voor je salon, spa of tattooshop | Review Plus
 metaDescription: Review Plus helpt kappers, schoonheidssalons, nagelstudio's, sauna's, spa's en tattooshops aan meer Google-reviews, met NFC-kaarten bij de kassa, automatische reviewverzoeken en AI-reacties.
 heroTitel: Meer reviews voor je salon of spa
-heroTekst: Een tevreden klant na een behandeling, saunadag of nieuwe tattoo is je beste reclame. Review Plus zorgt dat die ervaring ook online zichtbaar wordt.
+heroTekst: Na een behandeling, saunadag of nieuwe tattoo is de ervaring nog vers. Review Plus zorgt dat elke klant die ervaring makkelijk online kan delen.
 samenvatting: Review Plus vraagt je klanten na een behandeling of bezoek automatisch om een review, via een NFC-kaart bij de kassa of receptie, een QR-code of een bericht per e-mail, sms of WhatsApp. De AI beantwoordt elke review en je ziet alles in één dashboard.
 foto: foto-salon.jpg
 fotoAlt: Interieur van een beautysalon
