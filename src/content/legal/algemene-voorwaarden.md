@@ -1,7 +1,7 @@
 ---
 title: "Algemene voorwaarden"
 description: "De algemene voorwaarden van Review Plus voor softwarelicenties en het gebruik van Review Plus Online."
-ingangsdatum: "11 december 2026"
+ingangsdatum: "1 januari 2027"
 ---
 
 ## Artikel 1 – Definities
@@ -81,7 +81,7 @@ ingangsdatum: "11 december 2026"
 
 ## Artikel 5 – Duur van de Overeenkomst
 
-5.1 De Overeenkomst wordt aangegaan voor de overeengekomen vaste periode (1, 2 of 3 jaar).
+5.1 De Overeenkomst wordt aangegaan voor de overeengekomen vaste periode (bijvoorbeeld 3, 6 of 12 maanden, of een langere periode die schriftelijk is afgesproken).
 
 5.2 Tussentijdse opzegging is uitgesloten.
 

@@ -1,5 +1,5 @@
 import { brand } from '@/config/brand';
-import { plannen } from '@/config/content';
+import { pakket, perioden } from '@/config/content';
 import { absoluteUrl } from './url';
 
 type Json = Record<string, unknown>;
@@ -58,7 +58,7 @@ export function faqSchema(faq: readonly { vraag: string; antwoord: string }[]): 
   };
 }
 
-/** Review Plus Online als software, met de drie abonnementen als aanbiedingen (prijs per maand, excl. btw). */
+/** Review Plus Online als software, met de drie betaalperiodes als aanbiedingen (prijs per maand, excl. btw). */
 export function softwareSchema(): Json {
   return {
     '@context': 'https://schema.org',
@@ -68,15 +68,15 @@ export function softwareSchema(): Json {
     operatingSystem: 'Web, iOS, Android',
     url: absoluteUrl('/features'),
     publisher: { '@id': orgId },
-    offers: plannen.map((p) => ({
+    offers: perioden.map((p) => ({
       '@type': 'Offer',
-      name: p.naam,
-      price: p.kwartaal.replace(',', '.'),
+      name: `${pakket.naam} (${p.label.toLowerCase()})`,
+      price: p.perMaand.replace(',', '.'),
       priceCurrency: 'EUR',
       url: absoluteUrl('/plans'),
       priceSpecification: {
         '@type': 'UnitPriceSpecification',
-        price: p.kwartaal.replace(',', '.'),
+        price: p.perMaand.replace(',', '.'),
         priceCurrency: 'EUR',
         unitCode: 'MON',
         valueAddedTaxIncluded: false,
