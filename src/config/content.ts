@@ -34,8 +34,8 @@ export const extraFuncties = [
   { titel: 'Review Reports', tekst: 'Krijg maandelijks inzicht in je reviewprestaties.', kleur: 'blauw', icoon: 'rapport' },
   { titel: 'Custom QR Codes', tekst: 'Maak unieke QR-codes om reviews te tracken.', kleur: 'lichtblauw', icoon: 'qr' },
   { titel: 'Social Media Tool', tekst: 'Deel je mooiste reviews direct op social media met kant-en-klare visuals.', kleur: 'roze', icoon: 'social' },
-  { titel: 'Alle vestigingen in één account', tekst: 'Beheer meerdere locaties centraal en vergelijk hun reviews.', kleur: 'groen', icoon: 'locatie' },
-  { titel: 'Privé of openbaar: de klant kiest', tekst: 'Elke klant kiest zelf: een privébericht aan jou, of een openbare review op Google. Zo hoor je ook wat iemand niet online zet, en kun je op elke review reageren.', kleur: 'geel', icoon: 'filter' },
+  { titel: 'Alle vestigingen in één account', tekst: 'Beheer meerdere locaties centraal en vergelijk hun reviews. Elke extra vestiging op maat geprijsd.', kleur: 'groen', icoon: 'locatie' },
+  { titel: 'Privé of openbaar: de klant kiest', tekst: 'Elke klant kiest zelf tussen een privébericht aan jou en een openbare review op Google. Zo hoor je ook wat iemand niet online zet, en kun je op elke review reageren.', kleur: 'geel', icoon: 'filter' },
 ] as const;
 
 export const uitkomsten = [
@@ -81,7 +81,7 @@ export const faq = [
   },
   {
     vraag: 'Is Review Plus geschikt voor bedrijven met meerdere locaties?',
-    antwoord: 'Ja, Review Plus is ideaal voor bedrijven met meerdere vestigingen. Je beheert alle locaties, reviews en prestaties centraal vanuit één account. Dit maakt Review Plus zeer geschikt voor ketens, franchises en groeiende organisaties.',
+    antwoord: 'Ja, Review Plus is ideaal voor bedrijven met meerdere vestigingen. Je beheert alle locaties, reviews en prestaties centraal vanuit één account. Dit maakt Review Plus zeer geschikt voor ketens, franchises en groeiende organisaties. Elke extra vestiging kost een eigen bedrag; plan een demo, dan krijg je een aanbod per locatie.',
   },
 ] as const;
 
@@ -104,7 +104,7 @@ export const planKenmerken = ['Automatisch reviews verzamelen', 'AI-reacties op 
  */
 export const vergelijking = [
   { groep: 'Kernfuncties', rijen: ['Reviewcampagnes', 'Review-widgets', 'AI-reacties op reviews', 'Alles in één dashboard'] },
-  { groep: 'Groei & zichtbaarheid', rijen: ['Local Search Grid', 'NFC-kaarten & QR-codes', 'Privéfeedback van klanten'] },
+  { groep: 'Groei & zichtbaarheid', rijen: ['Local Search Grid', 'NFC-kaarten & QR-codes', 'Privé of openbaar: de klant kiest'] },
   { groep: 'Extra voordelen', rijen: ['Integraties', 'Rapportages'] },
 ] as const;
 

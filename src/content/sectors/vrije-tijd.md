@@ -14,14 +14,14 @@ toepassingen:
   - titel: Direct na het bezoek
     tekst: Een NFC-totem bij de uitgang van de escape room, naast de kassa van de gamehal of op de toonbank van de coffeeshop. Bezoekers tikken en delen hun ervaring meteen.
   - titel: Per spelleider of ruimte
-    tekst: Geef spelleiders een eigen kaart of koppel een code aan elke kamer, en zie welke ervaring de beste reviews oplevert.
+    tekst: Geef spelleiders een eigen kaart of koppel een code aan elke kamer, en zie per spelleider of kamer hoe bezoekers het ervaren.
   - titel: Na de online boeking
     tekst: Stuur na het bezoek automatisch een reviewverzoek naar degene die heeft geboekt, per e-mail, sms of WhatsApp.
 faq:
   - vraag: Kan ik per spelleider of kamer zien hoe bezoekers het ervaren?
     antwoord: Ja. Met een eigen kaart, link of code per spelleider of kamer zie je waar de reviews vandaan komen en hoe bezoekers het ervaren.
   - vraag: Hoor ik ook wat bezoekers niet online zetten?
-    antwoord: Ja. Elke bezoeker kiest zelf een privébericht aan jou, of een openbare review op Google. Zo hoor je ook wat iemand niet online zet, en kun je op elke review reageren.
+    antwoord: Ja. Elke bezoeker kiest zelf tussen een privébericht aan jou en een openbare review op Google. Zo hoor je ook wat iemand niet online zet, en kun je op elke review reageren.
   - vraag: Welke platformen ondersteunt Review Plus?
     antwoord: Google Reviews, Trustpilot, Facebook en een eigen reviewpagina, allemaal zichtbaar in één dashboard.
 ---

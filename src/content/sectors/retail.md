@@ -20,7 +20,7 @@ toepassingen:
     tekst: Vergelijk scores en aantallen per filiaal en zie direct waar het beter kan.
 faq:
   - vraag: Kan ik meerdere filialen beheren?
-    antwoord: Ja, je beheert alle locaties centraal vanuit één account.
+    antwoord: Ja, je beheert alle locaties centraal vanuit één account. Elke extra vestiging kost een eigen bedrag; plan een demo, dan krijg je een aanbod per locatie.
   - vraag: Welke platformen ondersteunt Review Plus?
     antwoord: Google Reviews, Trustpilot, Facebook en een eigen reviewpagina, allemaal zichtbaar in één dashboard.
 ---

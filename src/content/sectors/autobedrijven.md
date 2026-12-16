@@ -16,10 +16,10 @@ toepassingen:
   - titel: Per verkoper of vestiging
     tekst: Zie per verkoper of vestiging hoe klanten het ervaren, en stuur daarop bij.
   - titel: Snel reageren op kritiek
-    tekst: Elke klant kiest zelf een privébericht aan jou, of een openbare review op Google. Op elke review reageer je professioneel met een AI-voorstel dat je zelf kunt aanpassen.
+    tekst: Elke klant kiest zelf tussen een privébericht aan jou en een openbare review op Google. Op elke review reageer je professioneel met een AI-voorstel dat je zelf kunt aanpassen.
 faq:
   - vraag: Kan ik meerdere vestigingen beheren?
-    antwoord: Ja. Je beheert alle locaties, reviews en prestaties centraal vanuit één account.
+    antwoord: Ja. Je beheert alle locaties, reviews en prestaties centraal vanuit één account. Elke extra vestiging kost een eigen bedrag; plan een demo, dan krijg je een aanbod per locatie.
   - vraag: Welke platformen ondersteunt Review Plus?
     antwoord: Alle belangrijke platformen, waaronder Google Reviews, Trustpilot en Facebook, plus een eigen reviewpagina.
   - vraag: Hoe snel zie ik resultaat?

@@ -23,5 +23,5 @@ faq:
   - vraag: Kan ik per trainer zien hoe leden het ervaren?
     antwoord: Ja. Met een eigen kaart of link per trainer of locatie zie je waar de reviews vandaan komen en hoe leden het ervaren.
   - vraag: Is het geschikt voor clubs met meerdere vestigingen?
-    antwoord: Ja, je beheert alle locaties centraal vanuit één account.
+    antwoord: Ja, je beheert alle locaties centraal vanuit één account. Elke extra vestiging kost een eigen bedrag; plan een demo, dan krijg je een aanbod per locatie.
 ---

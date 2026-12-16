@@ -15,14 +15,14 @@ toepassingen:
   - titel: Direct na de behandeling
     tekst: Leg een NFC-kaart of totem bij de kassa of receptie. Klanten en saunagasten laten hun review achter terwijl ze afrekenen.
   - titel: Per stylist, therapeut of artiest
-    tekst: Geef elke kapper, therapeut of tattooartiest een eigen kaart of link en zie per medewerker of locatie hoe klanten het ervaren.
+    tekst: Geef elke kapper, therapeut of tattooartiest een eigen kaart of link en zie per persoon hoe klanten het ervaren.
   - titel: Reviews op je website en social media
     tekst: Toon je mooiste reviews met widgets op je website en deel ze met kant-en-klare visuals op social media.
 faq:
   - vraag: Kan ik reviews tonen op mijn website?
     antwoord: Ja, met de widgets van Review Plus toon je je reviews eenvoudig op je eigen website.
   - vraag: Werkt het ook met meerdere medewerkers of artiesten?
-    antwoord: Ja. Geef elke medewerker een eigen kaart of link en zie per persoon hoeveel reviews er binnenkomen.
+    antwoord: Ja. Geef elke medewerker een eigen kaart of link en zie per persoon hoe klanten het ervaren.
   - vraag: Kan ik automatisch een verzoek sturen na een afspraak?
     antwoord: Ja. Na een afspraak of bezoek stuurt Review Plus automatisch een reviewverzoek per e-mail, sms of WhatsApp.
 ---

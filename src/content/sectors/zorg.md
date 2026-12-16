@@ -17,12 +17,12 @@ toepassingen:
   - titel: Zorgvuldig reageren
     tekst: De AI stelt een professioneel antwoord voor dat je altijd zelf kunt nakijken, zodat je geen medische details deelt.
   - titel: Privé of openbaar, de patiënt kiest
-    tekst: Elke patiënt kiest zelf een privébericht aan jou, of een openbare review op Google. Zo hoor je ook wat iemand niet online zet, en kun je het gesprek aangaan.
+    tekst: Elke patiënt kiest zelf tussen een privébericht aan jou en een openbare review op Google. Zo hoor je ook wat iemand niet online zet, en kun je het gesprek aangaan.
 faq:
   - vraag: Kan ik elke AI-reactie eerst controleren?
     antwoord: Ja. Je kunt de voorgestelde reacties bekijken en aanpassen voordat ze online komen.
   - vraag: Is Review Plus geschikt voor praktijken met meerdere locaties?
-    antwoord: Ja, je beheert alle locaties centraal vanuit één account.
+    antwoord: Ja, je beheert alle locaties centraal vanuit één account. Elke extra vestiging kost een eigen bedrag; plan een demo, dan krijg je een aanbod per locatie.
   - vraag: Heb ik technische kennis nodig?
     antwoord: Nee. We helpen je bij de start en Review Plus werkt zonder IT-kennis.
 ---

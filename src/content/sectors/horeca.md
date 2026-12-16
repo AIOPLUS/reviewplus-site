@@ -24,5 +24,5 @@ faq:
   - vraag: Moet mijn personeel iets doen?
     antwoord: Nee. De kaarten en totems werken zonder uitleg; gasten tikken of scannen zelf. Je kunt medewerkers wel een eigen kaart geven om per medewerker te zien hoe gasten het ervaren.
   - vraag: Hoor ik ook wat gasten niet online zetten?
-    antwoord: Ja. Elke gast kiest zelf een privébericht aan jou, of een openbare review op Google. Zo hoor je ook wat iemand niet online zet, en kun je op elke review reageren.
+    antwoord: Ja. Elke gast kiest zelf tussen een privébericht aan jou en een openbare review op Google. Zo hoor je ook wat iemand niet online zet, en kun je op elke review reageren.
 ---

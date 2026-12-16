@@ -21,7 +21,7 @@ Daarnaast is een kaart op de toonbank een zichtbare herinnering, voor klanten é
 
 ## Waar zet je hem neer?
 
-Zet de kaart of totem op de plek waar klanten even de tijd hebben:
+Zet de kaart of totem op een plek waar elke klant langskomt en even de tijd heeft:
 
 - **bij de kassa of balie**, tijdens het afrekenen;
 - **op tafel**, in restaurants, cafés en hotels;
@@ -39,4 +39,4 @@ Geef je elke medewerker een eigen kaart, dan zie je ook per medewerker hoe klant
 
 ## Aan de slag
 
-Bij elk abonnement van Review Plus krijg je NFC-reviewkaarten en -totems in je [welkomstpakket](../plans), gekoppeld aan je eigen profiel. In combinatie met het [Review Plus-platform](../features) zie je precies hoeveel reviews elke kaart oplevert en beantwoordt de AI elke review in jouw stijl.
+Bij elk abonnement van Review Plus krijg je NFC-reviewkaarten en -totems in je [welkomstpakket](../plans), gekoppeld aan je eigen profiel. In combinatie met het [Review Plus-platform](../features) zie je per kaart welke reviews binnenkomen en beantwoordt de AI elke review in jouw stijl.
