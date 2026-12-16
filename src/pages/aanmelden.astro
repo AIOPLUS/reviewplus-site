@@ -61,7 +61,7 @@ const duurste = perioden[0].perMaand;
                   <span class="text-lg font-medium text-ink">{p.label}</span>
                   <span class="text-sm text-ink-soft">€ {p.perMaand} p/m excl. btw</span>
                   <span class="text-xs text-muted">€ {euroKort(perFactuur(p.perMaand, p.maanden))} per {p.eenheid} vooraf · {p.vast} vast</span>
-                  {bespaar > 0 && <span class="mt-1 w-fit rounded-full bg-brand-50 px-2 py-0.5 text-xs font-medium text-brand-600 ring-1 ring-brand-200">Bespaar € {euroKort(bespaar)} per jaar</span>}
+                  {bespaar > 0 && <span class="mt-1 w-fit rounded-full bg-brand-50 px-2 py-0.5 text-xs font-medium text-brand-600 ring-1 ring-brand-200">Bespaar € {euroKort(bespaar)} per jaar t.o.v. per kwartaal</span>}
                 </label>
               );
             })}

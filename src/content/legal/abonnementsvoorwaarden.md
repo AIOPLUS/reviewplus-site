@@ -4,7 +4,7 @@ description: "De voorwaarden voor een abonnement op Review Plus Online dat onlin
 ingangsdatum: "1 januari 2027"
 ---
 
-Deze Abonnementsvoorwaarden gelden voor een abonnement op Review Plus Online dat Licentienemer via de website van Review Plus afsluit. Ze vullen de Algemene Voorwaarden van Review Plus aan. Begrippen met een hoofdletter hebben de betekenis uit de Algemene Voorwaarden. Bij strijdigheid gaan deze Abonnementsvoorwaarden voor. Voor een abonnement dat vóór 1 januari 2027 is afgesloten, blijft de versie gelden die toen van toepassing was.
+Deze Abonnementsvoorwaarden gelden voor een abonnement op Review Plus Online dat Licentienemer via de website van Review Plus afsluit. Ze vullen de Algemene Voorwaarden van Review Plus aan. Begrippen met een hoofdletter hebben de betekenis uit de Algemene Voorwaarden. Bij strijdigheid gaan deze Abonnementsvoorwaarden voor. Voor een abonnement dat vóór 1 januari 2027 is afgesloten, blijft de versie gelden die toen van toepassing was: de [Abonnementsvoorwaarden van 11 december 2026](/abonnementsvoorwaarden-2026-12-11) en de [Algemene Voorwaarden van 11 december 2026](/term-and-conditions-2026-12-11).
 
 ## Artikel 1 – Afsluiten
 
@@ -22,7 +22,7 @@ Deze Abonnementsvoorwaarden gelden voor een abonnement op Review Plus Online dat
 
 2.3 De Overeenkomst wordt na afloop automatisch verlengd voor dezelfde looptijd, tenzij Licentienemer uiterlijk 30 dagen vóór het einde schriftelijk opzegt via support@reviewplus.io.
 
-2.4 Wil Licentienemer bij een verlenging overstappen naar een andere periode, dan meldt hij dat uiterlijk 30 dagen vóór het einde via support@reviewplus.io. De nieuwe periode en de prijs die daarbij hoort, gaan in bij de verlenging.
+2.4 Wil Licentienemer bij een verlenging overstappen naar een andere periode, dan meldt hij dat uiterlijk 30 dagen vóór het einde via support@reviewplus.io. De nieuwe periode gaat in bij de verlenging, tegen de prijs per maand die op dat moment voor die periode op de website staat.
 
 ## Artikel 3 – Prijs en facturering
 

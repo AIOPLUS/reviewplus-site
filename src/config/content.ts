@@ -110,7 +110,7 @@ export const planKenmerken = ['Automatisch reviews verzamelen', 'AI-reacties op 
 
 /**
  * Vergelijkingstabel: alleen de echte rijen van de huidige site (template-rijen als "Budgeting" zijn verwijderd).
- * TODO: Jordan controleert of alle functies in alle drie de plannen zitten.
+ * Sinds Pakket A (1-1-2027) is er één pakket: elke betaalperiode heeft dezelfde functies.
  */
 export const vergelijking = [
   { groep: 'Kernfuncties', rijen: ['Reviewcampagnes', 'Review-widgets', 'AI-reacties op reviews', 'Alles in één dashboard'] },
