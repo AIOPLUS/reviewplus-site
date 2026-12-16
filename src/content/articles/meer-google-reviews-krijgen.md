@@ -29,7 +29,7 @@ Niet elke klant komt langs de balie. Na een online bestelling, een afspraak of e
 
 ## 5. Betrek je hele team
 
-Je medewerkers spreken de klanten, dus zij zijn degenen die het moeten vragen. Leg uit waarom reviews belangrijk zijn en maak het meetbaar: met een eigen kaart of link per medewerker zie je wie de meeste reviews binnenhaalt. Dat maakt er een sportief teamdoel van in plaats van een verplicht nummer.
+Je medewerkers spreken de klanten, dus zij zijn degenen die het moeten vragen. Leg uit waarom reviews belangrijk zijn en vraag het aan elke klant, niet alleen aan de tevreden klanten. Met een eigen kaart of link per medewerker zie je per medewerker hoe klanten het ervaren. Stel geen aantallen als doel en beloon medewerkers niet per review.
 
 ## 6. Reageer op elke review
 

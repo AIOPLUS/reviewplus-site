@@ -16,11 +16,11 @@ export const stats = {
 export const hoofdfuncties = [
   {
     titel: 'Eenvoudig reviews verzamelen',
-    tekst: 'Verzamel moeiteloos meer reviews via NFC-kaarten, QR-codes en slimme links. Zie precies welke medewerker of locatie de meeste reviews binnenhaalt.',
+    tekst: 'Verzamel moeiteloos meer reviews via NFC-kaarten, QR-codes en slimme links. Zie per medewerker of locatie hoe klanten het ervaren.',
   },
   {
-    titel: 'AI die automatisch op al je reviews reageert',
-    tekst: 'Onze AI beantwoordt al je reviews — snel, professioneel en in jouw stijl. Jij bespaart tijd, terwijl klanten zich gehoord voelen.',
+    titel: 'AI schrijft een antwoord op elke review',
+    tekst: 'AI schrijft een voorstel voor elk antwoord, in jouw stijl: jij verstuurt het, of je laat het automatisch plaatsen. Zo voelt elke klant zich gehoord.',
   },
   {
     titel: 'Overzicht van al je reviewplatformen in één dashboard',
@@ -33,8 +33,8 @@ export const extraFuncties = [
   { titel: 'Review Reports', tekst: 'Krijg maandelijks inzicht in je reviewprestaties.', kleur: 'blauw', icoon: 'rapport' },
   { titel: 'Custom QR Codes', tekst: 'Maak unieke QR-codes om reviews te tracken.', kleur: 'lichtblauw', icoon: 'qr' },
   { titel: 'Social Media Tool', tekst: 'Deel je mooiste reviews direct op social media met kant-en-klare visuals.', kleur: 'roze', icoon: 'social' },
-  { titel: 'Beloningen voor Reviews', tekst: 'Stimuleer klanten om feedback te geven met leuke acties en beloningen.', kleur: 'groen', icoon: 'beloning' },
-  { titel: 'Negatieve Review Filtering', tekst: 'Ontvang negatieve feedback privé, zonder impact op je score.', kleur: 'geel', icoon: 'filter' },
+  { titel: 'Alle vestigingen in één account', tekst: 'Beheer meerdere locaties centraal en vergelijk hun reviews.', kleur: 'groen', icoon: 'locatie' },
+  { titel: 'Privé of openbaar: de klant kiest', tekst: 'Elke klant kiest zelf: een privébericht aan jou, of een openbare review op Google. Zo hoor je ook wat iemand niet online zet, en kun je op elke review reageren.', kleur: 'geel', icoon: 'filter' },
 ] as const;
 
 export const uitkomsten = [

@@ -14,9 +14,9 @@ toepassingen:
   - titel: Na aflevering of onderhoud
     tekst: Een NFC-kaart bij de balie of een automatisch bericht na de werkplaatsafspraak. De klant geeft direct zijn mening.
   - titel: Per verkoper of vestiging
-    tekst: Zie welke verkoper of vestiging de meeste en beste reviews binnenhaalt, en stuur daarop bij.
+    tekst: Zie per verkoper of vestiging hoe klanten het ervaren, en stuur daarop bij.
   - titel: Snel reageren op kritiek
-    tekst: Ontvang negatieve feedback eerst privé en reageer professioneel met een AI-voorstel dat je zelf kunt aanpassen.
+    tekst: Elke klant kiest zelf een privébericht aan jou, of een openbare review op Google. Op elke review reageer je professioneel met een AI-voorstel dat je zelf kunt aanpassen.
 faq:
   - vraag: Kan ik meerdere vestigingen beheren?
     antwoord: Ja. Je beheert alle locaties, reviews en prestaties centraal vanuit één account.

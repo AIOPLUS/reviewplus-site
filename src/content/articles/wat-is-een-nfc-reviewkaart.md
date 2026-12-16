@@ -28,7 +28,7 @@ Zet de kaart of totem op de plek waar klanten tevreden zijn en even de tijd hebb
 - **bij de uitgang**, bijvoorbeeld na een escape room of een behandeling;
 - **bij de medewerker**, als kaartje dat een monteur, stylist of bezorger kan laten zien.
 
-Geef je elke medewerker een eigen kaart, dan zie je ook wie de meeste reviews binnenhaalt.
+Geef je elke medewerker een eigen kaart, dan zie je ook per medewerker hoe klanten het ervaren.
 
 ## Waar let je op?
 

@@ -16,13 +16,13 @@ toepassingen:
     tekst: Een NFC-kaart of totem op tafel of bij de kassa. Gasten tikken met hun telefoon en komen direct op je reviewpagina.
   - titel: Elke review een antwoord
     tekst: De AI stelt een persoonlijk antwoord op in jouw stijl. Zo reageer je ook op drukke avonden op iedere gast.
-  - titel: Zie welke medewerker scoort
-    tekst: Geef medewerkers een eigen kaart en zie wie de meeste reviews binnenhaalt. Handig voor een beloning of een wedstrijdje.
+  - titel: Inzicht per medewerker
+    tekst: Geef medewerkers een eigen kaart en zie per medewerker hoe gasten het ervaren.
 faq:
   - vraag: Werkt Review Plus ook voor Tripadvisor?
     antwoord: Ja. Je kunt reviews verzamelen voor Google, Tripadvisor en andere platformen, en ze allemaal volgen in één dashboard.
   - vraag: Moet mijn personeel iets doen?
-    antwoord: Nee. De kaarten en totems werken zonder uitleg; gasten tikken of scannen zelf. Je kunt medewerkers wel een eigen kaart geven om te zien wie de meeste reviews ophaalt.
-  - vraag: Kan ik negatieve feedback eerst zelf lezen?
-    antwoord: Ja. Met negatieve review filtering ontvang je kritische feedback privé, zodat je het kunt oplossen voordat het online komt.
+    antwoord: Nee. De kaarten en totems werken zonder uitleg; gasten tikken of scannen zelf. Je kunt medewerkers wel een eigen kaart geven om per medewerker te zien hoe gasten het ervaren.
+  - vraag: Hoor ik ook wat gasten niet online zetten?
+    antwoord: Ja. Elke gast kiest zelf een privébericht aan jou, of een openbare review op Google. Zo hoor je ook wat iemand niet online zet, en kun je op elke review reageren.
 ---

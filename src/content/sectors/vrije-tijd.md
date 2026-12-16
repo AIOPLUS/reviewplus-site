@@ -18,10 +18,10 @@ toepassingen:
   - titel: Na de online boeking
     tekst: Stuur na het bezoek automatisch een reviewverzoek naar degene die heeft geboekt, per e-mail, sms of WhatsApp.
 faq:
-  - vraag: Kan ik zien welke spelleider of kamer de beste reviews krijgt?
-    antwoord: Ja. Met een eigen kaart, link of code per spelleider of kamer zie je precies waar de reviews vandaan komen.
-  - vraag: Kan ik negatieve feedback eerst zelf lezen?
-    antwoord: Ja. Met negatieve review filtering ontvang je kritische feedback privé, zodat je het kunt oplossen voordat het online komt.
+  - vraag: Kan ik per spelleider of kamer zien hoe bezoekers het ervaren?
+    antwoord: Ja. Met een eigen kaart, link of code per spelleider of kamer zie je waar de reviews vandaan komen en hoe bezoekers het ervaren.
+  - vraag: Hoor ik ook wat bezoekers niet online zetten?
+    antwoord: Ja. Elke bezoeker kiest zelf een privébericht aan jou, of een openbare review op Google. Zo hoor je ook wat iemand niet online zet, en kun je op elke review reageren.
   - vraag: Welke platformen ondersteunt Review Plus?
     antwoord: Google Reviews, Trustpilot, Facebook en een eigen reviewpagina, allemaal zichtbaar in één dashboard.
 ---

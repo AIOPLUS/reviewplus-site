@@ -15,7 +15,7 @@ toepassingen:
   - titel: Direct na de behandeling
     tekst: Leg een NFC-kaart of totem bij de kassa of receptie. Klanten en saunagasten laten hun review achter terwijl ze afrekenen.
   - titel: Per stylist, therapeut of artiest
-    tekst: Geef elke kapper, therapeut of tattooartiest een eigen kaart of link en zie wie de meeste en beste reviews binnenhaalt.
+    tekst: Geef elke kapper, therapeut of tattooartiest een eigen kaart of link en zie per medewerker of locatie hoe klanten het ervaren.
   - titel: Reviews op je website en social media
     tekst: Toon je mooiste reviews met widgets op je website en deel ze met kant-en-klare visuals op social media.
 faq:
