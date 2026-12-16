@@ -13,7 +13,7 @@ Het goede nieuws: met een paar vaste gewoontes verander je dat. Dit zijn zeven m
 
 De belangrijkste stap is ook de simpelste: vraag erom. Het beste moment is direct na een goede ervaring, als de klant nog tevreden aan de kassa staat, net zijn auto ophaalt of het restaurant verlaat. Een dag later is de ervaring al minder vers en is de kans kleiner dat iemand de moeite neemt.
 
-Maak er een vast onderdeel van het afrekenen of afronden van. Een korte zin is genoeg: "Fijn dat je tevreden bent. Zou je dat op Google willen zeggen? Dat helpt ons enorm."
+Maak er een vast onderdeel van het afrekenen of afronden van. Een korte zin is genoeg: "Hoe was het? Wil je dat op Google laten weten? Dat helpt ons enorm."
 
 ## 2. Maak het zo kort mogelijk
 

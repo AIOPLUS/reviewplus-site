@@ -1,11 +1,12 @@
 /**
  * Teksten van reviewplus.io, overgenomen van de Framer-site (september 2026) met kleine taalcorrecties.
- * Cijfers (900+ bedrijven, 220 uur, 15%, 28%) komen van de huidige site; Jordan is verantwoordelijk voor de onderbouwing.
+ * Cijfers: 500+ (telling Jordan 16-12-2026: klanten die Jordan zelf sloot, extra locaties tellen niet mee; "kozen al voor",
+ * omdat niet zeker is dat ze allemaal nog klant zijn). 220 uur, 15% en 28% komen van de huidige site (besluit Jordan: blijven).
  */
 
 export const stats = {
-  bedrijven: '900+',
-  bedrijvenTekst: 'Meer dan 900 bedrijven vertrouwen al op onze review-oplossing.',
+  bedrijven: '500+',
+  bedrijvenTekst: 'Meer dan 500 ondernemers kozen al voor Review Plus.',
   items: [
     { waarde: 220, suffix: 'U', label: 'Tijd bespaard door automatiseringen', icoon: 'klok', stijl: 'licht' },
     { waarde: 15, suffix: '%', label: 'Gemiddelde omzetstijging', icoon: 'pijl', stijl: 'licht' },
@@ -103,7 +104,7 @@ export const planKenmerken = ['Automatisch reviews verzamelen', 'AI-reacties op 
  */
 export const vergelijking = [
   { groep: 'Kernfuncties', rijen: ['Reviewcampagnes', 'Review-widgets', 'AI-reacties op reviews', 'Alles in één dashboard'] },
-  { groep: 'Groei & zichtbaarheid', rijen: ['Local Search Grid', 'NFC-kaarten & QR-codes', 'Feedback afvangen'] },
+  { groep: 'Groei & zichtbaarheid', rijen: ['Local Search Grid', 'NFC-kaarten & QR-codes', 'Privéfeedback van klanten'] },
   { groep: 'Extra voordelen', rijen: ['Integraties', 'Rapportages'] },
 ] as const;
 
