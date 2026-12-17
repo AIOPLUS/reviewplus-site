@@ -23,5 +23,5 @@ faq:
   - vraag: Kan ik zien welke trainer de meeste reviews ophaalt?
     antwoord: Ja. Per kaart of link zie je hoeveel reviews er binnenkomen, zodat je per trainer of locatie kunt vergelijken.
   - vraag: Is het geschikt voor clubs met meerdere vestigingen?
-    antwoord: Ja, je beheert alle locaties centraal vanuit één account.
+    antwoord: Ja, je beheert alle locaties centraal vanuit één account. Elke extra vestiging kost een eigen bedrag; plan een demo, dan krijg je een aanbod per locatie.
 ---

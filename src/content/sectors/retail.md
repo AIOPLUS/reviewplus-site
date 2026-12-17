@@ -14,15 +14,13 @@ volgorde: 6
 toepassingen:
   - titel: Totem bij de kassa
     tekst: Een NFC-totem naast de pinautomaat. Klanten tikken en laten hun review achter terwijl ze afrekenen.
-  - titel: Beloning voor feedback
-    tekst: Stimuleer klanten met een leuke actie of beloning om hun ervaring te delen.
+  - titel: Elke review een antwoord
+    tekst: De AI stelt een persoonlijk antwoord op in jouw stijl. Jij verstuurt het, of je laat het automatisch plaatsen.
   - titel: Alle filialen in één dashboard
     tekst: Vergelijk scores en aantallen per filiaal en zie direct waar het beter kan.
 faq:
   - vraag: Kan ik meerdere filialen beheren?
-    antwoord: Ja, je beheert alle locaties centraal vanuit één account.
-  - vraag: Mag ik klanten belonen voor een review?
-    antwoord: Review Plus biedt acties en beloningen om feedback te stimuleren. Let wel op de regels van het reviewplatform; in een demo leggen we uit wat wel en niet mag.
+    antwoord: Ja, je beheert alle locaties centraal vanuit één account. Elke extra vestiging kost een eigen bedrag; plan een demo, dan krijg je een aanbod per locatie.
   - vraag: Welke platformen ondersteunt Review Plus?
     antwoord: Google Reviews, Trustpilot, Facebook en een eigen reviewpagina, allemaal zichtbaar in één dashboard.
 ---
