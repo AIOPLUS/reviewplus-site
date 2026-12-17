@@ -30,7 +30,7 @@ Deze Abonnementsvoorwaarden gelden voor een abonnement op Review Plus Online dat
 
 3.2 Er wordt telkens vooraf gefactureerd voor de hele periode: het hele kwartaal, het hele halfjaar of het hele jaar.
 
-3.3 Bij een verlenging blijft de prijs per maand van de gekozen periode gelden, tenzij Review Plus de tarieven aanpast volgens artikel 3.4.
+3.3 Bij een verlenging blijft de prijs per maand van de gekozen periode gelden. Past Review Plus de tarieven aan (artikel 3.4), dan geldt de nieuwe prijs pas vanaf de eerstvolgende verlenging en kondigt Review Plus die uiterlijk 60 dagen vóór het einde van de lopende periode aan, zodat Licentienemer nog kan opzeggen.
 
 3.4 Review Plus kan de tarieven aanpassen volgens artikel 8 van de Algemene Voorwaarden.
 

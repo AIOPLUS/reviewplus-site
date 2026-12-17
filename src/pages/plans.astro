@@ -7,13 +7,14 @@ import { pakket, perioden, planKenmerken, vergelijking } from '@/config/content'
 import { breadcrumbSchema, faqSchema, softwareSchema } from '@/lib/schema';
 import { DEMO_URL } from '@/config/site';
 import { url } from '@/lib/url';
-import { bedrag, bespaarPerJaar, euroKort, inclBtwTekst, perFactuur } from '@/lib/prijs';
+import { bedrag, bespaarPerJaar, euroKort, formatEuro, inclBtw, inclBtwTekst, perFactuur } from '@/lib/prijs';
 
 // Pakket A (besluit Jordan 16-12-2026): één pakket, drie betaalperiodes, looptijd = betaalperiode. Geen actie of korting.
 const duurste = perioden[0].perMaand;
 const kaarten = perioden.map((p) => ({
   ...p,
   factuur: euroKort(perFactuur(p.perMaand, p.maanden)),
+  factuurIncl: formatEuro(inclBtw(perFactuur(p.perMaand, p.maanden))),
   bespaar: bespaarPerJaar(p.perMaand, duurste),
 }));
 const laagste = [...perioden].sort((a, b) => bedrag(a.perMaand) - bedrag(b.perMaand))[0]!;
@@ -21,9 +22,10 @@ const prijsLijst = perioden.map((p) => `€ ${p.perMaand} ${p.label.toLowerCase(
 const looptijden = `${perioden.slice(0, -1).map((p) => p.maanden).join(', ')} of ${perioden[perioden.length - 1]!.maanden} maanden`;
 
 const prijsFaq = [
-  { vraag: 'Zijn de prijzen inclusief btw?', antwoord: 'De prijzen zijn per maand en exclusief btw. Bij elke prijs staat ook het bedrag inclusief 21% btw. Voor Belgische bedrijven met een geldig btw-nummer wordt de btw verlegd.' },
+  { vraag: 'Zijn de prijzen inclusief btw?', antwoord: 'De prijzen zijn per maand en exclusief btw. Bij elke prijs staat ook het bedrag inclusief 21% btw. Belgisch bedrijf? Neem contact op, dan maken we een aanbod.' },
   { vraag: 'Wat is het verschil tussen per kwartaal, per halfjaar en per jaar?', antwoord: `Het pakket is precies hetzelfde. Je kiest alleen hoe lang je vooruitbetaalt, en zo lang zit je ook vast: ${looptijden}. Hoe langer, hoe lager de prijs per maand: ${prijsLijst} (per maand, excl. btw).` },
   { vraag: 'Zit ik lang vast?', antwoord: 'Nooit langer dan de periode die je vooruitbetaalt. Zeg je niet uiterlijk 30 dagen voor het einde op, dan verlengt je abonnement met dezelfde periode. Wil je bij de verlenging een andere periode, mail ons dan.' },
+  { vraag: 'Hoe zeg ik op?', antwoord: 'Mail support@reviewplus.io uiterlijk 30 dagen voor het einde van je periode. Bij elke verlenging kun je ook overstappen naar een andere periode.' },
   { vraag: 'Wat zit er in het welkomstpakket?', antwoord: `Bij elk abonnement krijg je gratis ${pakket.welkomstpakket.replace('&', 'en')}, zodat je direct reviews kunt verzamelen. Meer nodig? Extra kaarten en totems bestel je los in onze shop.` },
   { vraag: 'Kan ik Review Plus eerst zien?', antwoord: 'Ja. Plan via reviewplus.io/demo zelf een vrijblijvende demo van 30 minuten via Google Meet, dan laten we zien hoe Review Plus werkt voor jouw bedrijf.' },
   { vraag: 'Ik heb meerdere vestigingen.', antwoord: 'Plan een demo of neem contact op, dan maken we een aanbod per locatie.' },
@@ -75,7 +77,8 @@ const prijsFaq = [
           </li>
         ))}
       </ul>
-      <p class="mx-auto mt-10 max-w-2xl text-center text-ink-soft"><strong class="font-medium text-ink">Twijfel je nog?</strong> Kies per kwartaal, dan zit je maar 3 maanden vast. Of <a href={DEMO_URL} class="text-brand-600 underline" data-track="demo_klik" data-track-plek="prijzen">plan eerst een gratis demo</a> van 30 minuten, of <a href={url('/contact')} class="text-brand-600 underline">stel je vraag</a>.</p>
+      <p class="mx-auto mt-10 max-w-2xl text-center text-ink-soft">Na je periode verlengt je abonnement met dezelfde periode. Opzeggen kan tot 30 dagen voor het einde, per mail aan <a href="mailto:support@reviewplus.io" class="text-brand-600 underline">support@reviewplus.io</a>.</p>
+      <p class="mx-auto mt-4 max-w-2xl text-center text-ink-soft"><strong class="font-medium text-ink">Twijfel je nog?</strong> Kies per kwartaal, dan zit je maar 3 maanden vast. Of <a href={DEMO_URL} class="text-brand-600 underline" data-track="demo_klik" data-track-plek="prijzen">plan eerst een gratis demo</a> van 30 minuten, of <a href={url('/contact')} class="text-brand-600 underline">stel je vraag</a>.</p>
     </div>
   </section>
 
@@ -121,7 +124,7 @@ const prijsFaq = [
             </tr>
             <tr class="border-t border-line bg-brand-50">
               <th scope="row" class="px-6 py-4 font-medium text-ink">Per factuur, vooraf</th>
-              {kaarten.map((p) => <td class="px-6 py-4 text-center font-medium text-ink">€ {p.factuur}<span class="block text-xs font-normal text-muted">per {p.eenheid}</span></td>)}
+              {kaarten.map((p) => <td class="px-6 py-4 text-center font-medium text-ink">€ {p.factuur}<span class="block text-xs font-normal text-muted">per {p.eenheid}, € {p.factuurIncl} incl. btw</span></td>)}
             </tr>
           </tbody>
         </table>
