@@ -1,10 +1,10 @@
 ---
 title: "Abonnementsvoorwaarden"
 description: "De voorwaarden voor een abonnement op Review Plus Online dat online wordt afgesloten, met betaling via automatische incasso."
-ingangsdatum: "11 december 2026"
+ingangsdatum: "1 januari 2027"
 ---
 
-Deze Abonnementsvoorwaarden gelden voor een abonnement op Review Plus Online dat Licentienemer via de website van Review Plus afsluit. Ze vullen de Algemene Voorwaarden van Review Plus aan. Begrippen met een hoofdletter hebben de betekenis uit de Algemene Voorwaarden. Bij strijdigheid gaan deze Abonnementsvoorwaarden voor.
+Deze Abonnementsvoorwaarden gelden voor een abonnement op Review Plus Online dat Licentienemer via de website van Review Plus afsluit. Ze vullen de Algemene Voorwaarden van Review Plus aan. Begrippen met een hoofdletter hebben de betekenis uit de Algemene Voorwaarden. Bij strijdigheid gaan deze Abonnementsvoorwaarden voor. Voor een abonnement dat vóór 1 januari 2027 is afgesloten, blijft de versie gelden die toen van toepassing was: de [Abonnementsvoorwaarden van 11 december 2026](/abonnementsvoorwaarden-2026-12-11) en de [Algemene Voorwaarden van 11 december 2026](/term-and-conditions-2026-12-11).
 
 ## Artikel 1 – Afsluiten
 
@@ -16,19 +16,21 @@ Deze Abonnementsvoorwaarden gelden voor een abonnement op Review Plus Online dat
 
 ## Artikel 2 – Looptijd en opzegging
 
-2.1 Licentienemer kiest bij het afsluiten een looptijd van 1, 2 of 3 jaar. De looptijd gaat in op de datum van de eerste factuur.
+2.1 Licentienemer kiest bij het afsluiten of hij per kwartaal, per halfjaar of per jaar vooraf betaalt. De looptijd is gelijk aan die periode: 3, 6 of 12 maanden. De looptijd gaat in op de datum van de eerste factuur.
 
 2.2 Tussentijdse opzegging is niet mogelijk. De Licentievergoeding over de hele looptijd blijft verschuldigd (artikel 5 van de Algemene Voorwaarden).
 
 2.3 De Overeenkomst wordt na afloop automatisch verlengd voor dezelfde looptijd, tenzij Licentienemer uiterlijk 30 dagen vóór het einde schriftelijk opzegt via support@reviewplus.io.
 
+2.4 Wil Licentienemer bij een verlenging overstappen naar een andere periode, dan meldt hij dat uiterlijk 30 dagen vóór het einde via support@reviewplus.io. De nieuwe periode gaat in bij de verlenging, tegen de prijs per maand die op dat moment voor die periode op de website staat.
+
 ## Artikel 3 – Prijs en facturering
 
-3.1 De Licentievergoeding is de prijs per maand die bij het gekozen plan op de website staat op het moment van afsluiten, exclusief btw.
+3.1 De Licentievergoeding is de prijs per maand die bij de gekozen periode op de website staat op het moment van afsluiten, exclusief btw.
 
-3.2 Licentienemer kiest bij het afsluiten om per kwartaal of per jaar te betalen. Er wordt telkens vooraf gefactureerd voor het hele kwartaal of het hele jaar.
+3.2 Er wordt telkens vooraf gefactureerd voor de hele periode: het hele kwartaal, het hele halfjaar of het hele jaar.
 
-3.3 Een korting die bij het afsluiten op de website staat (zoals de Decemberactie of de Starterskorting bij betaling per jaar), geldt alleen als Licentienemer per jaar betaalt, en blijft gelden zolang de Overeenkomst met betaling per jaar doorloopt.
+3.3 Bij een verlenging blijft de prijs per maand van de gekozen periode gelden. Past Review Plus de tarieven aan (artikel 3.4), dan geldt de nieuwe prijs pas vanaf de eerstvolgende verlenging en kondigt Review Plus die uiterlijk 60 dagen vóór het einde van de lopende periode aan, zodat Licentienemer nog kan opzeggen.
 
 3.4 Review Plus kan de tarieven aanpassen volgens artikel 8 van de Algemene Voorwaarden.
 
@@ -46,7 +48,7 @@ Deze Abonnementsvoorwaarden gelden voor een abonnement op Review Plus Online dat
 
 ## Artikel 5 – Welkomstpakket
 
-5.1 Bij een nieuw abonnement ontvangt Licentienemer het welkomstpakket met NFC-kaarten en NFC-totems dat bij het gekozen plan op de website staat. Het pakket wordt verstuurd nadat de machtiging is afgegeven, naar het adres dat Licentienemer bij het afsluiten opgeeft.
+5.1 Bij een nieuw abonnement ontvangt Licentienemer een gratis welkomstpakket met 5 NFC-kaarten en 3 NFC-totems. Het pakket wordt verstuurd nadat de machtiging is afgegeven, naar het adres dat Licentienemer bij het afsluiten opgeeft.
 
 ## Artikel 6 – Geen herroepingsrecht
 

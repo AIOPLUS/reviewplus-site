@@ -3,9 +3,10 @@ import { getEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/sections/PageHero.astro';
 import { DEMO_URL, LEAD } from '@/config/site';
-import { plannen } from '@/config/content';
+import { pakket, perioden } from '@/config/content';
 import { breadcrumbSchema } from '@/lib/schema';
 import { url } from '@/lib/url';
+import { bespaarPerJaar, euroKort, perFactuur } from '@/lib/prijs';
 
 /**
  * Online een abonnement afsluiten (besluit Jordan 10-12-2026, zie docs/ABONNEMENT-AFSLUITEN.md in AIOPLUS/reviewplus).
@@ -17,11 +18,13 @@ const voorwaarden = await getEntry('legal', 'algemene-voorwaarden');
 const abonnement = await getEntry('legal', 'abonnementsvoorwaarden');
 const avVersie = voorwaarden?.data.ingangsdatum ?? '';
 const abVersie = abonnement?.data.ingangsdatum ?? '';
-const standaard = plannen.find((p) => p.uitgelicht) ?? plannen[0];
+// Pakket A (besluit Jordan 16-12-2026): één pakket, de klant kiest per kwartaal, halfjaar of jaar; looptijd = betaalperiode.
+const standaard = perioden.find((p) => p.uitgelicht) ?? perioden[0];
+const duurste = perioden[0].perMaand;
 ---
 <BaseLayout
   title="Abonnement afsluiten | Review Plus"
-  description="Sluit direct online je Review Plus Online-abonnement af. Kies 1, 2 of 3 jaar, betaal per kwartaal of per jaar via automatische incasso, en ontvang een gratis welkomstpakket met NFC-kaarten en totems."
+  description="Sluit direct online je Review Plus Online-abonnement af. Betaal per kwartaal, per halfjaar of per jaar via automatische incasso, en ontvang een gratis welkomstpakket met NFC-kaarten en totems."
   path="/aanmelden"
   page="aanmelden"
   noindex
@@ -39,35 +42,29 @@ const standaard = plannen.find((p) => p.uitgelicht) ?? plannen[0];
       data-kvk-proxy={LEAD.kvkProxyUrl}
       data-av-versie={avVersie}
       data-ab-versie={abVersie}
-      data-plannen={JSON.stringify(plannen.map((p) => ({ id: p.id, naam: p.naam, looptijd: p.looptijd, kwartaal: p.kwartaal, jaar: p.jaar, pakket: p.pakket })))}
+      data-pakket={JSON.stringify({ id: pakket.id, naam: pakket.naam, welkomstpakket: pakket.welkomstpakket })}
+      data-perioden={JSON.stringify(perioden.map((p) => ({ id: p.id, label: p.label, eenheid: p.eenheid, maanden: p.maanden, vast: p.vast, perMaand: p.perMaand })))}
     >
       <div class="grid gap-6">
-        <!-- 1. Plan -->
+        <!-- 1. Betaalperiode (= looptijd) -->
         <fieldset class="card grid gap-5 p-6 md:p-8">
-          <legend class="sr-only">Kies je plan</legend>
-          <h2 class="title" aria-hidden="true"><span class="text-brand-600">1.</span> Kies je plan</h2>
+          <legend class="sr-only">Kies hoe je betaalt</legend>
+          <h2 class="title" aria-hidden="true"><span class="text-brand-600">1.</span> Kies hoe je betaalt</h2>
+          <p class="body-muted -mt-2">Eén pakket met alles erin. Je zit nooit langer vast dan je vooruitbetaalt.</p>
           <div class="grid gap-3 md:grid-cols-3">
-            {plannen.map((p) => (
-              <label class="relative grid cursor-pointer gap-1 rounded-[var(--radius-card)] border border-line p-4 transition-colors hover:border-brand-400 has-checked:border-brand-600 has-checked:bg-brand-50 has-focus-visible:ring-4 has-focus-visible:ring-brand-100">
-                <input type="radio" name="plan" value={p.id} class="sr-only" checked={p.id === standaard.id} />
-                <span class="text-sm text-muted">{p.label === p.looptijd ? 'Looptijd' : p.label}</span>
-                <span class="text-lg font-medium text-ink">{p.looptijd}</span>
-                <span class="text-sm text-ink-soft">€ <span data-plan-prijs data-kwartaal={p.kwartaal} data-jaar={p.jaar}>{p.jaar}</span> p/m excl. btw</span>
-              </label>
-            ))}
-          </div>
-          <div class="grid gap-2">
-            <p class="text-sm font-medium text-ink" id="facturering-label">Betalen</p>
-            <div class="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-labelledby="facturering-label">
-              <label class="flex cursor-pointer items-center gap-3 rounded-[var(--radius-card)] border border-line p-4 has-checked:border-brand-600 has-checked:bg-brand-50">
-                <input type="radio" name="facturering" value="jaar" checked class="size-5 accent-[var(--color-brand-600)]" />
-                <span><span class="font-medium text-ink">Per jaar</span> <span class="rounded-full bg-pink-100 px-2 py-0.5 text-xs text-pink-800">50% korting</span><br /><span class="text-sm text-muted">Eén factuur per jaar, vooraf</span></span>
-              </label>
-              <label class="flex cursor-pointer items-center gap-3 rounded-[var(--radius-card)] border border-line p-4 has-checked:border-brand-600 has-checked:bg-brand-50">
-                <input type="radio" name="facturering" value="kwartaal" class="size-5 accent-[var(--color-brand-600)]" />
-                <span><span class="font-medium text-ink">Per kwartaal</span><br /><span class="text-sm text-muted">Eén factuur per kwartaal, vooraf</span></span>
-              </label>
-            </div>
+            {perioden.map((p) => {
+              const bespaar = bespaarPerJaar(p.perMaand, duurste);
+              return (
+                <label class="relative grid cursor-pointer content-start gap-1 rounded-[var(--radius-card)] border border-line p-4 transition-colors hover:border-brand-400 has-checked:border-brand-600 has-checked:bg-brand-50 has-focus-visible:ring-4 has-focus-visible:ring-brand-100">
+                  <input type="radio" name="facturering" value={p.id} class="sr-only" checked={p.id === standaard.id} />
+                  <span class="text-sm text-muted">{p.uitgelicht ? 'Beste keuze' : `${p.vast} vast`}</span>
+                  <span class="text-lg font-medium text-ink">{p.label}</span>
+                  <span class="text-sm text-ink-soft">€ {p.perMaand} p/m excl. btw</span>
+                  <span class="text-xs text-muted">€ {euroKort(perFactuur(p.perMaand, p.maanden))} per {p.eenheid} vooraf · {p.vast} vast</span>
+                  {bespaar > 0 && <span class="mt-1 w-fit rounded-full bg-brand-50 px-2 py-0.5 text-xs font-medium text-brand-600 ring-1 ring-brand-200">Bespaar € {euroKort(bespaar)} per jaar t.o.v. per kwartaal</span>}
+                </label>
+              );
+            })}
           </div>
         </fieldset>
 
@@ -188,15 +185,15 @@ const standaard = plannen.find((p) => p.uitgelicht) ?? plannen[0];
       <aside class="grid gap-4 lg:sticky lg:top-[110px]" aria-labelledby="samenvatting-title">
         <div class="soft-card grid gap-4 p-6" aria-live="polite">
           <h2 id="samenvatting-title" class="font-medium text-ink">Je plan</h2>
-          <p class="text-lg font-medium text-brand-600" data-sam="naam">{standaard.naam}</p>
+          <p class="text-lg font-medium text-brand-600">{pakket.naam}</p>
           <dl class="grid gap-3 text-sm">
-            <div class="flex justify-between gap-4"><dt class="text-muted">Looptijd</dt><dd class="text-right text-ink" data-sam="looptijd">{standaard.looptijd}</dd></div>
-            <div class="flex justify-between gap-4"><dt class="text-muted">Betalen</dt><dd class="text-right text-ink" data-sam="facturering">Per jaar, vooraf</dd></div>
-            <div class="flex justify-between gap-4"><dt class="text-muted">Prijs per maand</dt><dd class="text-right text-ink"><span data-sam="maandprijs">€ {standaard.jaar}</span> excl. btw</dd></div>
-            <div class="flex justify-between gap-4 border-t border-line pt-3"><dt class="text-muted" data-sam="factuurlabel">Per jaarfactuur</dt><dd class="text-right text-ink" data-sam="factuur"></dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-muted">Betalen</dt><dd class="text-right text-ink" data-sam="facturering">{standaard.label}, vooraf</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-muted">Vast voor</dt><dd class="text-right text-ink" data-sam="looptijd">{standaard.vast}</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-muted">Prijs per maand</dt><dd class="text-right text-ink"><span data-sam="maandprijs">€ {standaard.perMaand}</span> excl. btw</dd></div>
+            <div class="flex justify-between gap-4 border-t border-line pt-3"><dt class="text-muted" data-sam="factuurlabel">Per {standaard.eenheid}factuur</dt><dd class="text-right text-ink" data-sam="factuur"></dd></div>
             <div class="flex justify-between gap-4"><dt class="text-muted">Btw 21%</dt><dd class="text-right text-ink" data-sam="btw"></dd></div>
             <div class="flex justify-between gap-4 font-medium"><dt class="text-ink">Totaal incl. btw</dt><dd class="text-right text-ink" data-sam="totaal"></dd></div>
-            <div class="flex justify-between gap-4 border-t border-line pt-3"><dt class="text-muted">Welkomstpakket</dt><dd class="text-right text-ink" data-sam="pakket">{standaard.pakket} (gratis)</dd></div>
+            <div class="flex justify-between gap-4 border-t border-line pt-3"><dt class="text-muted">Welkomstpakket</dt><dd class="text-right text-ink">{pakket.welkomstpakket} (gratis)</dd></div>
           </dl>
           <p class="text-xs text-muted">Bedragen per factuur, betaald via automatische incasso.</p>
         </div>
@@ -217,8 +214,8 @@ const standaard = plannen.find((p) => p.uitgelicht) ?? plannen[0];
   import { bedrag, inclBtw } from '@/lib/prijs';
   import { kvkAutofill, formatteerPostcode } from '@/lib/client/kvk-autofill';
 
-  interface Plan { id: string; naam: string; looptijd: string; kwartaal: string; jaar: string; pakket: string }
-  type Facturering = 'kwartaal' | 'jaar';
+  interface Pakket { id: string; naam: string; welkomstpakket: string }
+  interface Periode { id: string; label: string; eenheid: string; maanden: number; vast: string; perMaand: string }
 
   /** Alleen een machtigingslink van Moneybird zelf volgen. */
   const isMoneybirdUrl = (u: unknown): u is string => {
@@ -232,7 +229,8 @@ const standaard = plannen.find((p) => p.uitgelicht) ?? plannen[0];
 
   const form = document.querySelector<HTMLFormElement>('[data-aanmelden]');
   if (form) {
-    const plannen = JSON.parse(form.dataset.plannen ?? '[]') as Plan[];
+    const pakket = JSON.parse(form.dataset.pakket ?? '{}') as Pakket;
+    const perioden = JSON.parse(form.dataset.perioden ?? '[]') as Periode[];
     const webhook = form.dataset.webhook ?? '';
     const siteKey = form.dataset.turnstile ?? '';
     const errorBox = form.querySelector<HTMLElement>('[data-form-error]')!;
@@ -245,22 +243,19 @@ const standaard = plannen.find((p) => p.uitgelicht) ?? plannen[0];
     const radio = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value ?? '';
     const euro = (n: number) => `€ ${n.toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-    // Vooraf gekozen plan en betaalwijze vanaf de prijspagina (?plan=2-jaar&facturering=jaar)
+    // Vooraf gekozen betaalperiode vanaf de prijspagina (?plan=online&facturering=halfjaar). Oude links met
+    // ?plan=1-jaar|2-jaar|3-jaar hebben geen eigen keuze meer: die komen op de standaard (per jaar) uit.
     const qs = new URLSearchParams(location.search);
-    const kies = (name: string, value: string | null) => {
-      const el = value ? form.querySelector<HTMLInputElement>(`input[name="${name}"][value="${CSS.escape(value)}"]`) : null;
-      if (el) el.checked = true;
-    };
-    kies('plan', qs.get('plan'));
-    kies('facturering', qs.get('facturering'));
+    const gekozen = qs.get('facturering');
+    const keuze = gekozen ? form.querySelector<HTMLInputElement>(`input[name="facturering"][value="${CSS.escape(gekozen)}"]`) : null;
+    if (keuze) keuze.checked = true;
 
     const huidig = () => {
-      const plan = plannen.find((p) => p.id === radio('plan')) ?? plannen[0]!;
-      const facturering: Facturering = radio('facturering') === 'kwartaal' ? 'kwartaal' : 'jaar';
-      const perMaand = bedrag(facturering === 'jaar' ? plan.jaar : plan.kwartaal);
-      const perFactuur = Math.round(perMaand * (facturering === 'jaar' ? 12 : 3) * 100) / 100;
+      const periode = perioden.find((p) => p.id === radio('facturering')) ?? perioden[perioden.length - 1]!;
+      const perMaand = bedrag(periode.perMaand);
+      const perFactuur = Math.round(perMaand * periode.maanden * 100) / 100;
       const totaal = inclBtw(perFactuur);
-      return { plan, facturering, perMaand, perFactuur, btw: Math.round((totaal - perFactuur) * 100) / 100, totaal } as const;
+      return { periode, facturering: periode.id, perMaand, perFactuur, btw: Math.round((totaal - perFactuur) * 100) / 100, totaal } as const;
     };
 
     const sam = (key: string, text: string) => {
@@ -268,27 +263,20 @@ const standaard = plannen.find((p) => p.uitgelicht) ?? plannen[0];
       if (el) el.textContent = text;
     };
     const updateSamenvatting = () => {
-      const { plan, facturering, perMaand, perFactuur, btw, totaal } = huidig();
-      const jaar = facturering === 'jaar';
-      sam('naam', plan.naam);
-      sam('looptijd', plan.looptijd);
-      sam('facturering', jaar ? 'Per jaar, vooraf' : 'Per kwartaal, vooraf');
+      const { periode, perMaand, perFactuur, btw, totaal } = huidig();
+      sam('facturering', `${periode.label}, vooraf`);
+      sam('looptijd', periode.vast);
       sam('maandprijs', euro(perMaand));
-      sam('factuurlabel', jaar ? 'Per jaarfactuur' : 'Per kwartaalfactuur');
+      sam('factuurlabel', `Per ${periode.eenheid}factuur`);
       sam('factuur', `${euro(perFactuur)} excl. btw`);
       sam('btw', euro(btw));
       sam('totaal', euro(totaal));
-      sam('pakket', `${plan.pakket} (gratis)`);
-      // Prijs op de drie plankeuzes volgt de gekozen betaalwijze
-      form.querySelectorAll<HTMLElement>('[data-plan-prijs]').forEach((el) => {
-        el.textContent = (jaar ? el.dataset.jaar : el.dataset.kwartaal) ?? '';
-      });
       const tekst = form.querySelector<HTMLElement>('[data-akkoord-tekst]');
       if (tekst) {
-        tekst.textContent = `Je sluit ${plan.naam} af voor een vaste looptijd van ${plan.looptijd}, voor ${euro(perMaand)} per maand exclusief btw (${jaar ? 'per jaar' : 'per kwartaal'} vooraf gefactureerd: ${euro(perFactuur)} excl. btw, ${euro(totaal)} incl. btw per factuur), betaald via automatische incasso. De overeenkomst wordt daarna automatisch verlengd voor dezelfde periode, tenzij je uiterlijk 30 dagen voor het einde opzegt. Tussentijds opzeggen is niet mogelijk.`;
+        tekst.textContent = `Je sluit ${pakket.naam} af voor een vaste looptijd van ${periode.vast}, voor ${euro(perMaand)} per maand exclusief btw (${periode.label.toLowerCase()} vooraf gefactureerd: ${euro(perFactuur)} excl. btw, ${euro(totaal)} incl. btw per factuur), betaald via automatische incasso. De overeenkomst wordt daarna automatisch verlengd voor dezelfde periode, tenzij je uiterlijk 30 dagen voor het einde opzegt. Tussentijds opzeggen is niet mogelijk.`;
       }
     };
-    form.querySelectorAll('input[name="plan"], input[name="facturering"]').forEach((el) => el.addEventListener('change', updateSamenvatting));
+    form.querySelectorAll('input[name="facturering"]').forEach((el) => el.addEventListener('change', updateSamenvatting));
     updateSamenvatting();
 
     // KvK-autofill (alleen als de KvK-Worker is ingesteld)
@@ -367,7 +355,7 @@ const standaard = plannen.find((p) => p.uitgelicht) ?? plannen[0];
       if (val('website_url')) return; // honeypot
       if (!webhook) return fail('Het formulier is nog niet gekoppeld. Mail ons via support@reviewplus.io.');
 
-      const { plan, facturering, perMaand, perFactuur, totaal } = huidig();
+      const { periode, facturering, perMaand, perFactuur, totaal } = huidig();
       const ref = `RP-${Date.now().toString(36).toUpperCase()}${Math.random().toString(36).slice(2, 5).toUpperCase()}`;
       submit.disabled = true;
       submit.textContent = 'Bezig…';
@@ -391,7 +379,7 @@ const standaard = plannen.find((p) => p.uitgelicht) ?? plannen[0];
             lead_ref: ref,
             submitted_at: nu,
             pagina: location.href,
-            plan: { id: plan.id, facturering },
+            plan: { id: pakket.id, facturering },
             bedrijf: {
               naam: val('bedrijf'),
               land: 'NL',
@@ -418,9 +406,9 @@ const standaard = plannen.find((p) => p.uitgelicht) ?? plannen[0];
         let antwoord: { ok?: boolean; machtigingUrl?: string } = {};
         try { antwoord = await res.json(); } catch { /* Make antwoordt soms alleen "Accepted" */ }
         if (antwoord.ok === false) throw new Error('afgewezen');
-        track('plan_afgesloten', { plan: plan.id, facturering });
+        track('plan_afgesloten', { plan: pakket.id, facturering });
         try {
-          sessionStorage.setItem('rp_abonnement', JSON.stringify({ ref, naam: plan.naam, looptijd: plan.looptijd, facturering, perMaand, perFactuur, totaal, pakket: plan.pakket, email: email.value }));
+          sessionStorage.setItem('rp_abonnement', JSON.stringify({ ref, naam: pakket.naam, looptijd: periode.vast, facturering, perMaand, perFactuur, totaal, pakket: pakket.welkomstpakket, email: email.value }));
         } catch { /* niet erg */ }
         // Door naar de machtiging bij Moneybird; zonder link komt die per e-mail (zie /welkom)
         location.href = isMoneybirdUrl(antwoord.machtigingUrl) ? antwoord.machtigingUrl : url(`/welkom?ref=${encodeURIComponent(ref)}&machtiging=mail`);

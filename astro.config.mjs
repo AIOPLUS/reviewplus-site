@@ -57,7 +57,7 @@ export default defineConfig({
   output: 'static',
   integrations: [
     sitemap({
-      filter: (page) => !/\/(bedankt|aanmelden|welkom|404)(\.html)?$/.test(page),
+      filter: (page) => !/\/(bedankt|aanmelden|welkom|404|[a-z-]+-\d{4}-\d{2}-\d{2})(\.html)?$/.test(page),
     }),
   ],
   image: { responsiveStyles: true },

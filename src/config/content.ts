@@ -85,21 +85,32 @@ export const faq = [
 ] as const;
 
 /**
- * Plannen. Prijzen per maand excl. btw: `kwartaal` bij facturering per kwartaal (de normale prijs),
- * `jaar` bij jaarlijkse facturering (50% korting). Maandelijks betalen kan niet meer (besluit Jordan 10-12-2026).
- * `/aanmelden` gebruikt deze prijzen ook; Make (route 5d "Abonnement afgesloten") rekent ze zelf opnieuw uit: houd die gelijk.
+ * Pakket A (besluit Jordan 16-12-2026, vanaf 1-1-2027): één pakket, drie betaalperiodes, en de looptijd is gelijk aan de
+ * betaalperiode. Geen korting of actie: de prijs per maand hangt alleen af van hoe lang je vooruitbetaalt.
+ * Prijzen per maand excl. btw. `/aanmelden` gebruikt ze ook; Make (route 5d "Abonnement afgesloten") rekent ze zelf opnieuw
+ * uit en koppelt per periode een Moneybird-product (RPO-K, RPO-H, RPO-J): houd die gelijk.
+ * Details: docs/groei/PAKKET-A.md in AIOPLUS/reviewplus.
  */
-export const plannen = [
-  { id: '1-jaar', maanden: 12, looptijd: '1 jaar', naam: 'Review Plus Online (1 jaar)', label: '1 jaar', kwartaal: '79,95', jaar: '39,95', pakket: '5 NFC-kaarten & 3 NFC-totems', pakketKort: '5 kaarten + 3 totems', support: 'Standaard', uitgelicht: false },
-  { id: '2-jaar', maanden: 24, looptijd: '2 jaar', naam: 'Review Plus Online (2 jaar)', label: 'Populair', kwartaal: '69,95', jaar: '34,95', pakket: '10 NFC-kaarten & 5 NFC-totems', pakketKort: '10 kaarten + 5 totems', support: 'Prioriteit', uitgelicht: true },
-  { id: '3-jaar', maanden: 36, looptijd: '3 jaar', naam: 'Review Plus Online (3 jaar)', label: 'Beste keuze', kwartaal: '59,95', jaar: '29,95', pakket: '15 NFC-kaarten & 7 NFC-totems', pakketKort: '15 kaarten + 7 totems', support: 'Prioriteit', uitgelicht: false },
+export const pakket = {
+  id: 'online',
+  naam: 'Review Plus Online',
+  welkomstpakket: '5 NFC-kaarten & 3 NFC-totems',
+  welkomstpakketKort: '5 kaarten + 3 totems',
+} as const;
+
+export const perioden = [
+  { id: 'kwartaal', label: 'Per kwartaal', eenheid: 'kwartaal', maanden: 3, vast: '3 maanden', perMaand: '60', uitgelicht: false },
+  { id: 'halfjaar', label: 'Per halfjaar', eenheid: 'halfjaar', maanden: 6, vast: '6 maanden', perMaand: '45', uitgelicht: false },
+  { id: 'jaar', label: 'Per jaar', eenheid: 'jaar', maanden: 12, vast: '12 maanden', perMaand: '30', uitgelicht: true },
 ] as const;
+
+export type PeriodeId = (typeof perioden)[number]['id'];
 
 export const planKenmerken = ['Automatisch reviews verzamelen', 'AI-reacties op reviews', 'Dashboard met alle platformen'] as const;
 
 /**
  * Vergelijkingstabel: alleen de echte rijen van de huidige site (template-rijen als "Budgeting" zijn verwijderd).
- * TODO: Jordan controleert of alle functies in alle drie de plannen zitten.
+ * Sinds Pakket A (1-1-2027) is er één pakket: elke betaalperiode heeft dezelfde functies.
  */
 export const vergelijking = [
   { groep: 'Kernfuncties', rijen: ['Reviewcampagnes', 'Review-widgets', 'AI-reacties op reviews', 'Alles in één dashboard'] },
