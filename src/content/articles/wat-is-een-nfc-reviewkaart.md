@@ -28,7 +28,7 @@ Zet de kaart of totem op een plek waar elke klant langskomt en even de tijd heef
 - **bij de uitgang**, bijvoorbeeld na een escape room of een behandeling;
 - **bij de medewerker**, als kaartje dat een monteur, stylist of bezorger kan laten zien.
 
-Geef je elke medewerker een eigen kaart, dan zie je ook per medewerker hoe klanten het ervaren.
+Geef je elke medewerker een eigen kaart, dan zie je ook wie de meeste reviews binnenhaalt.
 
 ## Waar let je op?
 
@@ -39,4 +39,4 @@ Geef je elke medewerker een eigen kaart, dan zie je ook per medewerker hoe klant
 
 ## Aan de slag
 
-Bij elk abonnement van Review Plus krijg je NFC-reviewkaarten en -totems in je [welkomstpakket](../plans), gekoppeld aan je eigen profiel. In combinatie met het [Review Plus-platform](../features) zie je per kaart welke reviews binnenkomen en beantwoordt de AI elke review in jouw stijl.
+Bij elk abonnement van Review Plus krijg je NFC-reviewkaarten en -totems in je [welkomstpakket](../plans), gekoppeld aan je eigen profiel. In combinatie met het [Review Plus-platform](../features) zie je precies hoeveel reviews elke kaart oplevert en beantwoordt de AI elke review in jouw stijl.

@@ -16,8 +16,8 @@ toepassingen:
     tekst: Een NFC-kaart of totem bij de balie. Patiënten geven hun review na de afspraak, zonder gedoe.
   - titel: Zorgvuldig reageren
     tekst: De AI stelt een professioneel antwoord voor dat je altijd zelf kunt nakijken, zodat je geen medische details deelt.
-  - titel: Privéfeedback van patiënten
-    tekst: Patiënten kunnen hun feedback ook rechtstreeks en privé aan jou geven. Zo hoor je ook wat iemand niet online zet, en kun je het gesprek aangaan.
+  - titel: Feedback eerst privé
+    tekst: Met negatieve review filtering ontvang je kritiek eerst zelf, zodat je het gesprek kunt aangaan.
 faq:
   - vraag: Kan ik elke AI-reactie eerst controleren?
     antwoord: Ja. Je kunt de voorgestelde reacties bekijken en aanpassen voordat ze online komen.

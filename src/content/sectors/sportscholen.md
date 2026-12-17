@@ -14,14 +14,14 @@ toepassingen:
   - titel: Na de proefles of intake
     tekst: Nieuwe leden zijn na hun eerste training het enthousiastst. Een automatisch bericht of een tik op de kaart bij de balie zet die ervaring direct online.
   - titel: Per trainer of locatie
-    tekst: Geef elke personal trainer of instructeur een eigen kaart of link en zie per medewerker of locatie hoe leden het ervaren.
+    tekst: Geef elke personal trainer of instructeur een eigen kaart of link en zie wie de meeste en beste reviews binnenhaalt.
   - titel: Voor elke sport
     tekst: "Of je nu een fitnessclub, boks- of MMA-school, yogastudio of padelbaan hebt: kaarten en QR-codes werken overal, ook op de baan."
 faq:
   - vraag: Werkt Review Plus ook voor personal trainers zonder eigen zaak?
     antwoord: Ja. Een NFC-kaart of QR-code werkt overal, en je kunt ook automatisch een verzoek per e-mail, sms of WhatsApp sturen na een sessie.
-  - vraag: Kan ik per trainer zien hoe leden het ervaren?
-    antwoord: Ja. Met een eigen kaart of link per trainer of locatie zie je waar de reviews vandaan komen en hoe leden het ervaren.
+  - vraag: Kan ik zien welke trainer de meeste reviews ophaalt?
+    antwoord: Ja. Per kaart of link zie je hoeveel reviews er binnenkomen, zodat je per trainer of locatie kunt vergelijken.
   - vraag: Is het geschikt voor clubs met meerdere vestigingen?
     antwoord: Ja, je beheert alle locaties centraal vanuit één account. Elke extra vestiging kost een eigen bedrag; plan een demo, dan krijg je een aanbod per locatie.
 ---

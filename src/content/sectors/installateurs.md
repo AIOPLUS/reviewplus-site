@@ -15,13 +15,13 @@ toepassingen:
     tekst: Je monteur laat de klant na de klus op een NFC-kaart tikken. In een paar seconden staat de review online.
   - titel: QR-code op de factuur
     tekst: Zet een QR-code op je factuur of opleverdocument, zodat klanten later ook nog makkelijk een review geven.
-  - titel: Inzicht per monteur
-    tekst: Geef elke monteur een eigen kaart en zie per monteur hoe klanten het ervaren.
+  - titel: Zie welke monteur scoort
+    tekst: Geef elke monteur een eigen kaart en zie wie de meeste reviews ophaalt.
 faq:
   - vraag: Werkt dit zonder winkel of balie?
     antwoord: Ja. Een NFC-kaart of QR-code werkt overal, ook bij de klant thuis. Daarnaast kun je automatische verzoeken per e-mail, sms of WhatsApp sturen.
-  - vraag: Kan ik per medewerker zien hoe klanten het ervaren?
-    antwoord: Ja. Met een eigen kaart of link per medewerker zie je per medewerker of locatie hoe klanten het ervaren.
+  - vraag: Kan ik zien welke medewerker de reviews ophaalt?
+    antwoord: Ja, per kaart of link zie je hoeveel reviews er binnenkomen.
   - vraag: Is Review Plus geschikt voor meerdere regio's of vestigingen?
     antwoord: Ja. Je beheert alle locaties centraal vanuit één account. Elke extra vestiging kost een eigen bedrag; plan een demo, dan krijg je een aanbod per locatie.
 ---
