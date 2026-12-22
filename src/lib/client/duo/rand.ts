@@ -337,7 +337,7 @@ function maakFiguur(zit: HTMLElement, figuur: Figuur): Speler {
   let teken: ReturnType<Figuur['maak']> | null = null;
 
   /** Iets groter tekenen dan het scherm nodig heeft: dat houdt de dunne contouren rustig. */
-  const gewenst = (): number => Math.min(beeld.naturalWidth / breedte, (zit.offsetWidth * devicePixelRatio * 1.5) / breedte);
+  const gewenst = (): number => Math.min(breedte, beeld.naturalWidth * 1.3, zit.offsetWidth * devicePixelRatio * 1.5) / breedte;
 
   function bouw(): void {
     const k = gewenst();

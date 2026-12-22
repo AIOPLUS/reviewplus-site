@@ -1,0 +1,75 @@
+---
+/**
+ * Het superheldenduo dat links en rechts tegen de telefoon leunt (alleen homepage).
+ * Gebruik in de slot "duo" van MoreFeatures: die geeft de telefoon de klassen
+ * "telefoon-duo" (het vak) en "toestel" (de telefoon), waarop alle maten zijn gebaseerd.
+ * Eén tekening met twee helften; elke figuur toont er één.
+ */
+import { Image } from 'astro:assets';
+import duo from '@/assets/img/duo-telefoon.webp';
+
+const beeld = { src: duo, alt: '', widths: [400, 640, 960], sizes: '(min-width: 1024px) 468px, (min-width: 560px) 406px, 58vw', loading: 'lazy' } as const;
+---
+<div class="leuners" aria-hidden="true" data-duo-telefoon>
+  <div class="figuur heldin">
+    <Image {...beeld} />
+    <svg class="ogen" viewBox="0 0 627 1254"></svg>
+    <span class="gloed"></span>
+  </div>
+  <div class="figuur held">
+    <Image {...beeld} />
+    <svg class="ogen" viewBox="627 0 627 1254"></svg>
+    <span class="gloed"></span>
+  </div>
+</div>
+
+<style>
+  :global(.telefoon-duo) { container-type: inline-size; isolation: isolate; }
+  :global(.telefoon-duo) > :global(svg) { left: 50%; transform: translateX(-50%); }
+  /* Grondschaduw onder de telefoon */
+  :global(.telefoon-duo)::after {
+    content: ''; position: absolute; z-index: -1; top: calc(100% - 6px); left: 50%;
+    width: min(92%, 450px); height: 18px; transform: translateX(-50%);
+    background: radial-gradient(ellipse closest-side, #081c4124, transparent);
+  }
+  /* Smalle schermen: een kleinere telefoon, zodat beide figuren ernaast passen. */
+  @media (max-width: 1023.98px) {
+    :global(.telefoon-duo) > :global(.toestel) { width: min(260px, 48.5cqw); }
+  }
+  /* De hoeken van het appscherm schalen mee met de telefoon (vast 34px past alleen bij de volle maat). */
+  :global(.telefoon-duo .toestel > img:first-of-type) { border-radius: 12.6% / 5.8%; }
+
+  .leuners { position: absolute; inset: 0; pointer-events: none; user-select: none; }
+  .figuur { position: absolute; bottom: -1.16%; width: min(78%, calc((100cqw - 100% - 8px) * .59)); aspect-ratio: 1 / 2; }
+  .heldin { left: 0; transform: translateX(-88.3%); }
+  .held { right: 0; transform: translateX(88.9%); }
+  .figuur img { position: absolute; top: 0; left: 0; width: 200%; max-width: none; height: 100%; }
+  .heldin img { clip-path: inset(0 50% 0 0); }
+  .held img { left: -100%; clip-path: inset(0 0 0 50%); }
+  .figuur::before {
+    content: ''; position: absolute; bottom: 0; width: 48%; height: 3.2%;
+    background: radial-gradient(ellipse closest-side, #08183448, transparent);
+  }
+  .heldin::before { left: 1%; }
+  .held::before { right: 2%; }
+  .ogen { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* Het embleem licht om beurten zacht op */
+  .gloed {
+    position: absolute; width: 26%; aspect-ratio: 1; opacity: 0; mix-blend-mode: screen;
+    background: radial-gradient(closest-side, #76abffcc 0%, #3876ff77 41%, transparent);
+    animation: gloed 12s ease-in-out infinite paused;
+  }
+  .leuners:global(.speelt) .gloed { animation-play-state: running; }
+  .heldin .gloed { left: 52.4%; top: 24.85%; }
+  .held .gloed { left: 29.8%; top: 22.95%; animation-delay: -6s; }
+  @keyframes gloed { 0%, 23%, 100% { opacity: 0; } 11% { opacity: .68; } }
+</style>
+
+<script>
+  import { speelInBeeld } from '@/lib/client/duo/klok';
+
+  document.querySelectorAll<HTMLElement>('[data-duo-telefoon]').forEach((duo) => {
+    speelInBeeld(duo, duo.children, async () => (await import('@/lib/client/duo/telefoon')).maakTelefoon(duo));
+  });
+</script>
