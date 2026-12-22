@@ -7,11 +7,14 @@ interface Props {
   line2?: string;
 }
 const { items, line1 = 'Veelgestelde vragen', line2 } = Astro.props;
+/** Slot "duo" (alleen home): de personages op de eerste vraag, zie DuoFaq.astro. */
+const metDuo = Astro.slots.has('duo');
 ---
-<section class="py-20 lg:py-28" aria-labelledby="faq-title">
+<section class:list={['py-20 lg:py-28', metDuo && 'faq-duo overflow-x-clip']} aria-labelledby="faq-title">
   <div class="container-rp">
     <SectionHeader id="faq-title" eyebrow="FAQ" line1={line1} line2={line2} class="reveal" />
-    <div class="reveal mx-auto mt-14 grid max-w-[1040px] gap-4 lg:mt-20" data-faq>
+    <div class:list={['reveal mx-auto mt-14 grid max-w-[1040px] gap-4 lg:mt-20', metDuo && 'vragen']} data-faq>
+      <slot name="duo" />
       {items.map((f, i) => (
         <details class="group rounded-[var(--radius-card)] border border-line bg-white transition-colors open:border-transparent open:bg-brand-100" open={i === 0}>
           <summary class="flex cursor-pointer list-none items-center justify-between gap-6 px-6 py-5 text-lg font-medium text-ink group-open:text-brand-600 lg:px-10 lg:py-7 [&::-webkit-details-marker]:hidden">
