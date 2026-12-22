@@ -1,6 +1,7 @@
 ---
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 import { stats } from '@/config/content';
+import { breekbaar } from '@/lib/afbreken';
 
 const [tijd, omzet, clicks] = stats.items;
 const klok = 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 6v6l4 2';
@@ -10,33 +11,33 @@ const pijl = 'M12 19V5M5 12l7-7 7 7';
   <div class="container-rp">
     <SectionHeader id="stats-title" eyebrow="Statistieken op jaarbasis" line1="Meer reviews" class="reveal" />
 
-    <div class="reveal mt-14 grid gap-4 lg:mt-20">
-      <div class="grid gap-4 md:grid-cols-[1fr_2fr_1fr]">
+    <div class="reveal mt-14 grid grid-cols-1 gap-4 lg:mt-20">
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-[1fr_2fr_1fr]">
         <div class="hidden items-center justify-center gap-6 rounded-full border border-line md:flex" aria-hidden="true">
           {[0, 1, 2].map(() => <svg width="40" height="40" viewBox="0 0 40 40" stroke="var(--color-line-strong)" stroke-width="1"><path d="m4 4 32 32M36 4 4 36" /></svg>)}
         </div>
-        <div class="flex items-center gap-5 rounded-full bg-brand-100 px-8 py-8 lg:px-12">
-          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand-600)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d={klok} /></svg>
-          <p class="text-[48px] font-light leading-none tracking-[-0.03em] text-brand-600 lg:text-[64px]"><span data-count={tijd.waarde}>{tijd.waarde}</span>{tijd.suffix}</p>
-          <p class="max-w-[190px] text-sm text-ink-soft">{tijd.label}<span class="sr-only"> ({tijd.waarde} uur per jaar)</span></p>
+        <div class="flex items-center gap-3 rounded-full bg-brand-100 px-5 py-8 sm:gap-5 sm:px-8 lg:px-12">
+          <svg class="shrink-0 max-sm:size-9" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand-600)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d={klok} /></svg>
+          <p class="shrink-0 text-[40px] font-light max-[359px]:text-[34px] leading-none tracking-[-0.03em] sm:text-[48px] text-brand-600 lg:text-[64px]"><span data-count={tijd.waarde}>{tijd.waarde}</span>{tijd.suffix}</p>
+          <p class="min-w-0 max-w-[190px] text-sm text-ink-soft">{breekbaar(tijd.label)}<span class="sr-only"> ({tijd.waarde} uur per jaar)</span></p>
         </div>
         <div class="hidden items-center justify-center gap-6 rounded-full border border-line md:flex" aria-hidden="true">
           {[0, 1, 2].map(() => <svg width="40" height="40" viewBox="0 0 40 40" stroke="var(--color-line-strong)" stroke-width="1"><path d="m4 4 32 32M36 4 4 36" /></svg>)}
         </div>
       </div>
-      <div class="grid gap-4 md:grid-cols-[2fr_.5fr_2fr]">
-        <div class="flex items-center gap-5 rounded-full bg-brand-100 px-8 py-8 lg:px-12">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand-600)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d={pijl} /></svg>
-          <p class="text-[48px] font-light leading-none tracking-[-0.03em] text-brand-600 lg:text-[64px]"><span data-count={omzet.waarde}>{omzet.waarde}</span>{omzet.suffix}</p>
-          <p class="max-w-[160px] text-sm text-ink-soft">{omzet.label}</p>
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-[2fr_.5fr_2fr]">
+        <div class="flex items-center gap-3 rounded-full bg-brand-100 px-5 py-8 sm:gap-5 sm:px-8 lg:px-12">
+          <svg class="shrink-0 max-sm:size-9" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--color-brand-600)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d={pijl} /></svg>
+          <p class="shrink-0 text-[40px] font-light max-[359px]:text-[34px] leading-none tracking-[-0.03em] sm:text-[48px] text-brand-600 lg:text-[64px]"><span data-count={omzet.waarde}>{omzet.waarde}</span>{omzet.suffix}</p>
+          <p class="min-w-0 max-w-[160px] text-sm text-ink-soft">{omzet.label}</p>
         </div>
         <div class="hidden place-items-center rounded-full border border-line md:grid" aria-hidden="true">
           <svg width="40" height="40" viewBox="0 0 40 40" stroke="var(--color-line-strong)" stroke-width="1"><path d="M20 2v36M2 20h36" /></svg>
         </div>
-        <div class="flex items-center gap-5 rounded-full bg-gradient-to-r from-brand-600 to-brand-400 px-8 py-8 text-white lg:px-12">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d={pijl} /></svg>
-          <p class="text-[48px] font-light leading-none tracking-[-0.03em] lg:text-[64px]"><span data-count={clicks.waarde}>{clicks.waarde}</span>{clicks.suffix}</p>
-          <p class="max-w-[170px] text-sm text-white/90">{clicks.label}</p>
+        <div class="flex items-center gap-3 rounded-full bg-gradient-to-r from-brand-600 to-brand-400 px-5 py-8 sm:gap-5 sm:px-8 text-white lg:px-12">
+          <svg class="shrink-0 max-sm:size-9" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d={pijl} /></svg>
+          <p class="shrink-0 text-[40px] font-light max-[359px]:text-[34px] leading-none tracking-[-0.03em] sm:text-[48px] lg:text-[64px]"><span data-count={clicks.waarde}>{clicks.waarde}</span>{clicks.suffix}</p>
+          <p class="min-w-0 max-w-[170px] text-sm text-white/90">{clicks.label}</p>
         </div>
       </div>
     </div>

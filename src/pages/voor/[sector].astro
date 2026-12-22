@@ -11,6 +11,7 @@ import { DEMO_URL } from '@/config/site';
 import { breadcrumbSchema, faqSchema } from '@/lib/schema';
 import { img } from '@/lib/images';
 import patroon from '@/assets/img/patroon-1.svg';
+import { breekbaar } from '@/lib/afbreken';
 
 export async function getStaticPaths() {
   const sectors = await getCollection('sectors');
@@ -64,7 +65,7 @@ const iconen = [
     <div class="container-rp">
       <div class="reveal grid justify-items-center gap-5 text-center">
         <p class="eyebrow">Zo werkt het</p>
-        <h2 id="toepassingen-title" class="display"><span class="block">Reviews voor</span><span class="block text-brand-600">{s.doelgroep}</span></h2>
+        <h2 id="toepassingen-title" class="display"><span class="block">Reviews voor</span><span class="block text-brand-600">{breekbaar(s.doelgroep)}</span></h2>
       </div>
       <ul class="mt-14 grid gap-4 md:grid-cols-3 lg:mt-20">
         {s.toepassingen.map((t, i) => (
