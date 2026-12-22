@@ -142,7 +142,7 @@ Betrokkenen hebben het recht op:
 - dataportabiliteit;
 - bezwaar tegen verwerking.
 
-Verzoeken kunnen worden ingediend via [e-mail invullen].
+Verzoeken kunnen worden ingediend via support@reviewplus.io.
 
 Review Plus kan om identificatie vragen alvorens een verzoek in behandeling te nemen.
 
