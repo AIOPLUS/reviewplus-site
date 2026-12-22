@@ -1,0 +1,88 @@
+---
+/**
+ * Het superheldenduo op de bovenrand van de blauwe band (alleen homepage).
+ * Het blok in de slot is de band; de bovenkant daarvan is de zitlijn.
+ * Decoratief: vangt geen klikken en staat zonder JavaScript stil.
+ */
+import { Image } from 'astro:assets';
+import man from '@/assets/img/duo-rand-man.webp';
+import vrouw from '@/assets/img/duo-rand-vrouw.webp';
+
+// "sizes" is op brede schermen ruimer dan de getoonde breedte: dat houdt de dunne contouren scherp tijdens het
+// bewegen. Op telefoons iets kleiner (die hebben 2 tot 3 pixels per punt), want daar is zij het grootste beeld (LCP).
+---
+<div class="randhouder">
+  <div class="randduo" aria-hidden="true" data-duo-rand>
+    <div class="zit heer">
+      <Image src={man} alt="" widths={[280, 400, 480, 720]} sizes="(min-width: 1200px) 340px, (min-width: 600px) 210px, 40vw" loading="eager" />
+    </div>
+    <div class="zit dame">
+      <Image src={vrouw} alt="" widths={[420, 640, 800, 960]} sizes="(min-width: 1200px) 660px, (min-width: 600px) 400px, 68vw" loading="eager" />
+    </div>
+  </div>
+  <slot />
+</div>
+
+<style>
+  .randhouder { position: relative; container-type: inline-size; }
+  .randduo {
+    /* --as: de lijn tussen haar gezicht en hem. --maat: schaal van beide figuren. */
+    --as: 50%;
+    --maat: clamp(212px, (100cqw - 770px) * .64, 338px);
+    position: absolute; inset: 0 0 auto; height: 0; z-index: 2;
+    pointer-events: none; user-select: none;
+  }
+  .zit { position: absolute; top: 0; isolation: isolate; }
+  .zit img { display: block; position: relative; width: 100%; height: auto; }
+  /* De verticale verschuiving is de zitlijn in de tekening. */
+  .heer { width: calc(var(--maat) * .70); left: calc(var(--as) + var(--maat) * .006); transform: translateY(-59.7%); }
+  .dame { width: calc(var(--maat) * 1.38); left: calc(var(--as) - var(--maat) * 1.20); transform-origin: 50% 54.32%; transform: translateY(-54.32%) rotate(.31deg); }
+
+  /* Schaduw onder het zitvlak, de hiel en de elleboog */
+  .zit::before, .dame::after { content: ''; position: absolute; }
+  .heer::before { left: 13%; top: 57.5%; width: 73%; height: 7%; background: radial-gradient(ellipse closest-side, #0618426b, #04164428 58%, transparent); }
+  .dame::before { left: 6%; top: 52.98%; width: 29%; height: 3.6%; opacity: .65; background: radial-gradient(ellipse closest-side, #04164466, transparent); }
+  .dame::after {
+    z-index: -1; left: 48%; top: 52.84%; width: 45%; height: 4%;
+    background:
+      radial-gradient(ellipse at 86% 51%, #02143f70, transparent 13%),
+      radial-gradient(ellipse at 31% 50%, #02143f7c, transparent 47%);
+  }
+  .heer img, .heer :global(canvas) { filter: drop-shadow(2px 6px 5px #06184226); }
+
+  /* Het bewegende canvas (src/lib/client/duo/rand.ts) ligt precies over de tekening; de marge is 1/64 van de hoogte. */
+  .zit :global(canvas) { position: absolute; left: 0; top: -1.5625%; width: 100%; max-width: none; height: auto; }
+  .zit:global(.tekent) img { opacity: 0; }
+  .zit:not(:global(.tekent)) :global(canvas) { visibility: hidden; }
+
+  @media (max-width: 1199.98px) {
+    .randduo { --maat: clamp(150px, (100cqw - 290px) * .60, 213px); }
+  }
+  /* Het klantblok staat hier links onder de kop: schuif het duo ernaast. */
+  @media (min-width: 600px) and (max-width: 1199.98px) {
+    .randduo { --as: max(50%, calc(265px + var(--maat) * .38)); }
+  }
+  @media (max-width: 599.98px) {
+    .randduo { --as: calc(50% + var(--maat) * .266); --maat: min(238px, 60cqw); }
+    .randhouder { margin-top: calc(30px + min(150px, (100vw - 32px) * .38)); }
+  }
+</style>
+
+<script>
+  import { speelInBeeld } from '@/lib/client/duo/klok';
+
+  /** Pas na het laden van de pagina, zodat de kop en de knop voorgaan. */
+  const paginaKlaar = () => new Promise<void>((klaar) => {
+    const rustig = () => ('requestIdleCallback' in window ? requestIdleCallback(() => klaar(), { timeout: 2000 }) : setTimeout(klaar, 200));
+    if (document.readyState === 'complete') rustig();
+    else addEventListener('load', rustig, { once: true });
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-duo-rand]').forEach((duo) => {
+    speelInBeeld(duo, duo.children, async () => {
+      await paginaKlaar();
+      const { maakRand } = await import('@/lib/client/duo/rand');
+      return maakRand(duo);
+    });
+  });
+</script>

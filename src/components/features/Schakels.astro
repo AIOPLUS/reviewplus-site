@@ -1,0 +1,14 @@
+---
+/** Instelstap: één of meer schakelaars onder een label. */
+interface Props {
+  label: string;
+  opties: [sleutel: string, tekst: string, aan?: boolean][];
+}
+const { label, opties } = Astro.props;
+---
+<fieldset>
+  <legend>{label}</legend>
+  {opties.map(([k, tekst, aan = true]) => (
+    <button type="button" class="schakel" role="switch" aria-checked={aan ? 'true' : 'false'} data-k={k}>{tekst}<i></i></button>
+  ))}
+</fieldset>
