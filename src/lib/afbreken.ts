@@ -5,12 +5,17 @@
 const afbreekpunten = [
   'abonnements|voorwaarden',
   'account|manager',
+  'apparte|menten',
   'automati|seringen',
   'franchise|ketens',
+  'franchise|nemers',
   'fysio|therapeuten',
+  'privacy|verklaring',
   'schoonheids|salons',
+  'vakantie|parken',
   'vechtsport|scholen',
   'zonnepanelen|bedrijven',
+  'zonne|panelen',
 ].map((woord) => woord.split('|') as [string, string]);
 
 export const breekbaar = (tekst: string): string =>

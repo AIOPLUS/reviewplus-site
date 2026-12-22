@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import patroon1 from '@/assets/img/patroon-1.svg';
 import patroon2 from '@/assets/img/patroon-2.svg';
 import glow from '@/assets/img/pagina-hero-bg.png';
+import { breekbaar } from '@/lib/afbreken';
 
 /** Kop van binnenpagina's (functies, prijzen, contact…), zoals op de Framer-site. */
 interface Props {
@@ -21,8 +22,8 @@ const { line1, line2, text, eyebrow, compact = false } = Astro.props;
   <div class="container-rp grid justify-items-center gap-6 text-center">
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1 class="display max-w-[900px]">
-      <span class="text-ink">{line1}</span>
-      {line2 && <> <span class="text-brand-600">{line2}</span></>}
+      <span class="text-ink">{breekbaar(line1)}</span>
+      {line2 && <> <span class="text-brand-600">{breekbaar(line2)}</span></>}
     </h1>
     {text && (
       <>

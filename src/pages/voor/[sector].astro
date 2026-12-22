@@ -43,7 +43,7 @@ const iconen = [
     <div class="container-rp grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
       <div class="grid gap-7">
         <p class="eyebrow w-fit">Review Plus voor {s.naam.toLowerCase()}</p>
-        <h1 class="display">{s.heroTitel}</h1>
+        <h1 class="display">{breekbaar(s.heroTitel)}</h1>
         <p class="lead max-w-[560px] text-ink-soft">{s.heroTekst}</p>
         <div class="flex flex-wrap items-center gap-4">
           <ArrowButton href={DEMO_URL} label="Plan een demo" track="demo_klik" />
@@ -73,7 +73,7 @@ const iconen = [
             <span class="grid size-12 place-items-center rounded-xl bg-brand-600 text-white" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={iconen[i % iconen.length]} /></svg>
             </span>
-            <h3 class="title">{t.titel}</h3>
+            <h3 class="title">{breekbaar(t.titel)}</h3>
             <p class="body-muted">{t.tekst}</p>
           </li>
         ))}

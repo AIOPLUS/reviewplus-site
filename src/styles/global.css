@@ -81,7 +81,7 @@
   }
 
   .prose-rp { color: var(--color-ink-soft); line-height: 1.75; font-size: 1rem; }
-  .prose-rp h2 { font-size: 1.5rem; margin: 2.25rem 0 .75rem; color: var(--color-ink); font-weight: 500; }
+  .prose-rp h2 { hyphens: auto; font-size: 1.5rem; margin: 2.25rem 0 .75rem; color: var(--color-ink); font-weight: 500; }
   .prose-rp h3 { font-size: 1.15rem; margin: 1.5rem 0 .5rem; color: var(--color-ink); font-weight: 500; }
   .prose-rp p, .prose-rp ul, .prose-rp ol { margin: 0 0 1rem; }
   .prose-rp ul { list-style: disc; padding-left: 1.25rem; }
