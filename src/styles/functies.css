@@ -3656,7 +3656,7 @@ html:not(.fn-js) .fn :is(.meerknop, .instellen > .aan) { display: none; }
 /* de startknop staat zonder scrollen in beeld: op gewone schermen het paneel bovenaan, op laptops ook alles wat dichter op elkaar */
 @media (width >= 1200px) and (height <= 1040px) {
   .fn .functie { padding-top: 40px; }
-  .fn .links { align-self: start; }
+  .fn :is(.links, .scherm) { align-self: start; }
 }
 @media (width >= 1200px) and (height <= 860px) {
   .fn .functie { padding-top: 8px; }
@@ -3666,7 +3666,6 @@ html:not(.fn-js) .fn :is(.meerknop, .instellen > .aan) { display: none; }
   .fn .kop p { max-width: none; font-size: 1rem; }
   .fn .tabs { margin-bottom: 14px; padding: 4px; }
   .fn .podium { padding-top: 20px; }
-  .fn :is(.links, .scherm) { align-self: start; }
   .fn .links { min-height: 420px; padding: 18px 24px; }
   .fn .instellen { gap: 12px; }
 }
