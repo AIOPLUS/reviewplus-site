@@ -336,8 +336,11 @@ function maakFiguur(zit: HTMLElement, figuur: Figuur): Speler {
   let pen: Pen | null = null;
   let teken: ReturnType<Figuur['maak']> | null = null;
 
-  /** Iets groter tekenen dan het scherm nodig heeft: dat houdt de dunne contouren rustig. */
-  const gewenst = (): number => Math.min(breedte, beeld.naturalWidth * 1.3, zit.offsetWidth * devicePixelRatio * 1.5) / breedte;
+  /**
+   * Iets groter tekenen dan het scherm nodig heeft: dat houdt de dunne contouren rustig.
+   * Niet afleiden uit naturalWidth: bij een srcset is dat de getoonde maat, niet de breedte van het bestand.
+   */
+  const gewenst = (): number => Math.min(breedte, zit.offsetWidth * devicePixelRatio * 1.5) / breedte;
 
   function bouw(): void {
     const k = gewenst();
