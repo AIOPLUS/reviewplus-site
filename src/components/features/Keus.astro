@@ -1,5 +1,5 @@
 ---
-/** Instelstap: één keuze uit een rij knoppen. */
+/** Instelstap: één keuze uit een rij knoppen, met eventueel een regel eronder (slot). */
 interface Props {
   k: string;
   label: string;
@@ -15,4 +15,5 @@ const { k, label, opties, kies = opties[0][0], twee } = Astro.props;
   <div class:list={['stijl', twee && 'twee']} data-k={k}>
     {opties.map(([v, t]) => <button type="button" data-v={v} aria-pressed={v === kies ? 'true' : 'false'}>{t}</button>)}
   </div>
+  <slot />
 </fieldset>

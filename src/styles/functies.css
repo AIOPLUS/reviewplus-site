@@ -1095,6 +1095,10 @@ html:not(.fn-js) .fn :is(.meerknop, .instellen > .aan) { display: none; }
     grid-column: 1 / -1;
   }
 
+  & .aanvraag {
+    margin-top: 8px;
+  }
+
   & .stappen {
     counter-reset: s;
     gap: 10px;

@@ -14,6 +14,9 @@ export const PRODUCTEN: Record<Product, { doe: string; plek: string[]; zegt: str
 /** Het visitekaartje is drukwerk: alleen een QR-code, geen chip. */
 export const isDruk = (p: Product) => p === 'visite';
 
+/** Zonder prijs in de shop: de klant vraagt een voorstel aan (`opAanvraag` in de productbestanden van de shop). */
+export const opAanvraag = (p: Product) => p === 'sticker' || p === 'hanger' || p === 'visite';
+
 export const stappenVoor = (p: Product, doel: Doel) =>
   stappen([
     isDruk(p) ? 'Wij zetten jouw gegevens en jouw QR-code op het kaartje.' : 'Wij koppelen hem aan jouw pagina voordat we hem opsturen.',
