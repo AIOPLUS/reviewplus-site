@@ -1,0 +1,21 @@
+---
+/** Uitklapper onder een podium: "Toch liever zelf meer regie?". De inhoud (slot) staat al in de HTML. */
+import { Image } from 'astro:assets';
+import hij from '@/assets/img/duo/hij-wacht.webp';
+import zij from '@/assets/img/duo/zij-wijst.webp';
+
+interface Props {
+  id: string;
+  titel: string;
+  tekst: string;
+  gids: 'hij' | 'zij';
+}
+const { id, titel, tekst, gids } = Astro.props;
+const src = gids === 'hij' ? hij : zij;
+---
+<div class="meer">
+  <div class="kijkt" aria-hidden="true"><Image src={src} alt="" width={Math.round(src.width / 2)} height={500} densities={[1, 2]} loading="lazy" /></div>
+  <div><h3>{titel}</h3><p>{tekst}</p></div>
+  <button class="btn btn-primary meerknop" type="button" aria-expanded="false" aria-controls={id}>Laat zien hoe dat werkt</button>
+</div>
+<div class="zelf" id={id}><slot /></div>

@@ -1,0 +1,68 @@
+---
+/**
+ * Productpagina /features: keuzemenu met acht functies; er is er steeds één open.
+ * Alles staat in de HTML. Zonder JavaScript staan alle functies open onder elkaar en zijn menu en tabs gewone ankerlinks.
+ * Werking: src/lib/client/functies/menu.ts, dat per functie het eigen script laadt zodra die opengaat.
+ */
+import '@/styles/functies.css';
+import { functies } from '@/config/functies';
+import { ICOON } from '@/lib/functies/html';
+import Symbolen from './Symbolen.astro';
+import ReviewsVerzamelen from './ReviewsVerzamelen.astro';
+import Reviewverzoeken from './Reviewverzoeken.astro';
+import AiAntwoorden from './AiAntwoorden.astro';
+import Dashboard from './Dashboard.astro';
+import DelenEnPosten from './DelenEnPosten.astro';
+import TeamEnRapporten from './TeamEnRapporten.astro';
+import Vestigingen from './Vestigingen.astro';
+import PriveFeedback from './PriveFeedback.astro';
+---
+{/* Vóór de inhoud, zodat er bij het laden niets verspringt. */}
+<script is:inline>
+  document.documentElement.classList.add('fn-js');
+  // Met een anker in de link eerst even niets tonen; het script onder de functies kiest meteen de goede.
+  if (location.hash.length > 1) document.documentElement.classList.add('fn-zoekt');
+</script>
+<div class="fn container-rp" data-functies>
+  <Symbolen />
+  <header class="paginakop">
+    <h1>Kies een functie. <span>Wij laten het zien.</span></h1>
+    <p>Stel iets in, zet het aan en kijk wat er vanzelf gaat. Klik op wat je wilt weten.</p>
+  </header>
+  <nav class="menu" aria-label="Functies">
+    <ul>
+      {functies.map((f, i) => (
+        <li><a href={`#${f.id}`} aria-current={i === 0 ? 'true' : undefined}><Fragment set:html={ICOON[f.icoon]} /><b>{f.naam}</b><span>{f.tegel}</span></a></li>
+      ))}
+    </ul>
+  </nav>
+  <p class="noot">Bistro Bries is een verzonnen restaurant. Alle reviews en cijfers op deze pagina zijn voorbeelden, en hier gaat alles sneller dan in het echt.</p>
+
+  <ReviewsVerzamelen />
+  <Reviewverzoeken />
+  <AiAntwoorden />
+  <Dashboard />
+  <DelenEnPosten />
+  <TeamEnRapporten />
+  <Vestigingen />
+  <PriveFeedback />
+</div>
+{/* Een link als /features#google-posts opent meteen de goede functie, nog vóór de eerste weergave. */}
+<script is:inline>
+  (() => {
+    document.documentElement.classList.remove('fn-zoekt');
+    const doel = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (!doel || !doel.matches('.fn .functie, .fn .deel')) return;
+    const functie = doel.closest('.functie');
+    const wissel = (soort, open, link) => {
+      document.querySelectorAll(soort).forEach((e) => e.classList.toggle('open', e === open));
+      document.querySelectorAll(link).forEach((a) => (a.hash === '#' + open.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    };
+    wissel('.fn .functie', functie, '.fn .menu a');
+    if (doel !== functie) wissel('#' + functie.id + ' .deel', doel, '#' + functie.id + ' .tabs a');
+  })();
+</script>
+<script>
+  import { startMenu } from '@/lib/client/functies/menu';
+  startMenu();
+</script>

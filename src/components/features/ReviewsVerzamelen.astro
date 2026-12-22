@@ -1,0 +1,42 @@
+---
+import { url } from '@/lib/url';
+import { blok, ICOON, logo, STER } from '@/lib/functies/html';
+import { nepQr, stappenVoor } from '@/lib/functies/verzamelen';
+import Functie from './Functie.astro';
+import Keus from './Keus.astro';
+import Podium from './Podium.astro';
+
+const leeg = STER.repeat(5);
+---
+<Functie id="reviews-verzamelen">
+  <Podium
+    titel="Zo begin je" knop="Zet het neer" gids="zij" zegt="Kies wat bij je past. Tikken en scannen kan allebei." eerste
+    stand={{ titel: 'Terwijl jij gasten bedient', sub: 'Vrijdagavond bij Bistro Bries', jij: 'Eén keer neerzetten', teller: 'gasten openden je pagina' }}
+    scherm={{ titel: 'Zo ziet je klant het', sub: 'Tik er zelf maar eens op' }}
+  >
+    <Keus k="wat" label="Kies je product" opties={[['kaart', 'Kaart'], ['totem', 'Totem'], ['sticker', 'Sticker'], ['hanger', 'Hanger'], ['visite', 'Visitekaartje']]} twee>
+      <p class="sub aanvraag" hidden>Op aanvraag in onze shop.</p>
+    </Keus>
+    <Keus k="heen" label="Waar komt je gast terecht?" opties={[['eigen', 'Jouw pagina'], ['google', 'Google']]} />
+    <Fragment slot="icoon" set:html={blok('verzamelen')} />
+    <Fragment slot="scherm">
+      <div class="tafel" data-w="kaart" data-h="eigen" style={{ '--qr': nepQr() }}>
+        <button type="button" class="ding" aria-label="Laat zien wat er gebeurt als een klant tikt of scant">
+          <span class="d-kaart"><Fragment set:html={ICOON.nfc} /><b>Hoe was het?</b><small>Tik of scan</small><i class="qr"></i></span>
+          <span class="d-totem"><span><Fragment set:html={ICOON.nfc} /><b>Hoe was het?</b><i class="qr"></i><small>Tik of scan</small></span></span>
+          <span class="d-sticker"><Fragment set:html={ICOON.nfc} /><b>Hoe was het?</b><i class="qr"></i></span>
+          <span class="d-visite"><span><b>Bistro Bries</b><small>Catering en feesten</small><small class="scan">Scan en beoordeel</small></span><i class="qr"></i></span>
+          <span class="d-hanger"><u></u><Fragment set:html={ICOON.nfc} /><b>Hoe was het?</b><i class="qr"></i><small>Tik of scan</small></span>
+        </button>
+        <div class="telefoon">
+          <div class="thuis"><b>19:10</b><span>vrijdag</span></div>
+          <div class="vraagje eigen"><b>Hoe was je bezoek aan Bistro Bries?</b><div class="leegster" aria-hidden="true" set:html={leeg} /></div>
+          <div class="vraagje bij-google"><Fragment set:html={logo('google')} /><b>Bistro Bries</b><span>Deel je ervaring</span><div class="leegster" aria-hidden="true" set:html={leeg} /></div>
+        </div>
+      </div>
+      <ol class="stappen" set:html={stappenVoor('kaart', 'eigen')} />
+      <ul class="log" aria-label="Hoe gasten op je pagina kwamen" hidden></ul>
+    </Fragment>
+  </Podium>
+  <p slot="klein">Benieuwd wat er met een lagere score gebeurt? <a href={url('#prive-feedback')}>Kijk bij Privé feedback</a>.</p>
+</Functie>

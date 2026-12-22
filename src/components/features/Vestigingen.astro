@@ -1,0 +1,30 @@
+---
+import { blok } from '@/lib/functies/html';
+import { zaken } from '@/lib/functies/vestigingen';
+import Functie from './Functie.astro';
+import Keus from './Keus.astro';
+import Podium from './Podium.astro';
+import Schakels from './Schakels.astro';
+---
+<Functie id="vestigingen">
+  <Podium
+    titel="Wie beheert wat?" knop="Zet het klaar" gids="hij" zegt="Eén account voor al je zaken. Wie beheert wat?"
+    stand={{ titel: 'Elke zaak zijn eigen cijfers', sub: 'Vandaag bij Bistro Bries', jij: 'Eén keer kiezen wie wat beheert', teller: 'reviews bij de juiste vestiging' }}
+    scherm={{ titel: 'Bistro Bries', sub: 'Drie vestigingen' }}
+  >
+    <Schakels label="Wie krijgt een manager?" opties={[['haarlem', 'Noor voor Haarlem'], ['leiden', 'Daan voor Leiden'], ['utrecht', 'Eva voor Utrecht']]} />
+    <Keus k="rol" label="Wat mag een manager?" opties={[['lezen', 'Meekijken'], ['antwoord', 'Antwoorden'], ['beheer', 'Beheren']]} kies="antwoord" />
+    <p class="tekstvak vast"><b>Jij</b>{' '}ziet altijd alle vestigingen.</p>
+    <Fragment slot="icoon" set:html={blok('vestigingen')} />
+    <div slot="rechts" class="stijl kijk" role="group" aria-label="Bekijk als">
+      {['jij', 'Noor', 'Daan', 'Eva'].map((v) => <button type="button" data-als={v} aria-pressed={v === 'jij' ? 'true' : 'false'}>{v === 'jij' ? 'Jij' : v}</button>)}
+    </div>
+    <Fragment slot="scherm">
+      <div class="stijl zicht" role="group" aria-label="Samen of per vestiging">
+        <button type="button" data-zicht="samen" aria-pressed="true">Samen</button>
+        <button type="button" data-zicht="los" aria-pressed="false">Per vestiging</button>
+      </div>
+      <div class="zaken" set:html={zaken({ als: 'jij', zicht: 'samen', reviews: [], managers: ['haarlem', 'leiden', 'utrecht'], rol: 'antwoord' })} />
+    </Fragment>
+  </Podium>
+</Functie>

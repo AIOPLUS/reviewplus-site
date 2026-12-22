@@ -7,7 +7,7 @@ De hoofdsite van Review Plus, nagebouwd van de Framer-site (Fizens-template) in 
 | URL | Bestand |
 |---|---|
 | `/` | `src/pages/index.astro` |
-| `/features` (Het product) | `src/pages/features.astro` |
+| `/features` (Het product) | `src/pages/features.astro` + `src/components/features/`, zie "Productpagina" |
 | `/plans` (Prijzen) | `src/pages/plans.astro` |
 | `/about` (Over ons) | `src/pages/about.astro` |
 | `/contact` | `src/pages/contact.astro` |
@@ -25,6 +25,17 @@ De URL's zijn gelijk aan de Framer-site, zodat posities in Google behouden blijv
 - Nieuw kennisbankartikel: maak `src/content/articles/<slug>.md` (velden: zie `src/content.config.ts`)
 - Nieuwe branche: kopieer een bestand in `src/content/sectors/`
 - Nieuwe vacature: kopieer een bestand in `src/content/jobs/` (velden: zie `src/content.config.ts`)
+
+## Productpagina (`/features`)
+
+Een keuzemenu met acht functies; het superheldenduo laat zien hoe je iets instelt en wat er daarna vanzelf gaat. Het voorbeeldrestaurant en alle reviews en cijfers zijn verzonnen; dat staat ook op de pagina.
+
+- **Kop, uitleg en menutekst** per functie: `src/config/functies.ts`. Het `id` is ook het anker (`/features#ai-antwoorden`). Delen hebben een eigen anker: `#widgets`, `#reviews-delen`, `#google-posts`, `#teamklassement`, `#rapporten`. Verander een anker niet zomaar: links en advertenties kunnen ernaar wijzen.
+- **Velden en beginstand**: één component per functie in `src/components/features/`; voorbeeldreviews en teksten die de pagina en het script delen in `src/lib/functies/`.
+- **Werking**: `src/lib/client/functies/`. `menu.ts` opent een functie en laadt dan pas het script ervan; `kern.ts` bevat de vaste stappen (instellen, aanzetten, toekijken). Zonder JavaScript staan alle functies open onder elkaar.
+- **Stijl**: `src/styles/functies.css`, alles onder `.fn`.
+- **Invoer van bezoekers** gaat alleen met `textContent` op het scherm en wordt nergens opgeslagen, gemeten of verstuurd. Houd dat zo.
+- **Meten**: `functie_bekeken` (openen), `functie_gestart` (aanzetten) en `demo_klik` met de functie die openstond.
 
 ## Logo in de header
 

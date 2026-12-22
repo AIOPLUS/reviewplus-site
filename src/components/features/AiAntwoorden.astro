@@ -1,0 +1,69 @@
+---
+import { logo, STER } from '@/lib/functies/html';
+import { antwoordOp, BEGIN, gastTekst, instructie, regels, REVIEWS } from '@/lib/functies/ai';
+import Functie from './Functie.astro';
+import Held from './Held.astro';
+import Keus from './Keus.astro';
+import Meer from './Meer.astro';
+import Podium from './Podium.astro';
+import Schakels from './Schakels.astro';
+
+const stijlen: [string, string][] = [['warm', 'Warm'], ['zakelijk', 'Zakelijk'], ['kort', 'Kort']];
+---
+<Functie id="ai-antwoorden">
+  <Podium
+    titel="Zo antwoordt je AI-assistent" knop="Zet automatisch aan" gids="hij" zegt="Vertel me over je zaak. Dan antwoord ik als jij."
+    stand={{ titel: 'Terwijl jij aan het werk bent', sub: 'Van zaterdag tot maandag bij Bistro Bries', jij: 'Niets', teller: 'antwoorden vanzelf geplaatst' }}
+    scherm={{ titel: 'Bistro Bries', sub: 'Jouw instructie voor AI' }}
+  >
+    <Keus k="stijl" label="Kies een schrijfstijl" opties={stijlen} />
+    <Schakels label="Wat staat er in elk antwoord?" opties={[['naam', 'Voornaam van de gast'], ['terug', 'Uitnodigen om terug te komen']]} />
+    <Schakels label="Bij negatieve feedback" opties={[['akkoord', 'Eerst mijn akkoord vragen']]} />
+    <Fragment slot="icoon" set:html={logo('google')} />
+    <Fragment slot="scherm">
+      <div class="instructie">
+        <div class="vertel">
+          <p id="vertel-kop">Vertel je assistent over je zaak</p>
+          <div class="chips" role="group" aria-labelledby="vertel-kop">
+            <button type="button" data-chip="chef" aria-pressed="true">Onze chef heet Marco</button>
+            <button type="button" data-chip="familie" aria-pressed="false">We zijn een familiezaak</button>
+            <button type="button" data-chip="team" aria-pressed="false">Onderteken met Team Bries</button>
+          </div>
+          <input type="text" class="eigenregel" maxlength="90" autocomplete="off" aria-label="Voeg zelf iets toe aan de instructie" placeholder="Of typ zelf iets over je zaak" />
+        </div>
+        <p class="prompt">{instructie(BEGIN).map(([, zin]) => <><span>{zin}</span>{' '}</>)}</p>
+        <ul class="regels" set:html={regels(true)} />
+        <div class="proefje"><p class="sub">Zo klinkt een antwoord dan</p><p class="antwoord">{antwoordOp(REVIEWS[0], BEGIN)}</p></div>
+      </div>
+      <div class="stroom" hidden></div>
+    </Fragment>
+  </Podium>
+
+  <Meer id="ai-zelf" titel="Toch liever zelf meer regie?" tekst="Dat kan ook. Je bekijkt elke review zelf, AI schrijft een voorstel en jij beslist welk antwoord eronder komt." gids="zij">
+    <div class="podium">
+      <form class="links kaart gast">
+        <div><h3>Jij bent te gast bij Bistro Bries</h3><p class="sub">Hoeveel sterren geef je?</p></div>
+        <div class="sterren" role="group" aria-label="Aantal sterren">
+          {[1, 2, 3, 4, 5].map((i) => <button type="button" class="aan" aria-pressed={i === 5 ? 'true' : 'false'} aria-label={`${i} ${i === 1 ? 'ster' : 'sterren'}`} set:html={STER} />)}
+        </div>
+        <p class="tekstvak gasttekst">{gastTekst(5)}</p>
+        <label>Je voornaam (mag leeg blijven)<input type="text" class="gastnaam" maxlength="20" autocomplete="off" placeholder="Sanne" /></label>
+        <button class="btn btn-primary plaats" type="submit">Plaats op Google</button>
+      </form>
+      <Held wie="zij" zegt="Speel de gast. Dan zie je wat jij zelf kunt kiezen." />
+      <div class="scherm kaart">
+        <div class="schermkop">
+          <Fragment set:html={logo('google')} />
+          <div><h3>Bistro Bries</h3><p class="sub">Op Google</p></div>
+          <div class="stijl voorstelstijl" role="group" aria-label="Schrijfstijl van het voorstel">
+            {stijlen.map(([v, t], i) => <button type="button" data-v={v} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}
+          </div>
+        </div>
+        <div class="inhoud">
+          <ul class="spoor"><li>Binnen</li><li>Jouw keuze</li><li>Geplaatst</li></ul>
+          <div class="stroom lijst"><div class="leeg"><strong>Hier komt jouw review binnen</strong><span>Geef sterren en klik op Plaats op Google.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </Meer>
+</Functie>

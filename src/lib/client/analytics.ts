@@ -1,6 +1,7 @@
 /**
  * Privacyvriendelijke events (Plausible of Umami). Zonder geconfigureerde provider is dit een no-op.
- * Eventnamen: demo_klik, plan_klik, contact_verzonden, nieuwsbrief_aangemeld, sollicitatie_verzonden, plan_afgesloten
+ * Eventnamen: demo_klik, plan_klik, contact_verzonden, nieuwsbrief_aangemeld, sollicitatie_verzonden, plan_afgesloten,
+ * functie_bekeken en functie_gestart (productpagina /features, met de naam van de functie)
  */
 export type EventName =
   | 'demo_klik'
@@ -8,7 +9,9 @@ export type EventName =
   | 'contact_verzonden'
   | 'nieuwsbrief_aangemeld'
   | 'sollicitatie_verzonden'
-  | 'plan_afgesloten';
+  | 'plan_afgesloten'
+  | 'functie_bekeken'
+  | 'functie_gestart';
 
 type Props = Record<string, string | number | boolean>;
 
@@ -49,6 +52,8 @@ export function bindTrackedClicks(): void {
     const props: Props = {};
     if (el.dataset.trackPlek) props.plek = el.dataset.trackPlek;
     if (el.dataset.trackLabel) props.label = el.dataset.trackLabel;
+    // Op /features: welke functie openstond (lib/client/functies/menu.ts).
+    if (document.body.dataset.functie) props.functie = document.body.dataset.functie;
     track(el.dataset.track as EventName, props);
   });
 }
