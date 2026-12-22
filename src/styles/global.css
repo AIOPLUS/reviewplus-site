@@ -122,6 +122,6 @@
   @media (scripting: none) { .reveal { opacity: 1; transform: none; } }
 
   /* Lopende band (ticker) */
-  .marquee { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+  .marquee { display: flex; width: max-content; animation: marquee 90s linear infinite; }
   @keyframes marquee { to { transform: translateX(-50%); } }
 }
