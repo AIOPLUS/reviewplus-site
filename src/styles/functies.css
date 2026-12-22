@@ -1095,7 +1095,7 @@ html:not(.fn-js) .fn :is(.meerknop, .instellen > .aan) { display: none; }
     grid-column: 1 / -1;
   }
 
-  & .aanvraag {
+  & .naar-shop {
     margin-top: 8px;
   }
 
@@ -3649,4 +3649,21 @@ html:not(.fn-js) .fn :is(.meerknop, .instellen > .aan) { display: none; }
 @media (width <= 389px) { .fn .schermkop h3 { font-size: 1.0625rem; } }
 /* een link naar een deel stopt onder de vaste menubalk */
 .fn .deel { scroll-margin-top: 88px; }
+.fn .naar-shop a { color: var(--blauw); text-decoration: underline; text-underline-offset: 3px; }
+/* "Alle functies": terug naar het keuzemenu. Op de telefoon blijft het menu al in beeld. */
+.fn .menu { scroll-margin-top: 24px; }
+@media (width <= 809px) { .fn .terug-naar-menu { display: none; } }
+/* laptops: alles wat dichter op elkaar, zodat de startknop zonder scrollen in beeld staat */
+@media (width >= 1200px) and (height <= 860px) {
+  .fn .functie { padding-top: 8px; }
+  .fn .menu + .noot { margin-bottom: 48px; }
+  .fn .kop { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); margin-bottom: 16px; }
+  .fn .functie .kop h2 { font-size: 2.25rem; }
+  .fn .kop p { max-width: none; font-size: 1rem; }
+  .fn .tabs { margin-bottom: 14px; padding: 4px; }
+  .fn .podium { padding-top: 20px; }
+  .fn :is(.links, .scherm) { align-self: start; }
+  .fn .links { min-height: 420px; padding: 18px 24px; }
+  .fn .instellen { gap: 12px; }
+}
 .fn-zoekt .fn .functie { visibility: hidden; }

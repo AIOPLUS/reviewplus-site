@@ -1,9 +1,9 @@
-import { isDruk, opAanvraag, PRODUCTEN, stappenVoor, type Doel, type Product } from '@/lib/functies/verzamelen';
+import { isDruk, PRODUCTEN, shopLink, stappenVoor, type Doel, type Product } from '@/lib/functies/verzamelen';
 import { beurten, el, podium, type Beurt, type Module } from './kern';
 
 const start: Module = (sectie) =>
   podium(sectie.querySelector('.podium')!, (a) => {
-    const tafel = a.q('.tafel'), log = a.q('.log'), lijst = a.q('.stappen'), aanvraag = a.q('.aanvraag');
+    const tafel = a.q('.tafel'), log = a.q('.log'), lijst = a.q('.stappen'), naarShop = a.q<HTMLAnchorElement>('.naar-shop a');
     const product = () => a.kies.wat as Product;
     const doel = () => a.kies.heen as Doel;
     const druk = () => isDruk(product());
@@ -23,7 +23,9 @@ const start: Module = (sectie) =>
     const toon = () => {
       tafel.dataset.w = product();
       tafel.dataset.h = doel();
-      aanvraag.hidden = !opAanvraag(product());
+      const { href, tekst } = shopLink(product());
+      naarShop.href = href;
+      naarShop.textContent = tekst;
       leeg();
       lijst.innerHTML = stappenVoor(product(), doel());
     };
