@@ -3653,7 +3653,11 @@ html:not(.fn-js) .fn :is(.meerknop, .instellen > .aan) { display: none; }
 /* "Alle functies": terug naar het keuzemenu. Op de telefoon blijft het menu al in beeld. */
 .fn .menu { scroll-margin-top: 24px; }
 @media (width <= 809px) { .fn .terug-naar-menu { display: none; } }
-/* laptops: alles wat dichter op elkaar, zodat de startknop zonder scrollen in beeld staat */
+/* de startknop staat zonder scrollen in beeld: op gewone schermen het paneel bovenaan, op laptops ook alles wat dichter op elkaar */
+@media (width >= 1200px) and (height <= 1040px) {
+  .fn .functie { padding-top: 40px; }
+  .fn .links { align-self: start; }
+}
 @media (width >= 1200px) and (height <= 860px) {
   .fn .functie { padding-top: 8px; }
   .fn .menu + .noot { margin-bottom: 48px; }
