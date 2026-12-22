@@ -16,14 +16,14 @@ toepassingen:
   - titel: Review vragen bij de rekening
     tekst: Een NFC-kaart of totem op tafel of bij de kassa. Gasten tikken met hun telefoon en komen direct op je reviewpagina.
   - titel: Elke review een antwoord
-    tekst: De AI stelt een persoonlijk antwoord op in jouw stijl. Zo reageer je ook op drukke avonden op iedere gast.
+    tekst: De AI stelt een persoonlijk antwoord op in jouw stijl. Zo reageer je ook op drukke avonden op elke review.
   - titel: Alles in één overzicht
     tekst: Je reviews van Google, Tripadvisor en andere platformen staan bij elkaar in één dashboard.
 faq:
   - vraag: Werkt Review Plus ook voor Tripadvisor?
     antwoord: Ja. Je kunt reviews verzamelen voor Google, Tripadvisor en andere platformen, en ze allemaal volgen in één dashboard.
   - vraag: Moet mijn personeel iets doen?
-    antwoord: Nee. De kaarten en totems werken zonder uitleg; gasten tikken of scannen zelf. Je kunt medewerkers wel een eigen kaart geven om te zien wie de meeste reviews ophaalt.
+    antwoord: Nee. De kaarten en totems werken zonder uitleg; gasten tikken of scannen zelf.
   - vraag: Kan ik negatieve feedback eerst zelf lezen?
     antwoord: Ja. Met negatieve review filtering ontvang je kritische feedback privé, zodat je het kunt oplossen voordat het online komt.
 ---

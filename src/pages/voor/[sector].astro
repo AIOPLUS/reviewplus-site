@@ -62,13 +62,13 @@ const iconen = [
     </div>
   </section>
 
-  <section class:list={s.scene ? 'overflow-x-clip bg-brand-100 pt-20 lg:pt-28' : 'py-20 lg:py-28'} aria-labelledby="toepassingen-title">
+  <section class:list={s.scene ? 'overflow-x-clip bg-brand-100 pt-20 min-[1024px]:pt-12' : 'py-20 lg:py-28'} aria-labelledby="toepassingen-title">
     <div class="container-rp">
       <div class="reveal grid justify-items-center gap-5 text-center">
         <p class:list={['eyebrow', s.scene && 'bg-white']}>Zo werkt het</p>
         <h2 id="toepassingen-title" class="display"><span class="block">Reviews voor</span><span class="block text-brand-600">{breekbaar(s.doelgroep)}</span></h2>
       </div>
-      {s.scene === 'doorgeefluik' && <div class="mt-12 lg:mt-14"><Doorgeefluik stappen={s.toepassingen} /></div>}
+      {s.scene === 'doorgeefluik' && <div class="mt-12 min-[1024px]:mt-5"><Doorgeefluik stappen={s.toepassingen} /></div>}
       {!s.scene && <ul class="mt-14 grid gap-4 md:grid-cols-3 lg:mt-20">
         {s.toepassingen.map((t, i) => (
           <li class="soft-card reveal grid content-start gap-4 p-8">

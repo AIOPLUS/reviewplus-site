@@ -78,7 +78,7 @@ const bel: Vak = [BEL[0] - 112, 800, 224, 200];
 
 <style>
   .doorgeefluik { container-type: inline-size; }
-  .toneel { position: relative; margin-inline: -10px; }
+  .toneel { position: relative; margin-inline: -10px; isolation: isolate; }
   .luik { position: relative; }
   .luik, .figuur { user-select: none; }
   .luik { aspect-ratio: 1727 / 947; }
@@ -89,15 +89,16 @@ const bel: Vak = [BEL[0] - 112, 800, 224, 200];
   /* Vult de mouw achter de draaiende arm van de ober. */
   .figuur :global(.elleboog) { clip-path: inset(71% 0 0 70%); }
 
-  /* De bonnen hangen net over de onderrand van het luik. */
-  .bonnen { position: relative; display: grid; gap: 22px; margin: -1.6cqw 0 0; padding: 0 3.4%; list-style: none; }
+  /* De bonnen hangen achter de rail: de bovenste 8 pixels vallen erachter. */
+  .bonnen { position: relative; z-index: -1; display: grid; gap: 22px; margin: -8px 0 0; padding: 0 3.4%; list-style: none; }
   .bon {
     position: relative; padding: 22px 24px 20px; background: var(--color-surface);
     border-inline: 1px solid var(--color-brand-200); transform-origin: 50% 0;
   }
+  .bon:first-child { padding-top: 28px; }
   .bon:not(:first-child) { border-top: 1px solid var(--color-brand-200); }
   .bon:first-child::before {
-    content: ''; position: absolute; inset: 0 -1px auto; height: 9px;
+    content: ''; position: absolute; inset: 7px -1px auto; height: 9px;
     background: linear-gradient(rgb(23 23 23 / .26), transparent);
   }
   /* Gekartelde onderrand, met een heel aantal tanden over de breedte. */
@@ -138,16 +139,16 @@ const bel: Vak = [BEL[0] - 112, 800, 224, 200];
   @container (min-width: 940px) {
     .toneel { margin-inline: 0; padding-block: 4.9% clamp(80px, 8.6cqw, 112px); }
     .luik, .bonnen { width: 77.38%; }
-    .bonnen { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1cqw; margin-top: -1.25cqw; padding: 0 2.9cqw; }
-    .bon { padding: 22px 1.6cqw 20px; }
+    .bonnen { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1cqw; padding: 0 2.9cqw; }
+    .bon, .bon:first-child { padding: 26px 1.6cqw 20px; }
     .bon:not(:first-child) { border-top: 0; }
-    .bon::before { content: ''; position: absolute; inset: 0 -1px auto; height: 9px; background: linear-gradient(rgb(23 23 23 / .26), transparent); }
+    .bon::before { content: ''; position: absolute; inset: 7px -1px auto; height: 9px; background: linear-gradient(rgb(23 23 23 / .26), transparent); }
     .ober { position: absolute; top: 0; right: 0; width: 34.515%; aspect-ratio: 770.32 / 1312.25; margin: 0; clip-path: none; }
   }
   /* Net breed genoeg voor drie bonnen: gebruik ook de marge van de pagina. */
   @container (min-width: 940px) and (max-width: 1060px) {
     .toneel { margin-inline: -20px; }
-    .bonnen { gap: 8px; padding-inline: 6px; }
+    .bonnen { gap: 7px; padding-inline: 18px; }
   }
 </style>
 
