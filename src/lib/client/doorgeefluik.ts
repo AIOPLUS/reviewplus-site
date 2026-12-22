@@ -14,6 +14,8 @@ const RONDE = 15;
 const TIKKEN = [2, 2.65, 9.2];
 const KNIPPERS_CHEF = [1.1, 4.9, 7.6, 12.3];
 const KNIPPERS_OBER = [2.3, 6.1, 10.4, 13.6];
+/** Een egaal stukje gezicht (40 × 20 pixels in de tekening) en zijn kleur, om te zien of het uitlezen lukt. */
+const PROEF = { x: 475, y: 425, kleur: [253, 163, 110] };
 /** Zoveel seconden vóór de tik begint de arm te bewegen. */
 const AANLOOP = 0.32;
 
@@ -91,6 +93,10 @@ function maakSnor(doek: HTMLCanvasElement, chef: HTMLImageElement, luikBreed: nu
   ctx.drawImage(chef, (cx - vx) * dicht, (cy - vy) * dicht, cb * dicht, ch * dicht);
   const bron = ctx.getImageData(0, 0, breed, hoog);
   const uit = ctx.getImageData(0, 0, breed, hoog);
+  // Sommige browsers geven uit privacy ruis terug in plaats van de tekening: dan geen bewegende snor.
+  const vlak = ctx.getImageData(Math.round(((PROEF.x - SNOR.x) / SNOR.breed) * breed), Math.round(((PROEF.y - SNOR.y) / SNOR.hoog) * hoog), Math.max(1, Math.round((40 / SNOR.breed) * breed)), Math.max(1, Math.round((20 / SNOR.hoog) * hoog)));
+  const verschil = PROEF.kleur.map((kleur, k) => Math.abs(kleur - vlak.data.reduce((som, w, i) => (i % 4 === k ? som + w : som), 0) / (vlak.data.length / 4)));
+  if (verschil.some((v) => v > 24)) throw new Error('De tekening is niet uit te lezen');
 
   const plaatsen: number[] = [];
   const gewicht: number[] = [];
@@ -141,7 +147,10 @@ export function maakDoorgeefluik(scene: HTMLElement): Speler {
   const knipperChef = maakOgen(laagLuik, CHEF, OGEN_CHEF);
   const knipperOber = maakOgen(zoek<SVGSVGElement>('laag-ober'), OBERTEKENING, OGEN_OBER);
   const doek = zoek<HTMLCanvasElement>('snor');
-  const snor = maakSnor(doek, zoek<HTMLImageElement>('chef'), luik.clientWidth);
+  let snor: ReturnType<typeof maakSnor> | null = null;
+  try {
+    snor = maakSnor(doek, zoek<HTMLImageElement>('chef'), luik.clientWidth);
+  } catch { /* De snor staat stil; de rest beweegt gewoon. */ }
 
   const klank = svg('g', { stroke: '#1818ff', 'stroke-width': 7, 'stroke-linecap': 'round', visibility: 'hidden' }, laagLuik);
   const strepen = [-84, -62, 62, 84].map((graden) => {
@@ -194,8 +203,10 @@ export function maakDoorgeefluik(scene: HTMLElement): Speler {
 
     const lach = hoogste((dt) => langs(dt, [[0, 0], [0.12, 1], [0.7, 1], [1, 0]]));
     const idee = (fase: number) => mate * 1.6 * golf(t, 3.4, fase) + lach * (6 + 3 * Math.sin(t * 24 + fase));
-    snor(idee(0), idee(0.55));
-    doek.style.visibility = 'visible';
+    if (snor) {
+      snor(idee(0), idee(0.55));
+      doek.style.visibility = 'visible';
+    }
 
     bonnen.forEach((bon, i) => {
       const scheef = som((dt) => {
