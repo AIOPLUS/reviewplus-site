@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import ArrowButton from '@/components/ui/ArrowButton.astro';
+import DuoRand from './DuoRand.astro';
 import PlatformBand from './PlatformBand.astro';
 import { DEMO_URL } from '@/config/site';
 import { stats } from '@/config/content';
@@ -12,7 +13,7 @@ import patroon2 from '@/assets/img/patroon-2.svg';
 
 const klanten = [subway, dominos, kfc];
 ---
-<section class="relative pt-[120px] lg:pt-[184px]" aria-labelledby="hero-title">
+<section class="relative overflow-x-clip pt-[120px] lg:pt-[184px]" aria-labelledby="hero-title">
   <Image src={patroon1} alt="" class="pointer-events-none absolute left-[26%] top-[110px] hidden w-[240px] opacity-80 lg:block" loading="eager" />
   <Image src={patroon2} alt="" class="pointer-events-none absolute right-[22%] top-[300px] hidden w-[240px] opacity-80 lg:block" loading="eager" />
 
@@ -48,6 +49,8 @@ const klanten = [subway, dominos, kfc];
   </div>
 
   <div class="container-rp mt-12 lg:mt-16">
-    <PlatformBand />
+    <DuoRand>
+      <PlatformBand />
+    </DuoRand>
   </div>
 </section>
