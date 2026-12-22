@@ -7,6 +7,7 @@ import Stats from '@/components/sections/Stats.astro';
 import Faq from '@/components/sections/Faq.astro';
 import CtaFinal from '@/components/sections/CtaFinal.astro';
 import ArticleTeasers from '@/components/sections/ArticleTeasers.astro';
+import Doorgeefluik from '@/components/sections/Doorgeefluik.astro';
 import { DEMO_URL } from '@/config/site';
 import { breadcrumbSchema, faqSchema } from '@/lib/schema';
 import { img } from '@/lib/images';
@@ -61,13 +62,14 @@ const iconen = [
     </div>
   </section>
 
-  <section class="py-20 lg:py-28" aria-labelledby="toepassingen-title">
+  <section class:list={s.scene ? 'overflow-x-clip bg-brand-100 pt-20 lg:pt-28' : 'py-20 lg:py-28'} aria-labelledby="toepassingen-title">
     <div class="container-rp">
       <div class="reveal grid justify-items-center gap-5 text-center">
-        <p class="eyebrow">Zo werkt het</p>
+        <p class:list={['eyebrow', s.scene && 'bg-white']}>Zo werkt het</p>
         <h2 id="toepassingen-title" class="display"><span class="block">Reviews voor</span><span class="block text-brand-600">{breekbaar(s.doelgroep)}</span></h2>
       </div>
-      <ul class="mt-14 grid gap-4 md:grid-cols-3 lg:mt-20">
+      {s.scene === 'doorgeefluik' && <div class="mt-12 lg:mt-14"><Doorgeefluik stappen={s.toepassingen} /></div>}
+      {!s.scene && <ul class="mt-14 grid gap-4 md:grid-cols-3 lg:mt-20">
         {s.toepassingen.map((t, i) => (
           <li class="soft-card reveal grid content-start gap-4 p-8">
             <span class="grid size-12 place-items-center rounded-xl bg-brand-600 text-white" aria-hidden="true">
@@ -77,7 +79,7 @@ const iconen = [
             <p class="body-muted">{t.tekst}</p>
           </li>
         ))}
-      </ul>
+      </ul>}
     </div>
   </section>
 

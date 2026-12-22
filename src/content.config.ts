@@ -48,6 +48,8 @@ const sectors = defineCollection({
     foto: z.string(),
     fotoAlt: z.string(),
     toepassingen: z.array(z.object({ titel: z.string(), tekst: z.string() })),
+    /** Getekende scène bij de toepassingen. Zonder deze instelling staan ze in gewone kaarten. */
+    scene: z.enum(['doorgeefluik']).optional(),
     /** Slug van de bijpassende sectorpagina in de shop (shop.reviewplus.io/voor/<slug>), als die bestaat. */
     shopSector: z.string().optional(),
     volgorde: z.number().default(0),

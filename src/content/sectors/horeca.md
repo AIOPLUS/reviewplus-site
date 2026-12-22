@@ -11,13 +11,14 @@ foto: foto-restaurant.jpg
 fotoAlt: Restauranthouder in gesprek met gasten aan tafel
 shopSector: horeca
 volgorde: 1
+scene: doorgeefluik
 toepassingen:
   - titel: Review vragen bij de rekening
     tekst: Een NFC-kaart of totem op tafel of bij de kassa. Gasten tikken met hun telefoon en komen direct op je reviewpagina.
   - titel: Elke review een antwoord
     tekst: De AI stelt een persoonlijk antwoord op in jouw stijl. Zo reageer je ook op drukke avonden op iedere gast.
-  - titel: Zie welke medewerker scoort
-    tekst: Geef medewerkers een eigen kaart en zie wie de meeste reviews binnenhaalt. Handig voor een beloning of een wedstrijdje.
+  - titel: Alles in één overzicht
+    tekst: Je reviews van Google, Tripadvisor en andere platformen staan bij elkaar in één dashboard.
 faq:
   - vraag: Werkt Review Plus ook voor Tripadvisor?
     antwoord: Ja. Je kunt reviews verzamelen voor Google, Tripadvisor en andere platformen, en ze allemaal volgen in één dashboard.
