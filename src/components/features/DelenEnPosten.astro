@@ -1,0 +1,83 @@
+---
+import { blok, logo } from '@/lib/functies/html';
+import { beeld, planning, post, POST_REVIEWS, site, SITE_REVIEWS, siteStijl, SOORTEN, type Widget } from '@/lib/functies/delen';
+import Functie from './Functie.astro';
+import Keus from './Keus.astro';
+import Meer from './Meer.astro';
+import Podium from './Podium.astro';
+import Schakels from './Schakels.astro';
+import Tabs from './Tabs.astro';
+
+const widget: Widget = { vorm: 'slider', kleur: 'groen' };
+const kleuren = [['groen', 'Groen', '#1f5a43'], ['rood', 'Rood', '#a63d2a'], ['blauw', 'Blauw', '#0040c1']];
+---
+<Functie id="delen-en-posten">
+  <Tabs naam="Delen en posten" delen={[['widgets', 'Op je website'], ['reviews-delen', 'Op je socials'], ['google-posts', 'Posts op Google']]} />
+
+  <div class="deel open" id="widgets">
+    <Podium
+      titel="Zo komt hij op je site" knop="Zet op mijn website" gids="zij" zegt="Welke past bij jouw site?"
+      stand={{ titel: 'Je website blijft bij', sub: 'Drie dagen bij Bistro Bries', jij: 'Eén regel code plakken', teller: 'nieuwe reviews vanzelf op je site' }}
+      scherm={{ titel: 'De website van Bistro Bries', sub: 'Voorbeeld' }}
+    >
+      <Keus k="vorm" label="Kies een vorm" opties={[['slider', 'Slider'], ['raster', 'Raster'], ['badge', 'Badge']]} />
+      <fieldset>
+        <legend>Kies je kleur</legend>
+        <div class="kleuren" data-k="kleur">
+          {kleuren.map(([v, t, k], i) => <button type="button" data-v={v} aria-pressed={i === 0 ? 'true' : 'false'} style={{ '--k': k }}>{t}</button>)}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Plak één regel in je website</legend>
+        <p class="code"><code>{'<script src="…/widget.js">'}</code></p>
+      </fieldset>
+      <Fragment slot="icoon" set:html={blok('widgets')} />
+      <div slot="scherm" class="site" style={siteStijl(widget)} set:html={site(widget, SITE_REVIEWS)} />
+    </Podium>
+    <p class="deelklein">Er zijn 12 vormen. Hier zie je er drie.</p>
+    <Meer id="widget-zelf" titel="Toch liever zelf meer regie?" tekst="Dat kan ook. Je bepaalt zelf het lettertype, de hoeken en wat er bij elke review staat." gids="hij">
+      <Podium titel="Maak hem helemaal eigen" gids="hij" zegt="Draai maar aan de knoppen. Ik pas het direct aan." scherm={{ titel: 'De website van Bistro Bries', sub: 'Verandert direct mee' }} pil={false}>
+        <Keus k="letter" label="Lettertype" opties={[['modern', 'Modern'], ['klassiek', 'Klassiek'], ['strak', 'Strak']]} />
+        <Keus k="hoek" label="Hoeken" opties={[['rond', 'Rond'], ['recht', 'Recht']]} />
+        <Schakels label="Bij elke review" opties={[['naam', 'Naam van de klant'], ['datum', 'Datum'], ['bron', 'Logo van het platform']]} />
+        <Fragment slot="icoon" set:html={blok('widgets')} />
+        <div slot="scherm" class="site" style={siteStijl(widget)} set:html={site(widget, SITE_REVIEWS)} />
+      </Podium>
+    </Meer>
+  </div>
+
+  <div class="deel" id="reviews-delen">
+    <Podium
+      titel="Van review naar post" knop="Kies een review" gids="zij" zegt="Kies je stijl. Ik maak het beeld."
+      stand={{ titel: 'Klaar om te delen', sub: 'In de stijl van Bistro Bries', jij: 'Een review kiezen', teller: 'reviews gedeeld' }}
+      scherm={{ titel: 'Jouw post', sub: 'Voorbeeld' }} pil={false}
+    >
+      <Keus k="stijl" label="Kies een ontwerp" opties={[['licht', 'Licht'], ['blauw', 'Blauw'], ['donker', 'Donker']]} kies="blauw" />
+      <Keus k="maat" label="Kies het formaat" opties={[['vierkant', 'Vierkant'], ['staand', 'Staand']]} />
+      <Schakels label="Waar wil je hem delen?" opties={[['instagram', 'Instagram'], ['facebook', 'Facebook'], ['google', 'Google', false]]} />
+      <Fragment slot="icoon" set:html={blok('delen')} />
+      <div slot="scherm" class="maker">
+        <div class="vak"><div class="beeld blauw" set:html={beeld(POST_REVIEWS[0])} /></div>
+        <div class="kiezer" hidden></div>
+      </div>
+    </Podium>
+    <p class="deelklein">Liever op TikTok of LinkedIn? Download het beeld en plaats het zelf. Vraag je klant even of delen mag.</p>
+  </div>
+
+  <div class="deel" id="google-posts">
+    <Podium
+      titel="Laat AI je posts schrijven" knop="Schrijf mijn posts" gids="hij" zegt="Waar mag ik over schrijven?"
+      stand={{ titel: 'Je Google-pagina leeft', sub: 'Begin januari bij Bistro Bries', jij: 'Nog niets', teller: 'posts op Google gezet' }}
+      scherm={{ titel: 'Bistro Bries op Google', sub: 'Zo ziet een post eruit' }}
+    >
+      <Schakels label="Waarover mag het gaan?" opties={[['nieuws', 'Nieuws van je zaak'], ['actie', 'Aanbiedingen'], ['event', 'Evenementen']]} />
+      <Keus k="vaak" label="Hoe vaak?" opties={[['drie', '3x per week'], ['week', 'Elke week'], ['maand', 'Elke maand']]} />
+      <p class="tekstvak vast"><b>Altijd eerst jouw akkoord.</b>{' '}Je keurt de posts goed vanuit je mail.</p>
+      <Fragment slot="icoon" set:html={logo('google')} />
+      <div slot="scherm" class="posts">
+        {planning(SOORTEN, 'drie').map((p) => <article class="gpost" set:html={post(p, p.t)} />)}
+      </div>
+    </Podium>
+    <p class="deelklein">AI schrijft met wat jij over je zaak vertelt. Kijk bij je akkoord altijd de prijs en datum na.</p>
+  </div>
+</Functie>

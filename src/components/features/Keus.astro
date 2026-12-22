@@ -1,0 +1,19 @@
+---
+/** Instelstap: één keuze uit een rij knoppen, met eventueel een regel eronder (slot). */
+interface Props {
+  k: string;
+  label: string;
+  opties: [waarde: string, tekst: string][];
+  kies?: string;
+  /** In twee kolommen, voor vier of vijf opties. */
+  twee?: boolean;
+}
+const { k, label, opties, kies = opties[0][0], twee } = Astro.props;
+---
+<fieldset>
+  <legend>{label}</legend>
+  <div class:list={['stijl', twee && 'twee']} data-k={k}>
+    {opties.map(([v, t]) => <button type="button" data-v={v} aria-pressed={v === kies ? 'true' : 'false'}>{t}</button>)}
+  </div>
+  <slot />
+</fieldset>

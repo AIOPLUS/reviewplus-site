@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HomeHero from '@/components/sections/HomeHero.astro';
+import DuoFaq from '@/components/sections/DuoFaq.astro';
+import DuoTelefoon from '@/components/sections/DuoTelefoon.astro';
 import AllInOne from '@/components/sections/AllInOne.astro';
 import FeatureBento from '@/components/sections/FeatureBento.astro';
 import MoreFeatures from '@/components/sections/MoreFeatures.astro';
@@ -21,9 +23,9 @@ import { faqSchema, softwareSchema, websiteSchema } from '@/lib/schema';
   <HomeHero />
   <AllInOne />
   <FeatureBento />
-  <MoreFeatures />
+  <MoreFeatures><DuoTelefoon slot="duo" /></MoreFeatures>
   <Outcomes />
   <Stats />
-  <Faq items={faq} />
+  <Faq items={faq}><DuoFaq slot="duo" /></Faq>
   <CtaFinal />
 </BaseLayout>

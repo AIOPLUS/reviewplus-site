@@ -6,6 +6,7 @@ import { brand } from '@/config/brand';
 import { breadcrumbSchema } from '@/lib/schema';
 import { url } from '@/lib/url';
 import { vacatures, kenmerken, jobPostingSchema, type Vacature } from '@/lib/jobs';
+import { breekbaar } from '@/lib/afbreken';
 
 export async function getStaticPaths() {
   return (await vacatures()).map((v) => ({ params: { slug: v.id }, props: { vacature: v } }));
@@ -41,7 +42,7 @@ const datum = (x: Date) => x.toLocaleDateString('nl-NL', { day: 'numeric', month
         </p>
       )}
       <p class="eyebrow w-fit">{d.afdeling}</p>
-      <h1 class="display">{d.titel}</h1>
+      <h1 class="display">{breekbaar(d.titel)}</h1>
       <p class="lead max-w-[760px] text-ink-soft">{d.samenvatting}</p>
       {!d.gesloten && <a href="#solliciteren" class="btn btn-primary btn-lg w-fit">Solliciteer direct</a>}
     </header>

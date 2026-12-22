@@ -1,0 +1,29 @@
+---
+import { blok } from '@/lib/functies/html';
+import { grenzen, LEEG_PRIVE, leegOpen, sterKnoppen } from '@/lib/functies/prive';
+import Functie from './Functie.astro';
+import Keus from './Keus.astro';
+import Podium from './Podium.astro';
+import Schakels from './Schakels.astro';
+
+const tekst = grenzen(4);
+---
+<Functie id="prive-feedback">
+  <Podium
+    titel="Zo stel je het filter in" knop="Zet het filter aan" gids="zij" zegt="Klik op een ster. Dan zie je waar de gast heen gaat." houding="wijst"
+    stand={{ titel: 'Jij hoort het als eerste', sub: 'Dit weekend bij Bistro Bries', jij: 'Nog niets', teller: 'gasten gaven een beoordeling' }}
+    scherm={{ titel: 'Hoe was het bij Bistro Bries?', sub: 'Klik op een ster en kijk wat er gebeurt' }}
+  >
+    <Keus k="grens" label="Wie gaat door naar je platformen?" opties={[['4', '4 en 5 sterren'], ['3', '3, 4 en 5']]} />
+    <Schakels label="Welke knoppen zien ze?" opties={[['google', 'Google'], ['tripadvisor', 'Tripadvisor'], ['facebook', 'Facebook', false]]} />
+    <Schakels label="Bij privé feedback" opties={[['mail', 'Stuur mij een mail']]} />
+    <Fragment slot="icoon" set:html={blok('prive')} />
+    <div slot="scherm" class="filter">
+      <div class="proefster" role="group" aria-label="Geef zelf een score" set:html={sterKnoppen(4)} />
+      <div class="banen">
+        <section class="baan prive"><h4>Privé bij jou</h4><p class="sub">{tekst.prive}</p><div class="in_" set:html={LEEG_PRIVE} /></section>
+        <section class="baan open_"><h4>Naar jouw platformen</h4><p class="sub">{tekst.open}</p><div class="in_" set:html={leegOpen(['google', 'tripadvisor'])} /></section>
+      </div>
+    </div>
+  </Podium>
+</Functie>

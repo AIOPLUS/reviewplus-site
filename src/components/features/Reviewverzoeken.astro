@@ -1,0 +1,26 @@
+---
+import { blok } from '@/lib/functies/html';
+import { berichten, stappenVoor } from '@/lib/functies/verzoeken';
+import Functie from './Functie.astro';
+import Keus from './Keus.astro';
+import Podium from './Podium.astro';
+import Schakels from './Schakels.astro';
+---
+<Functie id="reviewverzoeken">
+  <Podium
+    titel="Zo stel je het in" knop="Zet aan" gids="hij" zegt="Wanneer wil je om een review vragen?"
+    stand={{ titel: 'Terwijl jij verder werkt', sub: 'Dit weekend bij Bistro Bries', jij: 'Eén keer instellen', teller: 'verzoeken vanzelf verstuurd' }}
+    scherm={{ titel: 'Reviewverzoeken', sub: 'Zo stel je het in' }}
+  >
+    <Keus k="wanneer" label="Wanneer vraag je het?" opties={[['bezoek', 'Bezoek'], ['bestelling', 'Bestelling'], ['reservering', 'Reservering'], ['lijst', 'Klantenlijst']]} kies="reservering" twee />
+    <Keus k="hoe" label="Hoe vraag je het?" opties={[['mail', 'E-mail'], ['sms', 'Sms'], ['beide', 'Allebei']]} />
+    <Schakels label="Geen reactie?" opties={[['herinner', 'Stuur een herinnering']]} />
+    <Fragment slot="icoon" set:html={blok('verzoeken')} />
+    <Fragment slot="scherm">
+      <ol class="stappen" set:html={stappenVoor('reservering')} />
+      <div class="berichten mail" set:html={berichten('reservering')} />
+      <div class="reizen" hidden></div>
+      <div class="plan" hidden></div>
+    </Fragment>
+  </Podium>
+</Functie>

@@ -1,0 +1,25 @@
+---
+import { blok, PLATFORM } from '@/lib/functies/html';
+import { ALLE, platformLijst } from '@/lib/functies/dashboard';
+import Functie from './Functie.astro';
+import Podium from './Podium.astro';
+import Schakels from './Schakels.astro';
+---
+<Functie id="dashboard">
+  <Podium
+    titel="Jouw platformen" knop="Koppel mijn pagina’s" gids="hij" zegt="Zeg maar waar je reviews krijgt. Ik haal ze op."
+    stand={{ titel: 'Alles bij elkaar', sub: 'Deze week bij Bistro Bries', jij: 'Eén keer koppelen', teller: 'reviews op één plek' }}
+    scherm={{ titel: 'Bistro Bries', sub: 'Klik op een platform' }}
+  >
+    <Schakels label="Hier krijg je reviews" opties={ALLE.map((p) => [p, PLATFORM[p]])} />
+    <Schakels label="Bij een nieuwe review" opties={[['mail', 'Stuur mij een mail']]} />
+    <Fragment slot="icoon" set:html={blok('dashboard')} />
+    <Fragment slot="scherm">
+      <div class="los" set:html={platformLijst(ALLE, 'google')} />
+      <div class="lijstvak" hidden>
+        <div class="filters" role="group" aria-label="Filter de reviews"></div>
+        <div class="stroom"></div>
+      </div>
+    </Fragment>
+  </Podium>
+</Functie>

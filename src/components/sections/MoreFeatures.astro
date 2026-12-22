@@ -9,6 +9,8 @@ interface Props {
   variant?: 'kort' | 'alles';
 }
 const { variant = 'kort' } = Astro.props;
+/** Slot "duo" (alleen home): de personages naast de telefoon, zie DuoTelefoon.astro. */
+const metDuo = Astro.slots.has('duo');
 const items = variant === 'kort' ? extraFuncties.slice(0, 3) : extraFuncties;
 
 const kleuren: Record<string, string> = {
@@ -53,12 +55,13 @@ const iconen: Record<string, string> = {
     </ul>
 
     {variant === 'kort' && (
-      <div class="relative mt-16 grid place-items-center overflow-hidden lg:mt-20">
+      <div class:list={['relative mt-16 grid place-items-center lg:mt-20', metDuo ? 'telefoon-duo' : 'overflow-hidden']}>
         <svg class="pointer-events-none absolute top-[28%] w-full max-w-[1100px] select-none" viewBox="0 0 1100 300" aria-hidden="true" focusable="false">
           <text x="550" y="130" text-anchor="middle" fill="var(--color-brand-100)" font-size="140" font-weight="600" letter-spacing="-2">VERSCHILLENDE</text>
           <text x="550" y="270" text-anchor="middle" fill="var(--color-brand-100)" font-size="140" font-weight="600" letter-spacing="-2">FUNCTIES</text>
         </svg>
-        <div class="reveal relative w-[260px] lg:w-[300px]">
+        <div class:list={['reveal relative w-[260px] lg:w-[300px]', metDuo && 'toestel']}>
+          <slot name="duo" />
           <Image src={appBronnen} alt="Review Plus-app: reviewbronnen koppelen, zoals Google" widths={[280, 560]} sizes="280px" class="absolute left-[5%] top-[2.5%] w-[90%] rounded-[34px]" />
           <Image src={iphone} alt="" widths={[300, 600]} sizes="300px" class="relative w-full" />
         </div>
