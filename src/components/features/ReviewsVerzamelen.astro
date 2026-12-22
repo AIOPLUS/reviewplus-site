@@ -14,7 +14,7 @@ const leeg = STER.repeat(5);
     stand={{ titel: 'Terwijl jij gasten bedient', sub: 'Vrijdagavond bij Bistro Bries', jij: 'Eén keer neerzetten', teller: 'gasten openden je pagina' }}
     scherm={{ titel: 'Zo ziet je klant het', sub: 'Tik er zelf maar eens op' }}
   >
-    <Keus k="wat" label="Kies je product" opties={[['kaart', 'Kaart'], ['totem', 'Totem'], ['sticker', 'Sticker'], ['hanger', 'Hanger'], ['visite', 'Visitekaartje']]} twee />
+    <Keus k="wat" label="Kies je product" opties={[['kaart', 'Kaart'], ['totem', 'Totem'], ['sticker', 'Sticker'], ['hanger', 'Hanger']]} twee />
     <Keus k="heen" label="Waar komt je gast terecht?" opties={[['eigen', 'Jouw pagina'], ['google', 'Google']]} />
     <Fragment slot="icoon" set:html={blok('verzamelen')} />
     <Fragment slot="scherm">

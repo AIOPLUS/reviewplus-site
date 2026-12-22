@@ -20,7 +20,7 @@ export const functies = [
     id: 'reviews-verzamelen', naam: 'Reviews verzamelen', icoon: 'verzamelen',
     tegel: 'Met een kaart, totem, sticker of hanger.',
     kop: ['Eén tik of scan', 'en je klant kan beoordelen'],
-    uitleg: 'Kies wat bij je zaak past. Je gast tikt met de telefoon of scant de QR-code. Iets installeren hoeft niet. Het visitekaartje werkt alleen met de QR-code.',
+    uitleg: 'Kies wat bij je zaak past. Je gast tikt met de telefoon of scant de QR-code. Iets installeren hoeft niet.',
   },
   {
     id: 'reviewverzoeken', naam: 'Reviewverzoeken', icoon: 'verzoeken',

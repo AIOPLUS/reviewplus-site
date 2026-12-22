@@ -31,7 +31,7 @@ const start: Module = (sectie) =>
         woord();
         toon();
         if (k === 'wanneer') a.zeg('rust', MOMENTEN[moment()].zegt);
-        else if (k === 'hoe') a.zeg('klaar', { mail: 'Een mail. Ruimte voor je logo en je verhaal.', sms: 'Een sms. Kort en snel gelezen.', beide: 'Allebei. Dan is de kans groter dat je klant het ziet.' }[kanaal()]);
+        else if (k === 'hoe') a.zeg('klaar', { mail: 'Een mail. Ruimte voor je logo en je verhaal.', sms: 'Een sms. Kort en snel gelezen. Kost wel extra.', beide: 'Allebei. Dan is de kans groter dat je klant het ziet. Sms kost extra.' }[kanaal()]);
         else a.zeg('rust', a.schakel.herinner ? 'Geen reactie? Dan vraag ik het nog één keer.' : 'Eén bericht dan. Meer niet.');
       },
       async loop(b) {
