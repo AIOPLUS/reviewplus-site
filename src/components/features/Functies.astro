@@ -29,7 +29,7 @@ import PriveFeedback from './PriveFeedback.astro';
     <h1>Kies een functie. <span>Wij laten het zien.</span></h1>
     <p>Stel iets in, zet het aan en kijk wat er vanzelf gaat. Klik op wat je wilt weten.</p>
   </header>
-  <nav class="menu" aria-label="Functies">
+  <nav class="menu" id="functies" aria-label="Functies">
     <ul>
       {functies.map((f, i) => (
         <li><a href={`#${f.id}`} aria-current={i === 0 ? 'true' : undefined}><Fragment set:html={ICOON[f.icoon]} /><b>{f.naam}</b><span>{f.tegel}</span></a></li>
