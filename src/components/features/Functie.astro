@@ -1,0 +1,24 @@
+---
+/** Eén functie: kop, uitleg, inhoud (slot) en onderaan de knop "Plan een demo" met een link naar de volgende. */
+import { DEMO_URL } from '@/config/site';
+import { functies, type Functie, type FunctieId } from '@/config/functies';
+
+interface Props {
+  id: FunctieId;
+}
+const nr = functies.findIndex((f) => f.id === Astro.props.id);
+const f: Functie = functies[nr];
+const volgende = functies[nr + 1];
+---
+<section class:list={['functie', nr === 0 && 'open']} id={f.id} aria-labelledby={`t-${f.id}`}>
+  <header class="kop">
+    <h2 id={`t-${f.id}`} tabindex="-1">{f.kop[0]} <span>{f.kop[1]}</span></h2>
+    <p>{f.uitleg}</p>
+  </header>
+  <slot />
+  <div class="slot">
+    <a class="btn btn-primary" href={DEMO_URL} data-track="demo_klik" data-track-plek="functie">Plan een demo</a>
+    {volgende && <a class="verder" href={`#${volgende.id}`}>Volgende: {volgende.naam}</a>}
+    <slot name="klein">{f.klein && <p>{f.klein}</p>}</slot>
+  </div>
+</section>

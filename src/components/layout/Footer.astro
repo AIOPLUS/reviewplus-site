@@ -14,14 +14,14 @@ const year = new Date().getFullYear();
 ---
 <footer class="mt-24">
   <div class="container-rp">
-    <div class="grid gap-12 border-b border-line pb-14 lg:grid-cols-[1fr_2.2fr]">
+    <div class="grid grid-cols-1 gap-12 border-b border-line pb-14 lg:grid-cols-[1fr_2.2fr]">
       <div class="grid content-start gap-5">
         <a href={url('/')} class="w-fit" aria-label="Review Plus – home"><Logo size={34} wordmark /></a>
         <form class="grid max-w-[420px] gap-3" data-newsletter novalidate>
           <label for="nb-email" class="text-base font-medium">Abonneer op onze nieuwsbrief</label>
           <div class="flex items-center gap-2 rounded-full border border-line bg-white p-1.5 pl-5 focus-within:border-brand-600">
             <input id="nb-email" name="email" type="email" autocomplete="email" required placeholder="Je e-mailadres"
-              class="min-w-0 flex-1 bg-transparent text-[15px] outline-none" aria-describedby="nb-status" />
+              class="w-full min-w-0 flex-1 bg-transparent text-[15px] outline-none" aria-describedby="nb-status" />
             <button type="submit" class="btn btn-primary !min-h-[42px] !px-5 shrink-0">Aanmelden</button>
           </div>
           <p id="nb-status" class="hint" aria-live="polite"></p>

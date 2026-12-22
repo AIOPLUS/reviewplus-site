@@ -1,0 +1,37 @@
+---
+/** Superheld als gids, met een tekstballon. De houdingen liggen op elkaar; het script laat er steeds één zien. */
+import { Image } from 'astro:assets';
+import hijRust from '@/assets/img/duo/hij-rust.webp';
+import hijWacht from '@/assets/img/duo/hij-wacht.webp';
+import hijKlaar from '@/assets/img/duo/hij-klaar.webp';
+import zijRust from '@/assets/img/duo/zij-rust.webp';
+import zijWijst from '@/assets/img/duo/zij-wijst.webp';
+import zijKlaar from '@/assets/img/duo/zij-klaar.webp';
+
+interface Props {
+  wie: 'hij' | 'zij';
+  /** Eerste zin in de ballon (staat ook in de HTML). */
+  zegt: string;
+  houding?: string;
+  /** Alleen voor de eerste held op de pagina: direct laden. */
+  eerste?: boolean;
+}
+const { wie, zegt, houding = 'rust', eerste = false } = Astro.props;
+/** x = waar de voeten staan, zodat de held bij het wisselen niet verspringt. */
+const houdingen = {
+  hij: [{ h: 'rust', x: 54.5, src: hijRust }, { h: 'wacht', x: 51.5, src: hijWacht }, { h: 'klaar', x: 47.5, src: hijKlaar }],
+  zij: [{ h: 'rust', x: 54.5, src: zijRust }, { h: 'wijst', x: 44.5, src: zijWijst }, { h: 'klaar', x: 52, src: zijKlaar }],
+}[wie];
+---
+<div class="held">
+  <p class="ballon" role="status">{zegt}</p>
+  <figure aria-hidden="true">
+    {houdingen.map(({ h, x, src }) => (
+      <Image
+        src={src} alt="" width={Math.round(src.width / 2)} height={Math.round(src.height / 2)} densities={[1, 2]}
+        data-h={h} class:list={[h === houding && 'zien']} style={`--hx:${x}%`}
+        loading={eerste && h === houding ? 'eager' : 'lazy'}
+      />
+    ))}
+  </figure>
+</div>

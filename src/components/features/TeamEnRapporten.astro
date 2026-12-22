@@ -1,0 +1,44 @@
+---
+import { blok } from '@/lib/functies/html';
+import { klassement, rapport } from '@/lib/functies/team';
+import Functie from './Functie.astro';
+import Keus from './Keus.astro';
+import Podium from './Podium.astro';
+import Schakels from './Schakels.astro';
+import Tabs from './Tabs.astro';
+---
+<Functie id="team-en-rapporten">
+  <Tabs naam="Team en rapporten" delen={[['teamklassement', 'Teamklassement'], ['rapporten', 'Rapporten']]} />
+
+  <div class="deel open" id="teamklassement">
+    <Podium
+      titel="Zo start je de wedstrijd" knop="Start de wedstrijd" gids="zij" zegt="Geef iedereen een eigen kaart. Dan zie je de cijfers per kaart."
+      stand={{ titel: 'De cijfers per kaart', sub: 'Bij Bistro Bries', jij: 'Kaarten uitdelen en de stand opmaken', teller: 'beoordelingen via de kaarten' }}
+      scherm={{ titel: 'Teamklassement', sub: 'Deze week' }}
+    >
+      <Keus k="wie" label="Wie krijgt een eigen kaart?" opties={[['mens', 'Elk teamlid'], ['team', 'Elk team']]} />
+      <Keus k="per" label="Hoelang duurt een ronde?" opties={[['week', 'Een week'], ['maand', 'Een maand']]} />
+      <p class="tekstvak vast"><b>Elke kaart telt apart.</b>{' '}Zo zie je via wie de beoordelingen binnenkomen.</p>
+      <Fragment slot="icoon" set:html={blok('team')} />
+      <ol slot="scherm" class="klassement" set:html={klassement('mens')} />
+    </Podium>
+    <p class="deelklein">In Review Plus zie je de cijfers per kaart. De stand maak je daar zelf mee op, met alle beoordelingen, ook de lage. Vertel je team vooraf dat je dit bijhoudt.</p>
+  </div>
+
+  <div class="deel" id="rapporten">
+    <Podium
+      titel="Jouw rapport" knop="Zet rapporten aan" gids="hij" zegt="Hoe vaak wil je weten wat je gasten vinden?"
+      stand={{ titel: 'Je rapport komt naar jou', sub: 'Met een link in je mail', jij: 'Eén keer kiezen hoe vaak', teller: 'rapporten vanzelf in de mail' }}
+      scherm={{ titel: 'Je mail', sub: 'Zo kan je rapport eruitzien' }}
+    >
+      <Keus k="hoe" label="Hoe vaak?" opties={[['week', 'Week'], ['twee', '2 weken'], ['maand', 'Maand']]} kies="maand" />
+      <Schakels label="Wie krijgt het?" opties={[['ik', 'Ikzelf'], ['team', 'Mijn bedrijfsleider', false]]} />
+      <Fragment slot="icoon" set:html={blok('rapporten')} />
+      <Fragment slot="scherm">
+        <div class="post-in" role="group" aria-label="Rapporten in je mail"></div>
+        <div class="rapport" set:html={rapport('maand', 2)} />
+      </Fragment>
+    </Podium>
+    <p class="deelklein">AI haalt de onderwerpen uit de tekst van je reviews. Daarvoor zijn minstens vijf reviews met tekst nodig.</p>
+  </div>
+</Functie>

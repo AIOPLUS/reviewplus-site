@@ -1,0 +1,48 @@
+---
+/**
+ * Het podium van een functie: links instellen (daarna de stand), in het midden de held, rechts het voorbeeldscherm.
+ * Slots: standaard = de instelvelden, "icoon" en "rechts" = kop van het scherm, "scherm" = inhoud van het scherm.
+ */
+import Held from './Held.astro';
+
+interface Props {
+  titel: string;
+  /** Tekst op de startknop; zonder knop verandert het scherm direct mee. */
+  knop?: string;
+  stand?: { titel: string; sub: string; jij: string; teller?: string };
+  gids: 'hij' | 'zij';
+  zegt: string;
+  houding?: string;
+  eerste?: boolean;
+  scherm: { titel: string; sub: string };
+  /** Pil "Uit"/"Aan" in de kop van het scherm. */
+  pil?: boolean;
+}
+const { titel, knop, stand, gids, zegt, houding, eerste, scherm, pil = true } = Astro.props;
+---
+<div class="podium">
+  <div class="links kaart">
+    <div class="instellen">
+      <h3>{titel}</h3>
+      <slot />
+      {knop && <button class="btn btn-primary aan" type="button">{knop}</button>}
+    </div>
+    {stand && (
+      <div class="stand" hidden>
+        <div><h3>{stand.titel}</h3><p class="sub">{stand.sub}</p></div>
+        <div><p class="groot">0</p><p class="tellertekst">{stand.teller}</p></div>
+        <div class="jij"><p class="sub">Wat jij hoefde te doen</p><b>{stand.jij}</b></div>
+        <button class="btn btn-soft terug" type="button">Instellingen aanpassen</button>
+      </div>
+    )}
+  </div>
+  <Held wie={gids} zegt={zegt} houding={houding} eerste={eerste} />
+  <div class="scherm kaart">
+    <div class="schermkop">
+      <slot name="icoon" />
+      <div><h3>{scherm.titel}</h3><p class="sub">{scherm.sub}</p></div>
+      <slot name="rechts">{pil && <span class="pil">Uit</span>}</slot>
+    </div>
+    <div class="inhoud"><slot name="scherm" /></div>
+  </div>
+</div>
