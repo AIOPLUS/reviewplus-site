@@ -2,6 +2,7 @@
 import Logo from './Logo.astro';
 import { brand, footerNav } from '@/config/brand';
 import { DEMO_URL, PIXELS } from '@/config/site';
+import { breekbaar } from '@/lib/afbreken';
 import { url } from '@/lib/url';
 
 const hasPixels = Boolean(PIXELS.metaPixelId || PIXELS.gadsId);
@@ -14,27 +15,27 @@ const year = new Date().getFullYear();
 ---
 <footer class="mt-24">
   <div class="container-rp">
-    <div class="grid gap-12 border-b border-line pb-14 lg:grid-cols-[1fr_2.2fr]">
+    <div class="grid grid-cols-1 gap-12 border-b border-line pb-14 lg:grid-cols-[1fr_2.2fr]">
       <div class="grid content-start gap-5">
         <a href={url('/')} class="w-fit" aria-label="Review Plus – home"><Logo size={34} wordmark /></a>
         <form class="grid max-w-[420px] gap-3" data-newsletter novalidate>
           <label for="nb-email" class="text-base font-medium">Abonneer op onze nieuwsbrief</label>
           <div class="flex items-center gap-2 rounded-full border border-line bg-white p-1.5 pl-5 focus-within:border-brand-600">
             <input id="nb-email" name="email" type="email" autocomplete="email" required placeholder="Je e-mailadres"
-              class="min-w-0 flex-1 bg-transparent text-[15px] outline-none" aria-describedby="nb-status" />
+              class="w-full min-w-0 flex-1 bg-transparent text-[15px] outline-none" aria-describedby="nb-status" />
             <button type="submit" class="btn btn-primary !min-h-[42px] !px-5 shrink-0">Aanmelden</button>
           </div>
           <p id="nb-status" class="hint" aria-live="polite"></p>
         </form>
       </div>
 
-      <nav aria-label="Footer" class="grid grid-cols-2 gap-8 sm:grid-cols-4">
+      <nav aria-label="Footer" class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-x-4 gap-y-8 sm:grid-cols-[repeat(4,auto)] sm:justify-between sm:gap-x-6">
         {footerNav.map((col) => (
           <div>
             <p class="mb-4 font-medium text-ink">{col.title}</p>
-            <ul class="grid gap-3 text-[15px] text-muted">
+            <ul class="grid grid-cols-1 gap-3 text-[15px] text-muted">
               {col.links.map((l) => (
-                <li><a class="hover:text-brand-600" href={url(l.href)}>{l.label}</a></li>
+                <li><a class="hover:text-brand-600" href={url(l.href)}>{breekbaar(l.label)}</a></li>
               ))}
               {col.title === 'Wettelijk' && hasPixels && (
                 <li><button type="button" data-open-consent class="cursor-pointer text-left hover:text-brand-600">Cookie-instellingen</button></li>
