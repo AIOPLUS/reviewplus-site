@@ -21,7 +21,7 @@ Daarnaast is een kaart op de toonbank een zichtbare herinnering, voor klanten é
 
 ## Waar zet je hem neer?
 
-Zet de kaart of totem op de plek waar klanten tevreden zijn en even de tijd hebben:
+Zet de kaart of totem op een plek waar elke klant langskomt en even de tijd heeft:
 
 - **bij de kassa of balie**, tijdens het afrekenen;
 - **op tafel**, in restaurants, cafés en hotels;
