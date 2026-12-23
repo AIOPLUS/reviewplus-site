@@ -17,7 +17,7 @@ toepassingen:
   - titel: Elke review een antwoord
     tekst: De AI stelt een persoonlijk antwoord op in jouw stijl. Zo reageer je ook op drukke avonden op iedere gast.
   - titel: Zie welke medewerker scoort
-    tekst: Geef medewerkers een eigen kaart en zie wie de meeste reviews binnenhaalt. Handig voor een beloning of een wedstrijdje.
+    tekst: Geef medewerkers een eigen kaart en zie wie de meeste reviews binnenhaalt.
 faq:
   - vraag: Werkt Review Plus ook voor Tripadvisor?
     antwoord: Ja. Je kunt reviews verzamelen voor Google, Tripadvisor en andere platformen, en ze allemaal volgen in één dashboard.
