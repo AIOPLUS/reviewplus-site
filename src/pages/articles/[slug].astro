@@ -19,6 +19,8 @@ const { artikel } = Astro.props;
 const { Content } = await render(artikel);
 const path = `/articles/${artikel.id}`;
 const d = artikel.data;
+/** Google knipt titels af rond 60 tekens: de merknaam erachter alleen als dat past. */
+const metaTitel = `${d.titel} | Review Plus`.length <= 60 ? `${d.titel} | Review Plus` : d.titel;
 const datum = (x: Date) => x.toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -34,8 +36,8 @@ const articleSchema = {
 };
 ---
 <BaseLayout
-  title={`${d.titel} | Kennisbank Review Plus`}
-  description={d.beschrijving}
+  title={metaTitel}
+  description={d.metaBeschrijving ?? d.beschrijving}
   path={path}
   page="artikel"
   schemas={[articleSchema, breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Kennisbank', path: '/articles' }, { name: d.titel, path }])]}

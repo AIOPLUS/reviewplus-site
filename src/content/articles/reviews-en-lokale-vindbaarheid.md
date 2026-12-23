@@ -1,6 +1,7 @@
 ---
 titel: Reviews en je lokale vindbaarheid in Google
 beschrijving: Hoe bepaalt Google welke bedrijven bovenaan staan in Maps en de lokale zoekresultaten, en welke rol spelen reviews daarin? Uitleg in gewone taal, met wat je zelf kunt doen.
+metaBeschrijving: "Hoe bepaalt Google wie bovenaan staat in Maps, en welke rol spelen reviews? Uitleg in gewone taal, met wat je zelf kunt doen."
 categorie: Lokale vindbaarheid
 datum: 2026-09-25
 ---
@@ -35,4 +36,4 @@ Google is daar duidelijk over: je kunt niet betalen voor een betere positie in d
 
 ## Samengevat
 
-Reviews zijn niet het enige wat telt, maar wel een van de weinige factoren waar je zelf elke dag invloed op hebt. Met Review Plus verzamel je automatisch meer reviews, beantwoord je ze met AI in jouw stijl en zie je per locatie hoe je score zich ontwikkelt. Bekijk [hoe het werkt](../features) of [plan een demo](../contact).
+Reviews zijn niet het enige wat telt, maar wel een van de weinige factoren waar je zelf elke dag invloed op hebt. Met Review Plus verzamel je automatisch meer reviews, beantwoord je ze met AI in jouw stijl en zie je per locatie hoe je score zich ontwikkelt. Bekijk [hoe het werkt](../features) of [plan een demo](../demo).

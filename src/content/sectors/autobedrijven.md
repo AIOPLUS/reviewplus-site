@@ -2,8 +2,8 @@
 slug: autobedrijven
 naam: Autobedrijven
 doelgroep: autobedrijven, garages en dealers
-metaTitle: Meer Google-reviews voor je garage of autobedrijf | Review Plus
-metaDescription: Review Plus helpt garages, autobedrijven en dealers aan meer Google-reviews na verkoop of onderhoud, met automatische verzoeken, AI-reacties en één dashboard voor alle vestigingen.
+metaTitle: Meer Google-reviews voor je autobedrijf | Review Plus
+metaDescription: Review Plus helpt garages, autobedrijven en dealers aan meer Google-reviews na verkoop of onderhoud, met automatische verzoeken en AI-reacties.
 heroTitel: Meer reviews voor je autobedrijf
 heroTekst: Wie een auto koopt of laat onderhouden, leest eerst reviews. Met Review Plus laat je zien hoeveel klanten je al tevreden hebt gemaakt.
 samenvatting: Review Plus stuurt klanten na aflevering of onderhoud automatisch een reviewverzoek, beantwoordt reviews met AI en toont de reviews van al je vestigingen en platformen in één overzicht.

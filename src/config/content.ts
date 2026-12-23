@@ -31,9 +31,9 @@ export const hoofdfuncties = [
 
 export const extraFuncties = [
   { titel: 'Widgets', tekst: 'Toon reviews op je website met eenvoudige widgets.', kleur: 'blauw', icoon: 'widget' },
-  { titel: 'Review Reports', tekst: 'Krijg maandelijks inzicht in je reviewprestaties.', kleur: 'blauw', icoon: 'rapport' },
-  { titel: 'Custom QR Codes', tekst: 'Maak unieke QR-codes om reviews te tracken.', kleur: 'lichtblauw', icoon: 'qr' },
-  { titel: 'Social Media Tool', tekst: 'Deel je mooiste reviews direct op social media met kant-en-klare visuals.', kleur: 'roze', icoon: 'social' },
+  { titel: 'Maandrapport', tekst: 'Krijg elke maand inzicht in je reviewprestaties.', kleur: 'blauw', icoon: 'rapport' },
+  { titel: 'Eigen QR-codes', tekst: 'Maak unieke QR-codes en zie waar je reviews vandaan komen.', kleur: 'lichtblauw', icoon: 'qr' },
+  { titel: 'Delen op social media', tekst: 'Deel je mooiste reviews direct op social media met kant-en-klare visuals.', kleur: 'roze', icoon: 'social' },
   { titel: 'Alle vestigingen in één account', tekst: 'Beheer meerdere locaties centraal en vergelijk hun reviews. Elke extra vestiging op maat geprijsd.', kleur: 'groen', icoon: 'locatie' },
   { titel: 'Negatieve Review Filtering', tekst: 'Ontvang negatieve feedback privé, zonder impact op je score.', kleur: 'geel', icoon: 'filter' },
 ] as const;
@@ -109,27 +109,15 @@ export const vergelijking = [
 ] as const;
 
 /**
- * Logo's in de blauwe band op de homepage. Iconen uit Iconify: "si:" = Simple Icons, "logos:" = SVG Logos (wit gemaakt).
- * Zonder `icoon` wordt alleen de naam getoond (Mollie en Moneybird staan niet in deze sets).
+ * Reviewplatformen in de blauwe band op de homepage. Iconen uit Iconify ("si:" = Simple Icons, "logos:" = SVG Logos, wit gemaakt).
+ * Alleen platformen die Review Plus aantoonbaar ondersteunt. Facebook staat er bewust niet bij zolang niet zeker is
+ * of die koppeling nog werkt (open punt sinds 22-12-2026).
  */
 export const platformen: readonly { naam: string; icoon?: string; woordmerk?: boolean }[] = [
   { naam: 'Google', icoon: 'si:google' },
-  { naam: 'ChatGPT', icoon: 'si:openai' },
-  { naam: 'Anthropic', icoon: 'si:anthropic' },
-  { naam: 'Claude Code', icoon: 'si:claude' },
-  { naam: 'Grok', icoon: 'logos:grok-icon' },
-  { naam: 'Gemini', icoon: 'si:googlegemini' },
-  { naam: 'Meta AI', icoon: 'si:metaai' },
-  { naam: 'WhatsApp Business', icoon: 'si:whatsapp' },
-  { naam: 'Make', icoon: 'si:make' },
-  { naam: 'Mollie' },
-  { naam: 'GitHub', icoon: 'si:github' },
-  { naam: 'Umami Cloud', icoon: 'si:umami' },
-  { naam: 'Cloudflare', icoon: 'si:cloudflare' },
-  { naam: 'Slack', icoon: 'si:slack' },
-  { naam: 'Notion', icoon: 'si:notion' },
-  { naam: 'GoDaddy', icoon: 'si:godaddy' },
-  { naam: 'OpenAI', icoon: 'si:openai' },
-  { naam: 'Google Workspace', icoon: 'logos:google-workspace', woordmerk: true },
-  { naam: 'Moneybird' },
+  { naam: 'Tripadvisor', icoon: 'si:tripadvisor' },
+  { naam: 'Trustpilot', icoon: 'si:trustpilot' },
+  { naam: 'Booking.com', icoon: 'si:bookingdotcom' },
+  { naam: 'Yelp', icoon: 'si:yelp' },
+  { naam: 'WhatsApp', icoon: 'si:whatsapp' },
 ];

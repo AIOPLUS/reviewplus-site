@@ -2,8 +2,8 @@
 slug: franchise
 naam: Franchiseketens
 doelgroep: franchiseketens, filiaalbedrijven en organisaties met meerdere vestigingen
-metaTitle: Reviewmanagement voor franchiseketens en filialen | Review Plus
-metaDescription: Review Plus helpt franchiseketens en filiaalbedrijven aan meer Google-reviews voor elke vestiging, met één dashboard voor alle locaties, vergelijking per vestiging en AI-reacties in de stijl van je merk.
+metaTitle: Reviewmanagement voor franchiseketens | Review Plus
+metaDescription: Meer Google-reviews voor elke vestiging, met één dashboard voor alle locaties, vergelijking per vestiging en AI-reacties in de stijl van je merk.
 heroTitel: Reviews voor al je vestigingen
 heroTekst: Elke vestiging heeft een eigen Google-profiel en een eigen score. Review Plus helpt je om overal meer reviews te krijgen, met één overzicht voor het hoofdkantoor.
 samenvatting: Review Plus geeft franchiseketens en filiaalbedrijven één dashboard voor de reviews van alle vestigingen. Elke locatie verzamelt reviews met NFC-kaarten, QR-codes en automatische verzoeken, de AI reageert in de stijl van je merk en het hoofdkantoor ziet per vestiging hoe het gaat.

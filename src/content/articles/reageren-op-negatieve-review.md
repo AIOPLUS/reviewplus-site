@@ -1,6 +1,7 @@
 ---
 titel: Reageren op een negatieve review, zo doe je dat
 beschrijving: Een negatieve review voelt persoonlijk, maar met een goede reactie laat je juist zien hoe professioneel je bent. Een stappenplan met voorbeelden voor een rustige, oplossingsgerichte reactie.
+metaBeschrijving: "Zo reageer je rustig en professioneel op een negatieve review: een stappenplan, een voorbeeld en wat je doet als een review niet klopt."
 categorie: Reageren op reviews
 datum: 2026-09-25
 ---
@@ -55,4 +56,4 @@ Reageren is niet alleen voor klachten. Een korte, persoonlijke bedankreactie op 
 
 ## Tijd besparen
 
-Op elke review persoonlijk reageren kost tijd, zeker als je er veel krijgt of meerdere vestigingen hebt. Review Plus stelt voor elke review een persoonlijk antwoord op in jouw stijl, dat je zelf kunt controleren voordat het online gaat. Bekijk [alle functies](../features) of [vraag een demo aan](../contact).
+Op elke review persoonlijk reageren kost tijd, zeker als je er veel krijgt of meerdere vestigingen hebt. Review Plus stelt voor elke review een persoonlijk antwoord op in jouw stijl, dat je zelf kunt controleren voordat het online gaat. Bekijk [alle functies](../features) of [vraag een demo aan](../demo).

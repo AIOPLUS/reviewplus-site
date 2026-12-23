@@ -47,7 +47,10 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="flex flex-wrap items-center justify-between gap-4 py-8 text-sm text-muted">
-      <p>© {year} {brand.name}. Alle rechten voorbehouden.</p>
+      <div class="grid gap-1">
+        <p>© {year} {brand.name}. Alle rechten voorbehouden.</p>
+        <p>{brand.name} is een handelsnaam van {brand.legalName} · KvK {brand.kvk} · <a href={`mailto:${brand.email}`} class="hover:text-brand-600">{brand.email}</a></p>
+      </div>
       {socials.length > 0 && (
         <ul class="flex gap-2" aria-label="Social media">
           {socials.map((s) => (
