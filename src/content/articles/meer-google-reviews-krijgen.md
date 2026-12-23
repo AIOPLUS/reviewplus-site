@@ -11,9 +11,9 @@ Het goede nieuws: met een paar vaste gewoontes verander je dat. Dit zijn zeven m
 
 ## 1. Vraag het gewoon, op het juiste moment
 
-De belangrijkste stap is ook de simpelste: vraag erom. Het beste moment is direct na een goede ervaring, als de klant nog tevreden aan de kassa staat, net zijn auto ophaalt of het restaurant verlaat. Een dag later is de ervaring al minder vers en is de kans kleiner dat iemand de moeite neemt.
+De belangrijkste stap is ook de simpelste: vraag erom, aan elke klant. Het beste moment is direct na het bezoek of de klus, als de klant nog aan de kassa staat, net zijn auto ophaalt of het restaurant verlaat. Een dag later is de ervaring al minder vers en is de kans kleiner dat iemand de moeite neemt.
 
-Maak er een vast onderdeel van het afrekenen of afronden van. Een korte zin is genoeg: "Fijn dat je tevreden bent. Zou je dat op Google willen zeggen? Dat helpt ons enorm."
+Maak er een vast onderdeel van het afrekenen of afronden van, bij elke klant. Een korte zin is genoeg: "Wil je op Google laten weten hoe je het vond? Dat helpt ons enorm."
 
 ## 2. Maak het zo kort mogelijk
 
@@ -29,7 +29,7 @@ Niet elke klant komt langs de balie. Na een online bestelling, een afspraak of e
 
 ## 5. Betrek je hele team
 
-Je medewerkers spreken de klanten, dus zij zijn degenen die het moeten vragen. Leg uit waarom reviews belangrijk zijn en maak het meetbaar: met een eigen kaart of link per medewerker zie je wie de meeste reviews binnenhaalt. Dat maakt er een sportief teamdoel van in plaats van een verplicht nummer.
+Je medewerkers spreken de klanten, dus zij zijn degenen die het moeten vragen. Leg uit waarom reviews belangrijk zijn en vraag het aan elke klant, niet alleen aan de tevreden klanten. Met een eigen kaart of link per medewerker zie je wie de meeste reviews binnenhaalt. Dat maakt er een sportief teamdoel van in plaats van een verplicht nummer.
 
 ## 6. Reageer op elke review
 
@@ -43,9 +43,10 @@ Een paar dingen kun je beter niet doen, omdat ze tegen de regels van Google inga
 - **Vraag iedereen, niet alleen tevreden klanten.** Google staat niet toe dat je alleen positieve reviews verzamelt of klanten die minder tevreden zijn bewust overslaat.
 - **Geen reviews van jezelf, familie of medewerkers.** Die kan Google verwijderen, en in het ergste geval krijgt je profiel een waarschuwing.
 - **Nooit reviews kopen.** Nepreviews zijn in Nederland en België verboden en vallen vroeg of laat door de mand.
+- **Geen druk.** Vraag het vriendelijk en laat de klant vrij; dring niet aan terwijl hij nog in je zaak is.
 
 ## Tot slot
 
-Meer reviews krijgen is geen trucje, maar een gewoonte: vraag het elke klant, op het juiste moment, zo makkelijk mogelijk. Wie dat volhoudt, ziet zijn aantal reviews en meestal ook zijn score gestaag groeien.
+Meer reviews krijgen is geen trucje, maar een gewoonte: vraag het elke klant, op het juiste moment, zo makkelijk mogelijk. Wie dat volhoudt, ziet zijn aantal reviews gestaag groeien, met een eerlijker beeld van zijn bedrijf.
 
 Wil je dit grotendeels automatisch laten verlopen? Review Plus combineert NFC-kaarten en -totems met automatische reviewverzoeken en AI-antwoorden op elke review. Bekijk [hoe het werkt](../features) of [plan een demo](../contact).

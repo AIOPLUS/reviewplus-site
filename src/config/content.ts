@@ -1,11 +1,12 @@
 /**
  * Teksten van reviewplus.io, overgenomen van de Framer-site (september 2026) met kleine taalcorrecties.
- * Cijfers (900+ bedrijven, 220 uur, 15%, 28%) komen van de huidige site; Jordan is verantwoordelijk voor de onderbouwing.
+ * Cijfers: 500+ (telling Jordan 16-12-2026: klanten die Jordan zelf sloot, extra locaties tellen niet mee; "kozen al voor",
+ * omdat niet zeker is dat ze allemaal nog klant zijn). 220 uur, 15% en 28% komen van de huidige site (besluit Jordan: blijven).
  */
 
 export const stats = {
-  bedrijven: '900+',
-  bedrijvenTekst: 'Meer dan 900 bedrijven vertrouwen al op onze review-oplossing.',
+  bedrijven: '500+',
+  bedrijvenTekst: 'Meer dan 500 ondernemers kozen al voor Review Plus.',
   items: [
     { waarde: 220, suffix: 'U', label: 'Tijd bespaard door automatiseringen', icoon: 'klok', stijl: 'licht' },
     { waarde: 15, suffix: '%', label: 'Gemiddelde omzetstijging', icoon: 'pijl', stijl: 'licht' },
@@ -19,8 +20,8 @@ export const hoofdfuncties = [
     tekst: 'Verzamel moeiteloos meer reviews via NFC-kaarten, QR-codes en slimme links. Zie precies welke medewerker of locatie de meeste reviews binnenhaalt.',
   },
   {
-    titel: 'AI die automatisch op al je reviews reageert',
-    tekst: 'Onze AI beantwoordt al je reviews — snel, professioneel en in jouw stijl. Jij bespaart tijd, terwijl klanten zich gehoord voelen.',
+    titel: 'AI schrijft een antwoord op elke review',
+    tekst: 'AI schrijft een voorstel voor elk antwoord, in jouw stijl: jij verstuurt het, of je laat het automatisch plaatsen. Zo voelt elke klant zich gehoord.',
   },
   {
     titel: 'Overzicht van al je reviewplatformen in één dashboard',
@@ -33,7 +34,7 @@ export const extraFuncties = [
   { titel: 'Review Reports', tekst: 'Krijg maandelijks inzicht in je reviewprestaties.', kleur: 'blauw', icoon: 'rapport' },
   { titel: 'Custom QR Codes', tekst: 'Maak unieke QR-codes om reviews te tracken.', kleur: 'lichtblauw', icoon: 'qr' },
   { titel: 'Social Media Tool', tekst: 'Deel je mooiste reviews direct op social media met kant-en-klare visuals.', kleur: 'roze', icoon: 'social' },
-  { titel: 'Beloningen voor Reviews', tekst: 'Stimuleer klanten om feedback te geven met leuke acties en beloningen.', kleur: 'groen', icoon: 'beloning' },
+  { titel: 'Alle vestigingen in één account', tekst: 'Beheer meerdere locaties centraal en vergelijk hun reviews. Elke extra vestiging op maat geprijsd.', kleur: 'groen', icoon: 'locatie' },
   { titel: 'Negatieve Review Filtering', tekst: 'Ontvang negatieve feedback privé, zonder impact op je score.', kleur: 'geel', icoon: 'filter' },
 ] as const;
 
@@ -80,7 +81,7 @@ export const faq = [
   },
   {
     vraag: 'Is Review Plus geschikt voor bedrijven met meerdere locaties?',
-    antwoord: 'Ja, Review Plus is ideaal voor bedrijven met meerdere vestigingen. Je beheert alle locaties, reviews en prestaties centraal vanuit één account. Dit maakt Review Plus zeer geschikt voor ketens, franchises en groeiende organisaties.',
+    antwoord: 'Ja, Review Plus is ideaal voor bedrijven met meerdere vestigingen. Je beheert alle locaties, reviews en prestaties centraal vanuit één account. Dit maakt Review Plus zeer geschikt voor ketens, franchises en groeiende organisaties. Elke extra vestiging kost een eigen bedrag; plan een demo, dan krijg je een aanbod per locatie.',
   },
 ] as const;
 

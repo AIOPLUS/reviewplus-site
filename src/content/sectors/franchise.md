@@ -19,7 +19,7 @@ toepassingen:
     tekst: Elke vestiging krijgt eigen kaarten, totems en links. Franchisenemers zien hun eigen resultaten, het hoofdkantoor ziet het totaalbeeld.
 faq:
   - vraag: Kan elke vestiging zijn eigen reviews beheren?
-    antwoord: Ja. Je beheert alle locaties vanuit één account, en per vestiging zie je de eigen reviews en resultaten.
+    antwoord: Ja. Je beheert alle locaties vanuit één account, en per vestiging zie je de eigen reviews en resultaten. Elke extra vestiging kost een eigen bedrag; plan een demo, dan krijg je een aanbod per locatie.
   - vraag: Kunnen we vestigingen met elkaar vergelijken?
     antwoord: Ja. Het dashboard toont scores en aantallen per locatie, en maandelijkse rapporten geven inzicht in de ontwikkeling.
   - vraag: Hoe starten we met veel vestigingen tegelijk?
