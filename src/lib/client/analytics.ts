@@ -1,10 +1,11 @@
 /**
  * Privacyvriendelijke events (Plausible of Umami). Zonder geconfigureerde provider is dit een no-op.
- * Eventnamen: demo_klik, plan_klik, contact_verzonden, nieuwsbrief_aangemeld, sollicitatie_verzonden, plan_afgesloten,
+ * Eventnamen: demo_klik, prijzen_klik (knop naar /plans), plan_klik, contact_verzonden, nieuwsbrief_aangemeld, sollicitatie_verzonden, plan_afgesloten,
  * functie_bekeken en functie_gestart (productpagina /features, met de naam van de functie)
  */
 export type EventName =
   | 'demo_klik'
+  | 'prijzen_klik'
   | 'plan_klik'
   | 'contact_verzonden'
   | 'nieuwsbrief_aangemeld'

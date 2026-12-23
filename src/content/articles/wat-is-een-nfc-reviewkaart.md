@@ -1,6 +1,7 @@
 ---
 titel: Wat is een NFC-reviewkaart en hoe werkt het?
 beschrijving: Met een NFC-reviewkaart laat een klant in een paar seconden een Google-review achter, zonder app en zonder te zoeken. Zo werkt het, waar je hem neerzet en waar je op let.
+metaBeschrijving: "Met een NFC-reviewkaart laat een klant in een paar seconden een Google-review achter, zonder app. Zo werkt het en hier zet je hem neer."
 categorie: Reviews verzamelen
 datum: 2026-09-25
 ---

@@ -23,6 +23,8 @@ const articles = defineCollection({
   schema: z.object({
     titel: z.string(),
     beschrijving: z.string(),
+    /** Kortere tekst voor Google (max. 160 tekens); leeg = beschrijving. */
+    metaBeschrijving: z.string().max(160).optional(),
     categorie: z.enum(['Reviews verzamelen', 'Reageren op reviews', 'Google-bedrijfsprofiel', 'Lokale vindbaarheid', 'Nieuws']),
     datum: z.coerce.date(),
     bijgewerkt: z.coerce.date().optional(),

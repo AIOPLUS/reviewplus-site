@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import { brand, mainNav } from '@/config/brand';
+import { DEMO_URL } from '@/config/site';
 import { isCurrent, url } from '@/lib/url';
 
 const current = Astro.url.pathname;
@@ -36,8 +37,11 @@ const current = Astro.url.pathname;
     </nav>
 
     <div class="flex items-center gap-2">
-      <a href={brand.appLoginUrl} class="btn btn-primary !min-h-[44px] !px-5 max-sm:hidden">Log in</a>
-      <a href={brand.shopUrl} class="btn btn-white !min-h-[44px] !px-5 max-sm:hidden">Shop</a>
+      <a href={brand.appLoginUrl} class="btn btn-white !min-h-[44px] !px-5 max-sm:hidden">Log in</a>
+      <!-- Op de telefoon korter ("Demo"), op heel smalle schermen alleen in het menu -->
+      <a href={DEMO_URL} class="btn btn-primary !min-h-[44px] !px-5 max-sm:!px-4 max-[359px]:hidden" data-track="demo_klik" data-track-plek="header" aria-label="Plan een demo">
+        <span class="max-sm:hidden">Plan een demo</span><span class="sm:hidden" aria-hidden="true">Demo</span>
+      </a>
       <button
         type="button"
         class="grid size-11 place-items-center rounded-full bg-brand-100 text-brand-600 lg:hidden"
@@ -67,9 +71,9 @@ const current = Astro.url.pathname;
         ))}
         <li><a href={url('/contact')} class="block rounded-xl px-3 py-3 text-lg text-ink hover:bg-brand-100">Contact</a></li>
       </ul>
-      <div class="grid grid-cols-2 gap-2">
-        <a href={brand.appLoginUrl} class="btn btn-primary">Log in</a>
-        <a href={brand.shopUrl} class="btn btn-soft">Shop</a>
+      <div class="grid gap-2">
+        <a href={DEMO_URL} class="btn btn-primary" data-track="demo_klik" data-track-plek="menu">Plan een demo</a>
+        <a href={brand.appLoginUrl} class="btn btn-soft">Log in</a>
       </div>
     </div>
   </div>
