@@ -12,6 +12,7 @@ fotoAlt: Restauranthouder in gesprek met gasten aan tafel
 shopSector: horeca
 volgorde: 1
 scene: doorgeefluik
+personages: horeca
 toepassingen:
   - titel: Review vragen bij de rekening
     tekst: Een NFC-kaart of totem op tafel of bij de kassa. Gasten tikken met hun telefoon en komen direct op je reviewpagina.

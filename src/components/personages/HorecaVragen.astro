@@ -1,0 +1,55 @@
+---
+/**
+ * Horeca, bij de veelgestelde vragen: de chef proeft achter de bovenrand van de eerste vraag en de ober gluurt
+ * links om de hoek van het blok. Gebruik in de slot "personages" van Faq.
+ * De ober komt drie keer tevoorschijn en blijft de derde keer staan.
+ */
+import { Image } from 'astro:assets';
+import chef from '@/assets/img/horeca/chef-proeft.webp';
+import ober from '@/assets/img/horeca/ober-gluurt.webp';
+---
+<div class="proeft" aria-hidden="true">
+  <Image src={chef} alt="" widths={[196, 300, 434]} sizes="(min-width: 1024px) 196px, 100px" loading="lazy" />
+</div>
+<div class="gluurt" aria-hidden="true" data-ober-gluurt>
+  <Image src={ober} alt="" widths={[150, 225, 305]} sizes="150px" loading="lazy" />
+</div>
+
+<style>
+  .proeft, .gluurt { z-index: -1; pointer-events: none; user-select: none; }
+  .proeft img, .gluurt img { display: block; width: 100%; height: auto; }
+
+  /* Telefoon en tablet: de chef staat onder de kop. De ondermarge heft de tussenruimte van de lijst op, met 3 px achter de rand. */
+  .proeft { justify-self: end; width: 150px; margin: -36px 18px -19px 0; }
+  @media (min-width: 1024px) {
+    .proeft { position: absolute; right: 56px; bottom: calc(100% - 3px); width: 196px; margin: 0; }
+  }
+
+  /*
+   * Alleen als er naast het blok genoeg ruimte is. De rechte snede van de tekening ligt 12 px (de ronding van een vraag)
+   * achter het blok. Het vak loopt tot de onderkant van het blok en knipt hem af: zo steekt hij er niet onderuit en
+   * zie je hem niet door de kieren als hij wegduikt.
+   */
+  .gluurt { display: none; }
+  @media (min-width: 1240px) {
+    .gluurt { display: block; position: absolute; inset: 36px calc(100% - 12px) 0 auto; width: min(150px, (100vw - 1040px) / 2); overflow: hidden; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .gluurt img { animation: ober-gluurt 7s ease-in-out 2 both paused, ober-blijft .7s 14.6s ease-in-out forwards paused; }
+    .gluurt:global(.speelt) img { animation-play-state: running; }
+  }
+  @keyframes ober-gluurt { 0%, 8%, 92%, 100% { transform: translateX(100%); } 18%, 82% { transform: none; } }
+  @keyframes ober-blijft { from { transform: translateX(100%); } to { transform: none; } }
+</style>
+
+<script>
+  import { speelInBeeld } from '@/lib/client/duo/klok';
+
+  document.querySelectorAll<HTMLElement>('[data-ober-gluurt]').forEach((vak) => {
+    const ober = vak.querySelector('img')!;
+    speelInBeeld(vak, [vak], async () => {
+      ober.loading = 'eager';
+      await ober.decode();
+    });
+  });
+</script>

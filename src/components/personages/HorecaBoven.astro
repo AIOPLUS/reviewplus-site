@@ -1,0 +1,62 @@
+---
+/**
+ * Horeca, bovenaan: de ober rent één keer van links over de foto en staat dan stil. De foto staat in de slot.
+ * Versiering: zonder JavaScript, in een oudere browser of bij "minder beweging" staat hij er gewoon.
+ */
+import { Image } from 'astro:assets';
+import ober from '@/assets/img/horeca/ober-rent.webp';
+
+// "sizes" is op telefoons kleiner dan de getoonde breedte: die hebben 2 tot 3 pixels per punt, twee is scherp genoeg.
+---
+<div class="boven" data-ober-rent>
+  <slot />
+  <div class="baan" aria-hidden="true">
+    <div class="loopt">
+      <Image src={ober} alt="" widths={[236, 480, 708]} sizes="(min-width: 810px) 236px, 160px" loading="lazy" fetchpriority="low" class="ober" />
+    </div>
+  </div>
+</div>
+
+<style>
+  .boven { position: relative; container-type: inline-size; margin-top: 252px; }
+  /* De baan begint in de ruimte naast de tekst en vervaagt daar: zo rent hij nooit over de kop of de knop. */
+  .baan {
+    position: absolute; inset: auto 0 calc(100% - 15px) -48px; padding: 24px 0 12px 48px;
+    pointer-events: none; user-select: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px); mask-image: linear-gradient(90deg, transparent, #000 48px);
+  }
+  .loopt { width: 236px; margin-inline: auto; }
+  /* Draait om de hak die de rand raakt. */
+  .ober { display: block; width: 100%; height: auto; transform-origin: 88% 100%; }
+  @media (min-width: 1200px) { .boven { margin-top: 190px; } }
+
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .loopt { animation: ober-loopt 1.5s cubic-bezier(.3, .36, .62, 1) .5s both paused; }
+    .ober { animation: ober-stapt .3s .5s 5 both paused, ober-veert 1s 2s both paused; }
+    .boven:global(.speelt) .loopt, .boven:global(.speelt) .ober { animation-play-state: running; }
+  }
+  @keyframes ober-loopt { from { transform: translateX(calc(-50cqw - 166px)); } to { transform: none; } }
+  @keyframes ober-stapt {
+    from, to { transform: none; animation-timing-function: cubic-bezier(.2, .7, .5, 1); }
+    50% { transform: translateY(-13px) rotate(-2deg); animation-timing-function: cubic-bezier(.5, 0, .8, .3); }
+  }
+  @keyframes ober-veert {
+    from, to { transform: none; animation-timing-function: ease-out; }
+    16% { transform: rotate(5deg); animation-timing-function: ease-in-out; }
+    40% { transform: rotate(-2.8deg); animation-timing-function: ease-in-out; }
+    62% { transform: rotate(1.5deg); animation-timing-function: ease-in-out; }
+    82% { transform: rotate(-.6deg); animation-timing-function: ease-in-out; }
+  }
+</style>
+
+<script>
+  import { speelInBeeld } from '@/lib/client/duo/klok';
+
+  document.querySelectorAll<HTMLElement>('[data-ober-rent]').forEach((boven) => {
+    const ober = boven.querySelector<HTMLImageElement>('.ober')!;
+    speelInBeeld(boven, [ober.closest('.baan')!], async () => {
+      ober.loading = 'eager';
+      await ober.decode();
+    });
+  });
+</script>

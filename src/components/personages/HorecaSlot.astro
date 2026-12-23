@@ -1,0 +1,32 @@
+---
+/**
+ * Horeca, in het blauwe slotblok: einde dienst, allebei op een krat met een kop koffie.
+ * Gebruik in de slot "personages" van CtaFinal: daar vervangen ze de twee kaartbeelden.
+ */
+import { Image } from 'astro:assets';
+import ober from '@/assets/img/horeca/einde-ober.webp';
+import chef from '@/assets/img/horeca/einde-chef.webp';
+
+// Op telefoons is "sizes" kleiner dan de getoonde breedte (43vw): zo laadt daar een beeld van ±35 kB in plaats van 140.
+const beeld = { alt: '', widths: [284, 340, 400, 568], sizes: '(min-width: 1240px) 284px, (min-width: 560px) 250px, 33vw', loading: 'lazy' as const };
+---
+<div class="einde" aria-hidden="true">
+  <Image src={ober} {...beeld} />
+  <Image src={chef} {...beeld} />
+</div>
+
+<style>
+  /* Onder de knop, op de onderrand van het blok: de ondermarge heft de binnenruimte van het blok op. */
+  .einde {
+    display: flex; align-items: flex-end; justify-content: center; gap: 4px;
+    margin: 36px -14px calc(-5rem - 6px); pointer-events: none; user-select: none;
+  }
+  .einde :global(img) { width: 50%; max-width: 250px; height: auto; }
+  @media (min-width: 1200px) { .einde { margin-bottom: calc(-7rem - 6px); } }
+
+  /* Vanaf hier is er naast de tekst (640 px) genoeg ruimte voor allebei. */
+  @media (min-width: 1240px) {
+    .einde { position: absolute; inset: auto 10px -6px 18px; justify-content: space-between; margin: 0; }
+    .einde :global(img) { width: min(284px, (100vw - 704px) / 2 - 30px); max-width: none; }
+  }
+</style>

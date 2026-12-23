@@ -13,7 +13,7 @@ export const VAK = {
   luik: [67, 186, 1727, 947],
   ober: [1775.69, 108.44, 523.13, 1280.81],
   oberArm: [1623.81, 374.22, 235.41, 213.47],
-  dienblad: [1528.5, 77, 386.88, 324.38],
+  dienblad: [1513, 253.92, 416, 147.08],
 } as const satisfies Record<string, Vak>;
 
 /** De ober met zijn arm en het dienblad samen. */
