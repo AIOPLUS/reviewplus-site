@@ -32,8 +32,8 @@ const prijsFaq = [
 ];
 ---
 <BaseLayout
-  title={`Prijzen: Review Plus Online vanaf € ${laagste.perMaand} per maand | Review Plus`}
-  description={`Eén pakket met alles erin, inclusief een gratis welkomstpakket met NFC-kaarten en totems. Betaal per kwartaal, per halfjaar of per jaar, vanaf € ${laagste.perMaand} per maand excl. btw. Je zit nooit langer vast dan je vooruitbetaalt.`}
+  title={`Prijzen: vanaf € ${laagste.perMaand} per maand excl. btw | Review Plus`}
+  description={`Eén pakket met alles erin, vanaf € ${laagste.perMaand} per maand excl. btw. Betaal per kwartaal, halfjaar of jaar en zit nooit langer vast dan je vooruitbetaalt.`}
   path="/plans"
   page="prijzen"
   schemas={[softwareSchema(), faqSchema(prijsFaq), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Prijzen', path: '/plans' }])]}
@@ -86,7 +86,8 @@ const prijsFaq = [
     <div class="container-rp">
       <h2 id="vergelijk-title" class="display reveal text-center"><span class="text-ink">Wat zit</span> <span class="text-brand-600">erin</span></h2>
       <p class="reveal mx-auto mt-4 max-w-xl text-center text-ink-soft">Bij elke betaalperiode krijg je precies hetzelfde pakket.</p>
-      <div class="reveal mt-12 overflow-x-auto rounded-[var(--radius-panel)] border border-brand-200">
+      {/* Op de telefoon schuift de tabel opzij: met tabindex kan dat ook met het toetsenbord. */}
+      <div class="reveal mt-12 overflow-x-auto rounded-[var(--radius-panel)] border border-brand-200" tabindex="0" role="region" aria-labelledby="vergelijk-title">
         <table class="w-full min-w-[640px] border-collapse text-left text-[15px]">
           <thead>
             <tr class="bg-brand-50">
