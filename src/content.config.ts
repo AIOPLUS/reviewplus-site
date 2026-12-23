@@ -48,6 +48,8 @@ const sectors = defineCollection({
     foto: z.string(),
     fotoAlt: z.string(),
     toepassingen: z.array(z.object({ titel: z.string(), tekst: z.string() })),
+    /** De toepassingen zijn tips voor deze branche ("Drie tips voor …") in plaats van uitleg over de werking. */
+    tips: z.boolean().optional(),
     /** Getekende scène bij de toepassingen. Zonder deze instelling staan ze in gewone kaarten. */
     scene: z.enum(['doorgeefluik']).optional(),
     /** Eigen getekende personages bovenaan, bij de vragen en in het slotblok (src/components/personages). Zonder deze instelling: geen. */
