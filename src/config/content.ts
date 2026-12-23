@@ -110,8 +110,7 @@ export const vergelijking = [
 
 /**
  * Reviewplatformen in de blauwe band op de homepage. Iconen uit Iconify ("si:" = Simple Icons, "logos:" = SVG Logos, wit gemaakt).
- * Alleen platformen die Review Plus aantoonbaar ondersteunt. Facebook staat er bewust niet bij zolang niet zeker is
- * of die koppeling nog werkt (open punt sinds 22-12-2026).
+ * Alleen platformen die Review Plus ondersteunt; WhatsApp is een kanaal om de vraag te versturen.
  */
 export const platformen: readonly { naam: string; icoon?: string; woordmerk?: boolean }[] = [
   { naam: 'Google', icoon: 'si:google' },
