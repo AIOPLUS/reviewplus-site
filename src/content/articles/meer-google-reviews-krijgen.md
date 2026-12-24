@@ -1,6 +1,7 @@
 ---
 titel: Meer Google-reviews krijgen, 7 manieren die werken
 beschrijving: De meeste tevreden klanten laten uit zichzelf geen review achter. Met deze zeven praktische manieren vraag je op het juiste moment en maak je het je klanten zo makkelijk mogelijk.
+metaBeschrijving: "Zeven praktische manieren om meer Google-reviews te krijgen: vraag het op het juiste moment en maak het je klanten zo makkelijk mogelijk."
 categorie: Reviews verzamelen
 datum: 2026-09-25
 ---
@@ -49,4 +50,4 @@ Een paar dingen kun je beter niet doen, omdat ze tegen de regels van Google inga
 
 Meer reviews krijgen is geen trucje, maar een gewoonte: vraag het elke klant, op het juiste moment, zo makkelijk mogelijk. Wie dat volhoudt, ziet zijn aantal reviews gestaag groeien, met een eerlijker beeld van zijn bedrijf.
 
-Wil je dit grotendeels automatisch laten verlopen? Review Plus combineert NFC-kaarten en -totems met automatische reviewverzoeken en AI-antwoorden op elke review. Bekijk [hoe het werkt](../features) of [plan een demo](../contact).
+Wil je dit grotendeels automatisch laten verlopen? Review Plus combineert NFC-kaarten en -totems met automatische reviewverzoeken en AI-antwoorden op elke review. Bekijk [hoe het werkt](../features) of [plan een demo](../demo).

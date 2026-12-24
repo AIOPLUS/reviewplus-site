@@ -3,7 +3,7 @@ slug: installateurs
 naam: Installateurs
 doelgroep: installateurs, loodgieters en zonnepanelenbedrijven
 metaTitle: Meer reviews voor installateurs en vakmensen | Review Plus
-metaDescription: Review Plus helpt installateurs, loodgieters en zonnepanelenbedrijven aan meer Google-reviews na elke klus, met een QR-code of NFC-kaart en automatische reviewverzoeken.
+metaDescription: Review Plus helpt installateurs, loodgieters en zonnepanelenbedrijven aan meer Google-reviews na elke klus, met QR-code, NFC-kaart en automatische verzoeken.
 heroTitel: Meer reviews na elke klus
 heroTekst: Direct na de klus is de ervaring nog vers. Review Plus zorgt dat je dan elke klant om een review vraagt.
 samenvatting: Review Plus maakt het makkelijk om na elke klus een review te vragen, met een NFC-kaart die je monteur bij zich heeft, een QR-code op de factuur of een automatisch bericht. De AI beantwoordt reviews en je ziet alles in één dashboard.

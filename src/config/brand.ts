@@ -3,7 +3,10 @@
  */
 export const brand = {
   name: 'Review Plus',
-  legalName: 'Review Plus', // TODO: Jordan vult de juridische naam (zoals in KvK) in.
+  /** Review Plus is een handelsnaam van de eenmanszaak PIEROT SALES (gelijk aan de shop). */
+  legalName: 'PIEROT SALES',
+  /** KvK-nummer van PIEROT SALES (wettelijk verplicht op de site). */
+  kvk: '94211183',
   siteUrl: 'https://www.reviewplus.io',
   shopUrl: 'https://shop.reviewplus.io',
   appLoginUrl: 'https://app.reviewplus.io/login',
@@ -20,13 +23,14 @@ export const brand = {
   tagline: 'Maak het jezelf makkelijker.',
 } as const;
 
-/** Hoofdmenu (zelfde volgorde als de Framer-site, met "Over ons" erbij). */
+/** Hoofdmenu, gelijk aan de shop. "Shop" staat in het menu, zodat rechts plek is voor "Plan een demo". */
 export const mainNav = [
   { label: 'Home', href: '/' },
   { label: 'Het product', href: '/features' },
   { label: 'Prijzen', href: '/plans' },
   { label: 'Over ons', href: '/about' },
   { label: 'Kennisbank', href: '/articles' },
+  { label: 'Shop', href: brand.shopUrl },
 ] as const;
 
 export const footerNav = [

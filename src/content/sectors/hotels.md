@@ -3,7 +3,7 @@ slug: hotels
 naam: Hotels & hospitality
 doelgroep: hotels, B&B's, vakantieparken en appartementen
 metaTitle: Meer reviews voor je hotel of B&B | Review Plus
-metaDescription: Review Plus helpt hotels, B&B's en vakantieparken aan meer en betere reviews op Google en andere platformen, met NFC-kaarten op de kamer en bij de receptie, automatische verzoeken na het verblijf en AI-reacties.
+metaDescription: Review Plus helpt hotels, B&B's en vakantieparken aan meer reviews, met NFC-kaarten bij de receptie, automatische verzoeken na het verblijf en AI-reacties.
 heroTitel: Meer reviews voor je hotel
 heroTekst: Gasten boeken op basis van reviews. Met Review Plus vraag je elke gast om zijn ervaring te delen, zonder extra werk voor je receptie.
 samenvatting: Review Plus vraagt gasten tijdens of na hun verblijf om een review, via een NFC-kaart op de kamer of bij de receptie, een QR-code of een automatisch bericht na het uitchecken. De AI beantwoordt elke review en je ziet de reviews van al je platformen en locaties in één dashboard.

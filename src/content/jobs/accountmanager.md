@@ -17,13 +17,13 @@ concept: false
 
 ## Over de functie
 
-Elke dag vragen ondernemers een gratis NFC-kaartenset aan in onze shop of plannen ze een demo in. Jij zorgt dat die interesse een klant wordt. Je belt nieuwe aanvragen na, geeft online demo's van ongeveer een halfuur en laat zien hoe Review Plus werkt voor hun bedrijf, van restaurant tot autobedrijf. Je bent het eerste gezicht van Review Plus en bouwt aan relaties die lang meegaan.
+Ondernemers bestellen NFC-kaarten in onze shop of plannen een demo in. Jij zorgt dat die interesse een klant wordt. Je belt nieuwe aanvragen na, geeft online demo's van ongeveer een halfuur en laat zien hoe Review Plus werkt voor hun bedrijf, van restaurant tot autobedrijf. Je bent het eerste gezicht van Review Plus en bouwt aan relaties die lang meegaan.
 
 ## Wat ga je doen?
 
 - Nieuwe aanvragen uit de shop en de website opvolgen, telefonisch en per e-mail.
 - Online demo's geven en het Google-bedrijfsprofiel van de ondernemer samen onder de loep nemen.
-- Offertes maken en deals begeleiden tot de handtekening, in Teamleader.
+- Offertes maken en deals begeleiden tot de handtekening.
 - Zelf nieuwe kansen zoeken in branches als horeca, beauty, retail en autobedrijven.
 - Feedback van klanten terugkoppelen aan het team, zodat het product steeds beter wordt.
 

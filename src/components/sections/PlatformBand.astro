@@ -26,13 +26,14 @@ const items = platformen.map((p) => ({ ...p, svg: p.icoon ? brandIcon(p.icoon) :
   <div class="mx-8 mt-8 h-px bg-white/20 lg:mx-16 lg:mt-12" aria-hidden="true"></div>
 
   <div class="grid justify-items-center gap-10 pb-12 pt-12 text-center lg:pb-16">
-    <h2 class="max-w-[560px] px-6 text-2xl font-normal leading-snug lg:text-[28px]">Gekoppeld met systemen die jouw bedrijf elke dag sterker maken.</h2>
+    <h2 class="max-w-[560px] px-6 text-2xl font-normal leading-snug lg:text-[28px]">Gekoppeld met de platformen die jouw klanten gebruiken.</h2>
 
     <!-- Logo's: lopen als je er met de muis overheen gaat (op touchscreens lopen ze vanzelf) -->
     <div class="logo-band relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
       <ul class="logo-track flex w-max items-center" aria-label="Platformen en koppelingen">
-        {[0, 1].map((kopie) => items.map((p) => (
-          <li class="flex shrink-0 items-center gap-3 px-7 lg:px-9" aria-hidden={kopie === 1 ? 'true' : undefined}>
+        {/* Vier kopieën: de band schuift de helft op, en twee kopieën zijn altijd breder dan het blok */}
+        {[0, 1, 2, 3].map((kopie) => items.map((p) => (
+          <li class="flex shrink-0 items-center gap-3 px-7 lg:px-9" aria-hidden={kopie > 0 ? 'true' : undefined}>
             {p.svg && (
               <svg viewBox={p.svg.viewBox} class:list={[p.woordmerk ? 'h-9 lg:h-10' : 'h-7 lg:h-8', 'w-auto shrink-0', p.icoon?.startsWith('logos:') && 'brightness-0 invert']} fill="currentColor" aria-hidden="true" set:html={p.svg.body} />
             )}
