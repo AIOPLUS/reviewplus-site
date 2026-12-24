@@ -4,6 +4,7 @@ import ArrowButton from '@/components/ui/ArrowButton.astro';
 import DuoRand from './DuoRand.astro';
 import PlatformBand from './PlatformBand.astro';
 import { DEMO_URL } from '@/config/site';
+import { url } from '@/lib/url';
 import { stats } from '@/config/content';
 import kfc from '@/assets/img/klant-kfc.png';
 import dominos from '@/assets/img/klant-dominos.png';
@@ -27,7 +28,10 @@ const klanten = [subway, dominos, kfc];
             <span class="hidden h-px w-[72px] bg-line-strong sm:block lg:w-[120px]" aria-hidden="true"></span>managen
           </span>
         </h1>
-        <ArrowButton href={DEMO_URL} label="Plan een demo" track="demo_klik" class="w-fit" />
+        <div class="flex flex-wrap items-center gap-3">
+          <ArrowButton href={DEMO_URL} label="Plan een demo" track="demo_klik" class="w-fit" />
+          <a href={url('/plans')} class="btn btn-white !min-h-[52px] !border-line" data-track="prijzen_klik" data-track-plek="home">Bekijk de prijzen</a>
+        </div>
       </div>
 
       <div class="grid gap-8 lg:pt-4">

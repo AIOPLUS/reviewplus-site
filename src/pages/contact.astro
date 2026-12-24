@@ -8,7 +8,7 @@ import { url } from '@/lib/url';
 ---
 <BaseLayout
   title="Contact | Review Plus"
-  description="Neem contact op met Review Plus. Stel je vraag via het formulier of mail naar support@reviewplus.io; we reageren binnen één werkdag. Liever eerst zien hoe het werkt? Plan een demo."
+  description="Stel je vraag via het formulier of mail naar support@reviewplus.io; we reageren binnen één werkdag. Liever eerst zien hoe het werkt? Plan een demo."
   path="/contact"
   page="contact"
   schemas={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }])]}
@@ -58,7 +58,7 @@ import { url } from '@/lib/url';
         </div>
         <label class="check">
           <input type="checkbox" name="akkoord" required />
-          <span>Ik ga akkoord met de <a class="text-brand-600 underline" href={url('/privacy-policy')}>privacyverklaring</a>. <span class="req" aria-hidden="true">*</span></span>
+          <span>Ik heb de <a class="text-brand-600 underline" href={url('/privacy-policy')}>privacyverklaring</a> gelezen. <span class="req" aria-hidden="true">*</span></span>
         </label>
         <div data-turnstile-slot class="min-h-[65px]" hidden={!LEAD.turnstileSiteKey}></div>
         <p class="error" data-form-error hidden role="alert"></p>
@@ -165,7 +165,7 @@ import { url } from '@/lib/url';
         field('email').setAttribute('aria-invalid', 'true');
         return fail(email.error ?? 'Vul een geldig e-mailadres in.', field('email'));
       }
-      if (!(field('akkoord') as HTMLInputElement).checked) return fail('Ga akkoord met de privacyverklaring.', field('akkoord'));
+      if (!(field('akkoord') as HTMLInputElement).checked) return fail('Vink aan dat je de privacyverklaring hebt gelezen.', field('akkoord'));
       if (val('website_url')) return; // honeypot
       if (!webhook) return fail('Het formulier is nog niet gekoppeld. Mail ons via support@reviewplus.io.');
 

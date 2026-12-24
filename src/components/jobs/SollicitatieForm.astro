@@ -57,7 +57,7 @@ const { titel, slug } = Astro.props;
     </div>
     <label class="check">
       <input type="checkbox" name="akkoord" required />
-      <span>Ik ga akkoord met de <a class="text-brand-600 underline" href={url('/privacy-policy')}>privacyverklaring</a>. We gebruiken je gegevens alleen voor deze sollicitatie. <span class="req" aria-hidden="true">*</span></span>
+      <span>Ik heb de <a class="text-brand-600 underline" href={url('/privacy-policy')}>privacyverklaring</a> gelezen. We gebruiken je gegevens alleen voor deze sollicitatie. <span class="req" aria-hidden="true">*</span></span>
     </label>
     <div data-turnstile-slot class="min-h-[65px]" hidden={!LEAD.turnstileSiteKey}></div>
     <p class="error" data-form-error hidden role="alert"></p>
@@ -123,7 +123,7 @@ const { titel, slug } = Astro.props;
       if (linkedin && !/^https?:\/\//i.test(linkedin)) linkedin = `https://${linkedin}`;
       if (linkedin && !URL.canParse(linkedin)) return invalid('linkedin', 'Vul een geldige link in, bijvoorbeeld https://www.linkedin.com/in/jouwnaam.');
       if (!val('bericht')) return invalid('bericht', 'Vertel in een paar zinnen waarom je bij ons wilt werken.');
-      if (!(field('akkoord') as HTMLInputElement).checked) return fail('Ga akkoord met de privacyverklaring.', field('akkoord'));
+      if (!(field('akkoord') as HTMLInputElement).checked) return fail('Vink aan dat je de privacyverklaring hebt gelezen.', field('akkoord'));
       if (val('website_url')) return; // honeypot
       if (!webhook) return fail('Het formulier is nog niet gekoppeld. Mail je sollicitatie naar support@reviewplus.io.');
 

@@ -2,8 +2,8 @@
 slug: vrije-tijd
 naam: Vrije tijd & beleving
 doelgroep: escape rooms, gamehallen, coffeeshops en andere uitjes
-metaTitle: Meer reviews voor je escape room, gamehal of coffeeshop | Review Plus
-metaDescription: Review Plus helpt escape rooms, gamehallen, coffeeshops en andere uitjes aan meer Google-reviews, met NFC-totems bij de uitgang, automatische verzoeken na het bezoek en AI-reacties.
+metaTitle: Meer reviews voor je escape room of gamehal | Review Plus
+metaDescription: Review Plus helpt escape rooms, gamehallen, coffeeshops en andere uitjes aan meer Google-reviews, met NFC-totems bij de uitgang en automatische verzoeken.
 heroTitel: Meer reviews voor jouw beleving
 heroTekst: Bezoekers kiezen waar ze heen gaan op basis van reviews. Review Plus zorgt dat je bezoekers hun ervaring delen zolang die nog vers is.
 samenvatting: Review Plus vraagt bezoekers direct na hun bezoek om een review, via een NFC-totem bij de uitgang, een QR-code of een automatisch bericht na de boeking. De AI beantwoordt elke review en je ziet al je reviews in één dashboard.

@@ -1,6 +1,7 @@
 ---
 titel: Wat is een NFC-reviewkaart en hoe werkt het?
 beschrijving: Met een NFC-reviewkaart laat een klant in een paar seconden een Google-review achter, zonder app en zonder te zoeken. Zo werkt het, waar je hem neerzet en waar je op let.
+metaBeschrijving: "Met een NFC-reviewkaart laat een klant in een paar seconden een Google-review achter, zonder app. Zo werkt het en hier zet je hem neer."
 categorie: Reviews verzamelen
 datum: 2026-09-25
 ---
@@ -21,7 +22,7 @@ Daarnaast is een kaart op de toonbank een zichtbare herinnering, voor klanten é
 
 ## Waar zet je hem neer?
 
-Zet de kaart of totem op de plek waar klanten tevreden zijn en even de tijd hebben:
+Zet de kaart of totem op een plek waar elke klant langskomt en even de tijd heeft:
 
 - **bij de kassa of balie**, tijdens het afrekenen;
 - **op tafel**, in restaurants, cafés en hotels;

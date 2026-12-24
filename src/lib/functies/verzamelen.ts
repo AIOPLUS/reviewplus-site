@@ -1,3 +1,4 @@
+import { brand } from '@/config/brand';
 import { stappen } from './html';
 
 export type Product = 'kaart' | 'totem' | 'sticker' | 'hanger' | 'visite';
@@ -15,7 +16,14 @@ export const PRODUCTEN: Record<Product, { doe: string; plek: string[]; zegt: str
 export const isDruk = (p: Product) => p === 'visite';
 
 /** Zonder prijs in de shop: de klant vraagt een voorstel aan (`opAanvraag` in de productbestanden van de shop). */
-export const opAanvraag = (p: Product) => p === 'sticker' || p === 'hanger' || p === 'visite';
+const opAanvraag = (p: Product) => p === 'sticker' || p === 'hanger' || p === 'visite';
+
+/** Pagina van het product in de shop, en de tekst van de link ernaartoe. */
+const PAGINA: Record<Product, string> = { kaart: 'nfc-kaartenset', totem: 'nfc-totem', sticker: 'nfc-sticker', hanger: 'nfc-hanger', visite: 'qr-visitekaartjes' };
+export const shopLink = (p: Product) => ({
+  href: `${brand.shopUrl}/${PAGINA[p]}`,
+  tekst: opAanvraag(p) ? 'Op aanvraag in onze shop' : `Bekijk ${PRODUCTEN[p].de} in onze shop`,
+});
 
 export const stappenVoor = (p: Product, doel: Doel) =>
   stappen([

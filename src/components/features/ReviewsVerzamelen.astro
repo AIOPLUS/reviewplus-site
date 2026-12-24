@@ -1,12 +1,13 @@
 ---
 import { url } from '@/lib/url';
 import { blok, ICOON, logo, STER } from '@/lib/functies/html';
-import { nepQr, stappenVoor } from '@/lib/functies/verzamelen';
+import { nepQr, shopLink, stappenVoor } from '@/lib/functies/verzamelen';
 import Functie from './Functie.astro';
 import Keus from './Keus.astro';
 import Podium from './Podium.astro';
 
 const leeg = STER.repeat(5);
+const shop = shopLink('kaart');
 ---
 <Functie id="reviews-verzamelen">
   <Podium
@@ -15,7 +16,7 @@ const leeg = STER.repeat(5);
     scherm={{ titel: 'Zo ziet je klant het', sub: 'Tik er zelf maar eens op' }}
   >
     <Keus k="wat" label="Kies je product" opties={[['kaart', 'Kaart'], ['totem', 'Totem'], ['sticker', 'Sticker'], ['hanger', 'Hanger'], ['visite', 'Visitekaartje']]} twee>
-      <p class="sub aanvraag" hidden>Op aanvraag in onze shop.</p>
+      <p class="sub naar-shop"><a href={shop.href}>{shop.tekst}</a></p>
     </Keus>
     <Keus k="heen" label="Waar komt je gast terecht?" opties={[['eigen', 'Jouw pagina'], ['google', 'Google']]} />
     <Fragment slot="icoon" set:html={blok('verzamelen')} />

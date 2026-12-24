@@ -1,6 +1,7 @@
 ---
 titel: Je Google-bedrijfsprofiel optimaliseren in 8 stappen
 beschrijving: Je Google-bedrijfsprofiel is vaak het eerste wat een klant van je ziet. Met deze acht stappen zorg je dat het compleet en actueel is en beter gevonden wordt in Google Zoeken en Maps.
+metaBeschrijving: "Maak je Google-bedrijfsprofiel in 8 stappen compleet: categorieën, openingstijden, beschrijving, foto's en reviews. Zo word je beter gevonden in Google Maps."
 categorie: Google-bedrijfsprofiel
 datum: 2026-09-25
 ---

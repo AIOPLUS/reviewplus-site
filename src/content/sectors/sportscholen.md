@@ -2,8 +2,8 @@
 slug: sportscholen
 naam: Sportscholen
 doelgroep: sportscholen, personal trainers, vechtsportscholen en padelclubs
-metaTitle: Meer Google-reviews voor je sportschool of club | Review Plus
-metaDescription: Review Plus helpt sportscholen, personal trainers, vechtsportscholen en padelclubs aan meer Google-reviews, met NFC-kaarten bij de balie, automatische verzoeken na een training en AI-reacties.
+metaTitle: Meer Google-reviews voor je sportschool | Review Plus
+metaDescription: Review Plus helpt sportscholen, personal trainers en padelclubs aan meer Google-reviews, met NFC-kaarten bij de balie, automatische verzoeken en AI-reacties.
 heroTitel: Meer reviews voor je sportschool
 heroTekst: Wie een sportschool, trainer of club zoekt, vergelijkt eerst de reviews. Met Review Plus laten je leden zien waarom ze bij jou trainen.
 samenvatting: Review Plus vraagt leden en deelnemers op het juiste moment om een review, via een NFC-kaart bij de balie of in de kleedkamer, een QR-code in de zaal of een automatisch bericht na een proefles of training. De AI beantwoordt elke review en je ziet alles in één dashboard.
@@ -23,5 +23,5 @@ faq:
   - vraag: Kan ik zien welke trainer de meeste reviews ophaalt?
     antwoord: Ja. Per kaart of link zie je hoeveel reviews er binnenkomen, zodat je per trainer of locatie kunt vergelijken.
   - vraag: Is het geschikt voor clubs met meerdere vestigingen?
-    antwoord: Ja, je beheert alle locaties centraal vanuit één account.
+    antwoord: Ja, je beheert alle locaties centraal vanuit één account. Elke extra vestiging kost een eigen bedrag; plan een demo, dan krijg je een aanbod per locatie.
 ---
