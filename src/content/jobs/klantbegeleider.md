@@ -12,7 +12,7 @@ salarisTekst: Passend bij kennis en ervaring
 start: In overleg
 datum: 2027-01-01
 geldigTot: 2027-03-31
-# Vóór publiceren: laat Jordan pensioen, reiskosten, laptop en jaarcontract bevestigen (overgenomen uit de vacatures van 2026) en zet datum en geldigTot goed.
+# Vóór publiceren: arbeidsvoorwaarden laten bevestigen, en datum en geldigTot goed zetten.
 concept: true
 ---
 
