@@ -10,7 +10,7 @@ regio: Zuid-Holland
 land: NL
 salarisTekst: In overleg, met een deel op resultaat
 start: In overleg
-datum: 2027-01-01
+datum: 2026-12-24
 geldigTot: 2027-03-31
 concept: false
 ---

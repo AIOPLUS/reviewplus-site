@@ -10,7 +10,7 @@ regio: Zuid-Holland
 land: NL
 salarisTekst: Vast bedrag per demo, plus een bonus per nieuwe klant
 start: Zo snel mogelijk
-datum: 2027-01-01
+datum: 2026-12-24
 geldigTot: 2027-03-31
 concept: false
 ---
