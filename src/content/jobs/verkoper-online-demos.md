@@ -3,7 +3,7 @@ titel: Verkoper online demo's
 samenvatting: Je geeft online demo's aan ondernemers die er via onze website een boeken, en helpt ze met aanmelden. Vanuit huis, op tijden die jij openzet.
 afdeling: Sales
 dienstverband: [freelance]
-uren: Je bepaalt zelf hoeveel uur
+uren: In het begin weinig uren, op tijden die jij openzet
 werkplek: remote
 plaats: Rotterdam
 regio: Zuid-Holland
@@ -45,7 +45,7 @@ Jij vraagt eerst wat voor zaak iemand heeft, laat dan zien hoe Review Plus daar 
 - Geen koude acquisitie: je spreekt ondernemers die zelf een demo hebben geboekt.
 - Vrijheid: jij bepaalt wanneer ondernemers bij je kunnen boeken en waar je werkt, en je mag ook voor andere opdrachtgevers werken.
 - Een goede start: je kijkt eerst mee met een demo en krijgt een set met NFC-kaarten en een totem om te laten zien.
-- Een rol die kan groeien: we beginnen met een paar demo's en verwachten er meer zodra onze campagnes lopen.
+- Een rol die kan groeien: in het begin zijn er weinig demo's, in sommige weken geen. Met campagnes willen we dat het er meer worden.
 - Korte lijnen: je overlegt direct met de oprichter.
 
 ## Over Review Plus
