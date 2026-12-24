@@ -3,7 +3,7 @@ titel: Partnermanager
 samenvatting: Je vindt bedrijven die onze klanten al kennen, zoals websitebouwers, kassaleveranciers en ketens, en zorgt dat zij Review Plus aanbevelen.
 afdeling: Sales
 dienstverband: [freelance]
-uren: 8 tot 24 uur per week
+uren: In overleg, ook naast andere opdrachten
 werkplek: hybride
 plaats: Rotterdam
 regio: Zuid-Holland
@@ -25,7 +25,7 @@ Er is nog geen partnerprogramma. Dat zet jij op, samen met de oprichter.
 
 - Uitzoeken welke bedrijven onze klanten al regelmatig spreken, en met ze in gesprek gaan.
 - Afspraken maken over doorverwijzen of doorverkopen, en die duidelijk vastleggen.
-- Ketens en franchises laten beginnen met een proef in een paar vestigingen, en daarna de rest laten volgen.
+- Ketens en franchises laten beginnen in een paar vestigingen, en daarna de rest laten volgen.
 - Partners op weg helpen met uitleg, een demo en materiaal dat ze zelf kunnen gebruiken.
 - Bijhouden wat elke partner oplevert en bijsturen waar het stilvalt.
 

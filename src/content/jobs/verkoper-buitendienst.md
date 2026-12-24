@@ -3,7 +3,7 @@ titel: Verkoper buitendienst
 samenvatting: Je loopt binnen bij restaurants, salons, garages en winkels en laat zien hoe makkelijk een review vragen kan zijn. Jij kiest je eigen dagen en route.
 afdeling: Sales
 dienstverband: [freelance]
-uren: In overleg, vanaf 8 uur per week
+uren: Je bepaalt zelf hoeveel uur
 werkplek: op locatie
 plaats: Rotterdam
 regio: Zuid-Holland
@@ -17,7 +17,7 @@ concept: false
 
 ## Over de functie
 
-Bijna elke ondernemer weet dat reviews belangrijk zijn. Toch vragen de meesten er zelden om. Jij loopt binnen, houdt je telefoon tegen een NFC-kaart en laat zien dat het met één tik kan. Daarna help je de ondernemer met aanmelden, meteen aan de balie of later online.
+Ondernemers weten dat reviews belangrijk zijn, maar het vragen schiet er vaak bij in. Jij loopt binnen, houdt je telefoon tegen een NFC-kaart en laat zien dat het met één tik kan. Daarna help je de ondernemer met aanmelden, meteen aan de balie of later online.
 
 Aanmelden, betalen en facturen lopen bij ons vanzelf. Jij hoeft dus geen administratie bij te houden en kunt je tijd besteden aan gesprekken.
 
@@ -25,7 +25,7 @@ Aanmelden, betalen en facturen lopen bij ons vanzelf. Jij hoeft dus geen adminis
 
 - Binnenlopen bij ondernemers in de regio Rotterdam: horeca, beauty, autobedrijven, winkels en sportscholen.
 - Ter plekke laten zien hoe de NFC-kaart, de totem en het dashboard werken.
-- Demo's geven aan ondernemers die er via de website een aanvragen, bij hen in de zaak of via Google Meet.
+- Als je dat wilt: online demo's geven aan ondernemers die er via de website een aanvragen.
 - Nieuwe klanten helpen met aanmelden en met de beste plek voor hun kaarten.
 - Doorgeven wat je onderweg hoort: welke vragen krijg je, en waarom zegt iemand nee?
 
@@ -39,11 +39,11 @@ Aanmelden, betalen en facturen lopen bij ons vanzelf. Jij hoeft dus geen adminis
 
 ## Wat bieden wij?
 
-- Een vast bedrag voor elke klant die zich via jou aanmeldt. Hoe hoog dat is en wanneer je het krijgt, hoor je in het eerste gesprek.
+- Een vast bedrag voor elke klant die zich via jou aanmeldt. Hoe hoog dat is, wanneer je het krijgt en hoe we het bijhouden, hoor je in het eerste gesprek.
 - Vrijheid: jij bepaalt je dagen, je route en je aanpak, en je mag ook voor andere opdrachtgevers werken.
 - Een demoset met NFC-kaarten en een totem, en uitleg om goed te beginnen.
 - Korte lijnen: je overlegt direct met de oprichter.
-- Woon je in een andere regio? Zet het in je motivatie, dan bekijken we wat daar kan.
+- Woon je in een andere regio? Schrijf het erbij in het formulier, dan bekijken we wat daar kan.
 
 ## Over Review Plus
 
