@@ -9,14 +9,14 @@ import { vacatures, locatie, dienstverband } from '@/lib/jobs';
 const lijst = await vacatures();
 const open = lijst.filter((v) => !v.data.gesloten);
 const waarom = [
-  { titel: 'Direct impact', tekst: 'Je werkt in een klein team aan een product dat ondernemers elke dag helpt. Wat je doet, zie je meteen terug bij klanten.' },
+  { titel: 'Direct impact', tekst: 'Je werkt aan een product dat ondernemers elke dag helpt. Wat je doet, zie je meteen terug bij klanten.' },
+  { titel: 'Weinig administratie', tekst: 'Aanmelden, betalen en facturen lopen bij ons vanzelf. Zo blijft er tijd over voor het gesprek met de ondernemer.' },
   { titel: 'Ruimte voor ideeën', tekst: 'Korte lijnen en weinig regels. Heb je een beter idee, dan proberen we het gewoon.' },
-  { titel: 'Groeien met het bedrijf', tekst: 'Review Plus groeit, en jij groeit mee: in verantwoordelijkheid, kennis en rol.' },
 ];
 ---
 <BaseLayout
   title="Vacatures: werken bij Review Plus"
-  description="Werken bij Review Plus? Bekijk onze vacatures in sales, customer success en marketing en help ondernemers aan een sterke online reputatie."
+  description="Werken bij Review Plus? Bekijk onze vacatures in verkoop en samenwerkingen, en help ondernemers aan een sterke online reputatie."
   path="/jobs"
   page="vacatures"
   noindex={open.length === 0}
