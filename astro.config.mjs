@@ -51,7 +51,10 @@ export default defineConfig({
     "/jobs/product-succes-manager": "/jobs",
     "/jobs/marketing-manager": "/jobs",
     "/jobs/ios-developer": "/jobs",
-    "/jobs/product-designer": "/jobs"
+    "/jobs/product-designer": "/jobs",
+    "/jobs/accountmanager": "/jobs",
+    "/jobs/customer-success-medewerker": "/jobs",
+    "/jobs/marketing-en-content-medewerker": "/jobs"
   },
   build: { format: 'file' },
   output: 'static',
