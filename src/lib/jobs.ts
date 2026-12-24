@@ -28,13 +28,14 @@ export function locatie(v: Vacature): string {
   return v.data.werkplek === 'remote' ? 'Remote' : `${v.data.plaats}${v.data.werkplek === 'hybride' ? ' (hybride)' : ''}`;
 }
 
-/** Kenmerken voor de kaart en de zijbalk. */
+/** Kenmerken voor de kaart en de zijbalk. Een opdracht voor freelancers is geen loondienst, dus andere woorden. */
 export function kenmerken(v: Vacature): { label: string; waarde: string }[] {
+  const alleenFreelance = v.data.dienstverband.every((d) => d === 'freelance');
   return [
-    { label: 'Dienstverband', waarde: dienstverband(v) },
+    { label: alleenFreelance ? 'Samenwerking' : 'Dienstverband', waarde: dienstverband(v) },
     { label: 'Uren', waarde: v.data.uren },
     { label: 'Locatie', waarde: locatie(v) },
-    ...(salaris(v) ? [{ label: 'Salaris', waarde: salaris(v)! }] : []),
+    ...(salaris(v) ? [{ label: alleenFreelance ? 'Vergoeding' : 'Salaris', waarde: salaris(v)! }] : []),
     ...(v.data.start ? [{ label: 'Start', waarde: v.data.start }] : []),
   ];
 }
