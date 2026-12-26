@@ -1,7 +1,7 @@
 ---
 title: "Privacyverklaring"
 description: "Hoe Review Plus persoonsgegevens verwerkt bij de software, de website, de shop en communicatie met klanten."
-ingangsdatum: "8 april 2025"
+ingangsdatum: "26 december 2026"
 ---
 
 ## 1. Inleiding
@@ -177,3 +177,15 @@ Deze bijlage beschrijft welke diensten we gebruiken op reviewplus.io en shop.rev
 - **Advertentiecookies**: alleen als je daar in de cookiemelding toestemming voor geeft, plaatsen we cookies van Meta en Google Ads om onze advertenties te meten. Je kunt je keuze altijd wijzigen via "Cookie-instellingen" onderaan de website.
 - **Sollicitaties** via reviewplus.io/jobs worden via Make.com naar onze mailbox (Google Workspace) gestuurd. We gebruiken deze gegevens alleen om je sollicitatie te beoordelen en verwijderen ze uiterlijk vier weken na afloop van de sollicitatieprocedure. Met jouw toestemming bewaren we ze maximaal een jaar, voor het geval er later een passende functie vrijkomt.
 - **Bewaartermijn aanvragen**: ontstaat er geen klantrelatie, dan bewaren we gegevens uit aanvragen maximaal 24 maanden na het laatste contact.
+
+## Bijlage: reviewverzoeken via WhatsApp
+
+Een bedrijf kan in de app van Review Plus zijn eigen WhatsApp Business-nummer koppelen. De app stuurt dan namens dat bedrijf een reviewverzoek naar klanten die daar ja op zeiden. Het bedrijf is verantwoordelijk voor deze gegevens; wij verwerken ze in opdracht (zie hoofdstuk 4).
+
+- **Van het bedrijf** verwerken we het WhatsApp-nummer, de weergavenaam, de berichtteksten en of Meta die goedkeurt, en een versleutelde toegangssleutel van Meta. Het wachtwoord en de inlogcode van Facebook zien we nooit.
+- **Van de klant van het bedrijf** verwerken we de naam, het mobiele nummer, de datum waarop toestemming is gegeven, of een bericht is verstuurd, bezorgd, gelezen of mislukt, en of er op de knop is getikt.
+- **Waarvoor**: een reviewverzoek en hooguit één herinnering versturen, laten zien of het bericht aankwam, en stoppen zodra iemand dat wil. Nooit voor advertenties en nooit voor andere bedrijven.
+- **Antwoorden van klanten**: we kijken alleen of iemand zich afmeldt, bijvoorbeeld met STOP. De inhoud van gesprekken bewaren we niet.
+- **Wie meewerkt**: de berichten gaan via WhatsApp van Meta. De app en de database staan bij Cloudflare; de database staat in de Europese Unie. Meldingen per e-mail gaan via Brevo en komen bij ons binnen in Google Workspace.
+- **Stoppen**: ontkoppelt het bedrijf WhatsApp in de app, dan verwijderen we de toegangssleutel en de gegevens van het nummer meteen.
+- **Gegevens laten verwijderen**: mail support@reviewplus.io met het nummer of e-mailadres waar het om gaat. We verwijderen de gegevens binnen een maand en laten het weten als het klaar is.
