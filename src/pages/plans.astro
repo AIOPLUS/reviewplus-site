@@ -23,6 +23,7 @@ const looptijden = `${perioden.slice(0, -1).map((p) => p.maanden).join(', ')} of
 
 const prijsFaq = [
   { vraag: 'Zijn de prijzen inclusief btw?', antwoord: 'De prijzen zijn per maand en exclusief btw. Bij elke prijs staat ook het bedrag inclusief 21% btw. Belgisch bedrijf? Neem contact op, dan maken we een aanbod.' },
+  { vraag: 'Komen er nog kosten bij?', antwoord: 'Reviewverzoeken per e-mail zitten in je pakket. Sms kan ook, tegen extra kosten: je hoort de prijs vooraf en betaalt pas als je er zelf voor kiest. Verandert er iets aan onze prijzen, dan hoor je dat minstens 60 dagen voor je verlenging.' },
   { vraag: 'Wat is het verschil tussen per kwartaal, per halfjaar en per jaar?', antwoord: `Het pakket is precies hetzelfde. Je kiest alleen hoe lang je vooruitbetaalt, en zo lang zit je ook vast: ${looptijden}. Hoe langer, hoe lager de prijs per maand: ${prijsLijst} (per maand, excl. btw).` },
   { vraag: 'Zit ik lang vast?', antwoord: 'Nooit langer dan de periode die je vooruitbetaalt. Zeg je niet uiterlijk 30 dagen voor het einde op, dan verlengt je abonnement met dezelfde periode. Wil je bij de verlenging een andere periode, mail ons dan.' },
   { vraag: 'Hoe zeg ik op?', antwoord: 'Mail support@reviewplus.io uiterlijk 30 dagen voor het einde van je periode. Bij elke verlenging kun je ook overstappen naar een andere periode.' },

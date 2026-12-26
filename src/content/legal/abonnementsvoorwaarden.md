@@ -34,6 +34,8 @@ Deze Abonnementsvoorwaarden gelden voor een abonnement op Review Plus Online dat
 
 3.4 Review Plus kan de tarieven aanpassen volgens artikel 8 van de Algemene Voorwaarden.
 
+3.5 Reviewverzoeken per e-mail zijn tijdens de lopende looptijd inbegrepen in de Licentievergoeding. Voor sms betaalt Licentienemer een bedrag per bericht. Review Plus meldt dat bedrag vooraf en brengt het pas in rekening nadat Licentienemer sms zelf heeft aangezet.
+
 ## Artikel 4 – Betaling via automatische incasso
 
 4.1 Licentienemer betaalt via automatische SEPA-incasso. Bij het afsluiten geeft Licentienemer daarvoor een machtiging af via de betaalpagina van Moneybird, de betaaldienst waarmee Review Plus factureert. Voor het afgeven van de machtiging doet Licentienemer een kleine verificatiebetaling.
