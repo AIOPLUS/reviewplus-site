@@ -18,14 +18,16 @@ export const zacht = (x: number): number => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (
 /**
  * Speelt alleen als een van de `doelen` in beeld is, het tabblad zichtbaar is en de bezoeker
  * geen voorkeur voor minder beweging heeft. `laad` wordt pas bij het eerste gebruik aangeroepen;
- * lukt dat niet, dan blijft de stilstaande tekening staan.
+ * lukt dat niet, dan blijft de stilstaande tekening staan. Geeft `laad` geen speler terug, dan krijgt
+ * `houder` alleen de klasse "speelt", voor beweging in CSS.
  */
-export function speelInBeeld(houder: HTMLElement, doelen: Iterable<Element>, laad: () => Promise<Speler>): void {
+export function speelInBeeld(houder: HTMLElement, doelen: Iterable<Element>, laad: () => Promise<Speler | void>): void {
   if (!('IntersectionObserver' in window)) return;
   const rustig = matchMedia('(prefers-reduced-motion: reduce)');
   const inBeeld = new Set<Element>();
   let speler: Speler | null = null;
   let geladen = false;
+  let klaar = false;
   let frame = 0;
   let vorige = 0;
   let tijd = 0;
@@ -43,11 +45,11 @@ export function speelInBeeld(houder: HTMLElement, doelen: Iterable<Element>, laa
     const aan = inBeeld.size > 0 && !document.hidden && !rustig.matches;
     if (aan && !geladen) {
       geladen = true;
-      laad().then((s) => { speler = s; ververs(); }, () => { /* De stilstaande tekening blijft staan. */ });
+      laad().then((s) => { speler = s ?? null; klaar = true; ververs(); }, () => { /* De stilstaande tekening blijft staan. */ });
     }
-    const speelt = aan && speler !== null;
+    const speelt = aan && klaar;
     houder.classList.toggle('speelt', speelt);
-    if (speelt && !frame) {
+    if (speelt && speler && !frame) {
       vorige = performance.now();
       frame = requestAnimationFrame(stap);
     } else if (!speelt && frame) {

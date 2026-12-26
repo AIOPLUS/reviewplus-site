@@ -1,0 +1,169 @@
+---
+/**
+ * Horecascène "Het doorgeefluik": de chef achter het luik, de ober met twee koffie en drie
+ * tips (of stappen) als keukenbonnen aan de rail. Te kiezen met `scene: doorgeefluik` in src/content/sectors.
+ * De tekeningen zijn versiering; de bonnen zijn gewone tekst. Zonder JavaScript staat alles stil.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import keuken from '@/assets/img/doorgeefluik/keuken.webp';
+import chef from '@/assets/img/doorgeefluik/chef.webp';
+import chefArm from '@/assets/img/doorgeefluik/chef-arm.webp';
+import belKnop from '@/assets/img/doorgeefluik/bel-knop.webp';
+import luik from '@/assets/img/doorgeefluik/luik.webp';
+import ober from '@/assets/img/doorgeefluik/ober.webp';
+import oberArm from '@/assets/img/doorgeefluik/ober-arm.webp';
+import dienblad from '@/assets/img/doorgeefluik/dienblad.webp';
+import { breekbaar } from '@/lib/afbreken';
+import { BEL, DRAAI, OBER, SNORVAK, TONEEL, VAK, draaipunt, plek, type Vak } from '@/lib/doorgeefluik';
+
+interface Props {
+  bonnen: { titel: string; tekst: string }[];
+  /** Wat er boven elke bon staat: "Tip 1" of "Stap 1". */
+  soort?: 'Tip' | 'Stap';
+}
+const { bonnen, soort = 'Stap' } = Astro.props;
+
+/** Lui geladen, in drie maten. `groep` bepaalt hoe breed het onderdeel op het scherm staat. */
+const beeld = (src: ImageMetadata, vak: Vak, groep: 'luik' | 'ober') => {
+  const breed = vak[2] / TONEEL[2];
+  const smal = groep === 'luik' ? vak[2] / VAK.luik[2] : (vak[2] / OBER[2]) * 0.68;
+  return {
+    src,
+    alt: '',
+    loading: 'lazy' as const,
+    widths: [0.5, 0.72, 1].map((deel) => Math.round(src.width * deel)),
+    sizes: `(min-width: 1360px) ${Math.round(breed * 1296)}px, (min-width: 1024px) ${Math.round(breed * 96)}vw, ${Math.round(smal * 97)}vw`,
+  };
+};
+const inLuik = (vak: Vak) => plek(vak, VAK.luik);
+const inOber = (vak: Vak) => plek(vak, OBER);
+const bel: Vak = [BEL[0] - 112, 800, 224, 200];
+---
+<div class="doorgeefluik" data-doorgeefluik>
+  <div class="toneel">
+    <div class="luik" data-deel="luik" aria-hidden="true">
+      <Image {...beeld(keuken, VAK.keuken, 'luik')} style={inLuik(VAK.keuken)} />
+      <Image {...beeld(chefArm, VAK.chefArm, 'luik')} style={`${inLuik(VAK.chefArm)};${draaipunt(DRAAI.chefArm, VAK.chefArm)}`} data-deel="chef-arm" />
+      <Image {...beeld(chef, VAK.chef, 'luik')} style={inLuik(VAK.chef)} data-deel="chef" />
+      <canvas style={inLuik(SNORVAK)} data-deel="snor"></canvas>
+      <Image {...beeld(belKnop, VAK.belKnop, 'luik')} style={inLuik(VAK.belKnop)} data-deel="bel-knop" />
+      <Image {...beeld(luik, VAK.luik, 'luik')} style={inLuik(VAK.luik)} />
+      <div class="damp"><i></i><i></i><i></i><i></i><i></i></div>
+      <svg viewBox={VAK.luik.join(' ')} data-deel="laag-luik"></svg>
+      <div class="bel" style={inLuik(bel)} data-deel="bel"></div>
+    </div>
+
+    <ol class="bonnen">
+      {bonnen.map((bon, i) => (
+        <li class="bon">
+          <p class="soort">{soort} {i + 1}</p>
+          <h3>{breekbaar(bon.titel)}</h3>
+          <p class="uitleg">{bon.tekst}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="ober" data-deel="ober" aria-hidden="true">
+      <div class="figuur">
+        <Image {...beeld(oberArm, VAK.oberArm, 'ober')} style={inOber(VAK.oberArm)} class="elleboog" />
+        <div class="arm" style={draaipunt(DRAAI.oberArm, OBER)} data-deel="ober-arm">
+          <Image {...beeld(oberArm, VAK.oberArm, 'ober')} style={inOber(VAK.oberArm)} />
+          <Image {...beeld(dienblad, VAK.dienblad, 'ober')} style={`${inOber(VAK.dienblad)};${draaipunt(DRAAI.dienblad, VAK.dienblad)}`} data-deel="dienblad" />
+        </div>
+        <Image {...beeld(ober, VAK.ober, 'ober')} style={inOber(VAK.ober)} />
+        <svg viewBox={OBER.join(' ')} data-deel="laag-ober"></svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .doorgeefluik { container-type: inline-size; }
+  .toneel { position: relative; margin-inline: -10px; isolation: isolate; }
+  .luik { position: relative; }
+  .luik, .figuur { user-select: none; }
+  .luik { aspect-ratio: 1727 / 947; }
+  .luik > *, .arm, .figuur :global(img), .figuur > svg { position: absolute; max-width: none; }
+  .luik :global(img), .ober :global(img) { pointer-events: none; }
+  .luik > svg, .figuur > svg, .arm { inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  canvas { visibility: hidden; pointer-events: none; }
+  /* Vult de mouw achter de draaiende arm van de ober. */
+  .figuur :global(.elleboog) { clip-path: inset(71% 0 0 70%); }
+
+  /* De bonnen hangen achter de rail: de bovenste 8 pixels vallen erachter. */
+  .bonnen { position: relative; z-index: -1; display: grid; gap: 22px; margin: -8px 0 0; padding: 0 3.4%; list-style: none; }
+  .bon {
+    position: relative; padding: 22px 24px 20px; background: var(--color-surface);
+    border-inline: 1px solid var(--color-brand-200); transform-origin: 50% 0;
+  }
+  .bon:first-child { padding-top: 28px; }
+  .bon:not(:first-child) { border-top: 1px solid var(--color-brand-200); }
+  .bon:first-child::before {
+    content: ''; position: absolute; inset: 7px -1px auto; height: 9px;
+    background: linear-gradient(rgb(23 23 23 / .26), transparent);
+  }
+  /* Gekartelde onderrand, met een heel aantal tanden over de breedte. */
+  .bon::after {
+    content: ''; position: absolute; inset: 100% -1px auto; height: 8px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8' preserveAspectRatio='none'%3E%3Cpath d='M0 0L7 7L14 0Z' fill='%23fff'/%3E%3Cpath d='M0 0L7 7L14 0' fill='none' stroke='%23d1e0ff'/%3E%3C/svg%3E") 0 0 / 14px 8px;
+    background-repeat: round no-repeat;
+  }
+  .soort { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px dashed var(--color-brand-300); color: var(--color-brand-600); font-weight: 600; line-height: 1.4; }
+  .bon h3 { margin-bottom: 8px; font-size: 1.25rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+  .uitleg { color: var(--color-ink-soft); font-size: 1rem; line-height: 1.55; }
+
+  /* Op een telefoon komt de ober onderaan, tot zijn middel: het volgende blok snijdt hem af. */
+  .ober { position: relative; width: min(68%, 340px); aspect-ratio: 770 / 735; margin: 52px auto 0; clip-path: inset(-20% -20% 0); pointer-events: none; }
+  .figuur { position: absolute; inset: 0 0 auto; aspect-ratio: 770.32 / 1312.25; }
+
+  .bel { cursor: default; -webkit-tap-highlight-color: transparent; }
+
+  /* Damp uit de pan */
+  .damp { left: 15.4%; top: 64%; width: 6%; aspect-ratio: 1; pointer-events: none; }
+  .damp i {
+    position: absolute; inset: 0; border-radius: 50%; opacity: 0;
+    background: radial-gradient(closest-side, #fff, rgb(255 255 255 / .45) 55%, transparent);
+    animation: damp 6s linear infinite paused;
+  }
+  .damp i:nth-child(2) { animation-delay: -1.2s; }
+  .damp i:nth-child(3) { animation-delay: -2.4s; }
+  .damp i:nth-child(4) { animation-delay: -3.6s; }
+  .damp i:nth-child(5) { animation-delay: -4.8s; }
+  .speelt .damp i { animation-play-state: running; }
+  @keyframes damp {
+    0% { opacity: 0; transform: translate(0, 0) scale(.35); }
+    30% { opacity: .5; }
+    60% { opacity: .42; transform: translate(16%, -145%) scale(.8); }
+    100% { opacity: 0; transform: translate(-8%, -245%) scale(1.15); }
+  }
+
+  @container (min-width: 940px) {
+    .toneel { margin-inline: 0; padding-block: 4.9% clamp(80px, 8.6cqw, 112px); }
+    .luik, .bonnen { width: 77.38%; }
+    .bonnen { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1cqw; padding: 0 2.9cqw; }
+    .bon, .bon:first-child { padding: 26px 1.6cqw 20px; }
+    .bon:not(:first-child) { border-top: 0; }
+    .bon::before { content: ''; position: absolute; inset: 7px -1px auto; height: 9px; background: linear-gradient(rgb(23 23 23 / .26), transparent); }
+    /* Hij staat op de onderrand van het blok: dezelfde vloer als de chef, met het dienblad boven de balie. */
+    .ober { position: absolute; bottom: 0; right: 0; width: 34.515%; aspect-ratio: 770.32 / 1312.25; margin: 0; clip-path: none; }
+  }
+  /* Net breed genoeg voor drie bonnen: gebruik ook de marge van de pagina. */
+  @container (min-width: 940px) and (max-width: 1060px) {
+    .toneel { margin-inline: -20px; }
+    .bonnen { gap: 7px; padding-inline: 18px; }
+  }
+</style>
+
+<script>
+  import { speelInBeeld } from '@/lib/client/duo/klok';
+
+  document.querySelectorAll<HTMLElement>('[data-doorgeefluik]').forEach((scene) => {
+    const doelen = scene.querySelectorAll('[data-deel="luik"], [data-deel="ober"]');
+    speelInBeeld(scene, doelen, async () => {
+      const { maakDoorgeefluik } = await import('@/lib/client/doorgeefluik');
+      await Promise.all([...scene.querySelectorAll('img')].map((img) => { img.loading = 'eager'; return img.decode(); }));
+      return maakDoorgeefluik(scene);
+    });
+  });
+</script>

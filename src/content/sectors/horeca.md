@@ -11,18 +11,21 @@ foto: foto-restaurant.jpg
 fotoAlt: Restauranthouder in gesprek met gasten aan tafel
 shopSector: horeca
 volgorde: 1
+scene: doorgeefluik
+personages: horeca
+tips: true
 toepassingen:
-  - titel: Review vragen bij de rekening
-    tekst: Een NFC-kaart of totem op tafel of bij de kassa. Gasten tikken met hun telefoon en komen direct op je reviewpagina.
-  - titel: Elke review een antwoord
-    tekst: De AI stelt een persoonlijk antwoord op in jouw stijl. Zo reageer je ook op drukke avonden op iedere gast.
-  - titel: Zie welke medewerker scoort
-    tekst: Geef medewerkers een eigen kaart en zie wie de meeste reviews binnenhaalt.
+  - titel: Vraag het bij de rekening
+    tekst: Dan weet je gast nog precies hoe het was. Leg een NFC-kaart bij de bon. Eén tik en je reviewpagina staat open.
+  - titel: Vraag het aan iedere gast
+    tekst: Dus niet alleen aan de tafel die lacht. Zo klopt je score, en zo wil Google het ook.
+  - titel: Reageer ook op kritiek
+    tekst: Nieuwe gasten lezen je antwoord mee. De AI zet het klaar in jouw stijl, ook op een drukke avond.
 faq:
   - vraag: Werkt Review Plus ook voor Tripadvisor?
     antwoord: Ja. Je kunt reviews verzamelen voor Google, Tripadvisor en andere platformen, en ze allemaal volgen in één dashboard.
   - vraag: Moet mijn personeel iets doen?
-    antwoord: Nee. De kaarten en totems werken zonder uitleg; gasten tikken of scannen zelf. Je kunt medewerkers wel een eigen kaart geven om te zien wie de meeste reviews ophaalt.
+    antwoord: Nee. De kaarten en totems werken zonder uitleg; gasten tikken of scannen zelf.
   - vraag: Kan ik negatieve feedback eerst zelf lezen?
     antwoord: Ja. Met negatieve review filtering ontvang je kritische feedback privé, zodat je het kunt oplossen voordat het online komt.
 ---
