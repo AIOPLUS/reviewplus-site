@@ -1,9 +1,9 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { brand } from '@/config/brand';
-import { faq, hoofdfuncties, extraFuncties, plannen } from '@/config/content';
+import { faq, hoofdfuncties, extraFuncties, pakket, perioden } from '@/config/content';
 import { absoluteUrl } from '@/lib/url';
-import { inclBtwTekst } from '@/lib/prijs';
+import { euroKort, inclBtwTekst, perFactuur } from '@/lib/prijs';
 
 /** Samenvatting van de site voor AI-assistenten (llmstxt.org). */
 export const GET: APIRoute = async () => {
@@ -19,7 +19,8 @@ export const GET: APIRoute = async () => {
     ...extraFuncties.map((f) => `- ${f.titel}: ${f.tekst}`),
     '',
     '## Prijzen (per maand, excl. btw)',
-    ...plannen.map((p) => `- ${p.naam}: € ${p.kwartaal} per maand (€ ${inclBtwTekst(p.kwartaal)} incl. 21% btw) bij facturering per kwartaal, € ${p.jaar} per maand (€ ${inclBtwTekst(p.jaar)} incl. btw) bij jaarlijkse facturering (50% korting). Gratis welkomstpakket: ${p.pakket}.`),
+    `${pakket.naam}: één pakket met alle functies en een gratis welkomstpakket (${pakket.welkomstpakket}). Je kiest hoe lang je vooruitbetaalt; zo lang zit je ook vast. Daarna verlengt het met dezelfde periode, opzeggen tot 30 dagen voor het einde.`,
+    ...perioden.map((p) => `- ${p.label}: € ${p.perMaand} per maand (€ ${inclBtwTekst(p.perMaand)} incl. 21% btw), € ${euroKort(perFactuur(p.perMaand, p.maanden))} per ${p.eenheid} vooraf, ${p.vast} vast.`),
     '',
     '## Pagina\'s',
     `- [Het product](${absoluteUrl('/features')})`,

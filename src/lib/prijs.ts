@@ -20,3 +20,18 @@ export function inclBtw(excl: number): number {
 export function inclBtwTekst(excl: string): string {
   return formatEuro(inclBtw(bedrag(excl)));
 }
+
+/** 360 → "360", 72.6 → "72,60": hele euro's zonder ",00". */
+export function euroKort(n: number): string {
+  return Number.isInteger(n) ? n.toLocaleString('nl-NL') : formatEuro(n);
+}
+
+/** Bedrag per factuur (excl. btw) bij een prijs per maand en een aantal maanden. */
+export function perFactuur(perMaand: string, maanden: number): number {
+  return Math.round(bedrag(perMaand) * maanden * 100) / 100;
+}
+
+/** Wat je per jaar bespaart ten opzichte van de duurste prijs per maand. */
+export function bespaarPerJaar(perMaand: string, duurstePerMaand: string): number {
+  return Math.round((bedrag(duurstePerMaand) - bedrag(perMaand)) * 12 * 100) / 100;
+}

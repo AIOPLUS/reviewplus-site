@@ -5,10 +5,17 @@ import PageHero from '@/components/sections/PageHero.astro';
 import { breadcrumbSchema } from '@/lib/schema';
 
 interface Props {
-  id: 'privacyverklaring' | 'algemene-voorwaarden' | 'abonnementsvoorwaarden';
+  id:
+    | 'privacyverklaring'
+    | 'algemene-voorwaarden'
+    | 'abonnementsvoorwaarden'
+    | 'algemene-voorwaarden-2026-12-11'
+    | 'abonnementsvoorwaarden-2026-12-11';
   path: string;
+  /** Eerdere versie (archief): niet in zoekmachines. */
+  noindex?: boolean;
 }
-const { id, path } = Astro.props;
+const { id, path, noindex } = Astro.props;
 const entry = (await getEntry('legal', id))!;
 const { Content, headings } = await render(entry);
 const toc = headings.filter((h) => h.depth === 2);
@@ -17,6 +24,7 @@ const toc = headings.filter((h) => h.depth === 2);
   title={`${entry.data.title} | Review Plus`}
   description={entry.data.description}
   path={path}
+  noindex={noindex}
   page="juridisch"
   schemas={[breadcrumbSchema([{ name: 'Home', path: '/' }, { name: entry.data.title, path }])]}
 >
